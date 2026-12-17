@@ -9,3 +9,4 @@ models/
 .DS_Store
 firmware/.pio/
 .pytest_cache/
+dist/
