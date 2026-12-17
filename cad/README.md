@@ -15,6 +15,7 @@ one test piece of each fit (bearing pocket, insert hole, ring seat) and tune `cl
 | [`arc_reactor.scad`](arc_reactor.scad) | `reactor_body`, `reactor_diffuser`, `reactor_retainer` | LGT-001, LGT-005 | body PETG/ASA, diffuser white PETG 1 mm |
 | [`palm_repulsor.scad`](palm_repulsor.scad) | `palm_bezel`, `palm_cap` (×2) | LGT-003, SEN-006 | PETG |
 | [`umbilical_clamp.scad`](umbilical_clamp.scad) | `umbilical_base`, `umbilical_lid` | HLM-004 | PETG |
+| [`back_frame.scad`](back_frame.scad) | `back_plate_lower`, `back_plate_upper`, `back_retention_bar` (×4), `back_splice` (×3) | STR-004 (holds PWR-001/002, CMP-001, PWR-005/006/007/012, CMP-003, CLG-003) | PETG or ASA — **not PLA** |
 
 ![Faceplate hinge assembly](img/faceplate_hinge.png)
 
@@ -36,6 +37,32 @@ Along the hinge axis, from the helmet shell inwards:
 **Coupling and manual release (ACT-004).** A 3 mm steel dowel slides in a bore in the arm hub, pushed by a small spring into a hole in the horn adapter: hub and servo turn together. A 1.2 mm cable from the dowel runs to the **pull tab** recessed at the right jaw. Pulling it withdraws the dowel; the faceplate is then free on its bearings and lifts by hand, whatever the servo is doing and with or without power. Re-engage by lining up the holes (the dowel snaps in).
 
 **Open detent.** A disc magnet in the arm hub meets the magnet in the **detent block** at 75°. Pull-off force target **3.9–14.1 N** at 22 mm radius (ENGINEERING_CALCS §3: ≥ 3× the gravity torque, ≤ half the servos' stall-detect torque). Adjust with the printed gap `g` and check with the force gauge in S36.
+
+## Back module frame
+
+![Back frame assembly](img/back_frame.png)
+
+Two 240 mm wide plates (each fits a 256 mm bed) joined across the seam by three splice bars on the
+wearer side. Lower plate: two battery cradles and a 20 mm grid of M3 insert bosses for the power
+board. Upper plate: Jetson standoffs over vent slots, two 40 mm fan seats, a boss strip for the hub.
+25 mm webbing slots on both sides take the vest straps (STR-002); the two slots on the bottom edge
+take the hip belt (STR-003).
+
+* **Battery retention is a positive latch.** Each Anker 737 sits in a cradle sized from Anker's
+  listed 155.7 × 54.6 × 49.5 mm plus 0.8 mm per side (Anker's service page lists 155.8 × 54.5 ×
+  48.8 mm; the clearance covers both). Two printed bars per battery screw down onto posts with M3
+  thumbscrews, over a 2 mm foam pad. Hook-and-loop may be added for rattle, never as the only
+  retention. The cradle's port end is open so the USB-C cables leave straight, without a tight bend.
+* **Jetson hole pattern is an assumption.** NVIDIA's user guide gives the developer kit's overall
+  size (100 × 79 × 21 mm) but not the mounting-hole coordinates; these are in the carrier board design
+  files. The standoffs use the older Jetson Nano kit's 86 × 58 mm pattern and are slotted ±3 mm. Lay
+  your board on a printout of `back_plate_upper` (or measure) before printing, and edit `jet_holes`.
+* **Power board grid.** The fuse block, bucks, INA260s and transceiver have hole patterns that
+  differ by vendor, so the plate offers a regular M3 grid; mount each board on a small printed
+  adapter or directly where its holes land on 20 mm pitch.
+* **Heat.** Use PETG or ASA. The vent slots under the Jetson and the fan openings line up with the
+  vents in the back plate armor (ARM-011); check in T-SYS-1 that the Jetson does not throttle with
+  the armor closed.
 
 ## Design issues found while modelling (actions)
 
