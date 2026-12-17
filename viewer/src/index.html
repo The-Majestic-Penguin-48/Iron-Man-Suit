@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suit engineering model</title>
+<meta name="claude:search" content="Interactive 3D engineering model of a wearable powered-armor suit build. Click any part to see what it is, which assembly step installs it, where to buy it and its specifications; explode, x-ray, search and filter by subsystem or assembly phase. Includes a linked bill of materials, assembly manual, wiring diagrams and budget. Similar to a CAD assembly browser or interactive parts catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>MK1 suit</strong><span>engineering model · rev <b id="rev"></b></span></div>
+  <nav class="tabs" aria-label="Views">
+    <a href="#model" data-view="model">3D model</a>
+    <a href="#bom" data-view="bom">Parts &amp; purchasing</a>
+    <a href="#manual" data-view="manual">Assembly manual</a>
+    <a href="#budget" data-view="budget">Budget &amp; calcs</a>
+  </nav>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search part name or ID (e.g. HUD-001)" autocomplete="off" aria-label="Search components">
+    <div id="qres" class="qres" hidden></div>
+  </div>
+</header>
+
+<main>
+  <section id="v-model" class="view">
+    <aside class="side" id="side">
+      <div class="grp">
+        <div class="seg" role="group" aria-label="View mode">
+          <button data-mode="exterior" class="on">Exterior</button>
+          <button data-mode="xray">X-ray</button>
+          <button data-mode="internal">Internal</button>
+        </div>
+        <label class="row">Explode <input id="explode" type="range" min="0" max="100" value="0"></label>
+        <label class="row chk"><input type="checkbox" id="bysub"> Colour internals by subsystem</label>
+        <label class="row chk"><input type="checkbox" id="bystatus"> Colour by purchase / install status</label>
+      </div>
+      <div class="grp">
+        <h3>Armor sections</h3>
+        <div id="regions" class="chips"></div>
+      </div>
+      <div class="grp">
+        <h3>Highlight an assembly phase</h3>
+        <select id="phase"><option value="">None</option></select>
+        <p class="hint" id="phasehint"></p>
+      </div>
+      <div class="grp">
+        <h3>Progress</h3>
+        <div class="prog"><i id="progbar"></i></div>
+        <p class="hint" id="progtxt"></p>
+      </div>
+      <div class="grp tree">
+        <h3>Components by subsystem</h3>
+        <div id="tree"></div>
+      </div>
+    </aside>
+    <div class="stage">
+      <div id="canvas"><p class="loading" id="loading">Loading 3D engine…</p></div>
+      <div class="hud">
+        <span id="hudsel">Click any part of the suit</span>
+        <button id="reset" title="Reset view">Reset view</button>
+        <button id="clear" title="Clear highlight">Clear</button>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="empty">
+        <h2>Select a component</h2>
+        <p>Click a part in the 3D model, pick one from the list or search by name or ID. Each part opens its identification, assembly step, purchasing and technical data.</p>
+        <p class="hint">Tip: switch to <b>Internal</b> and drag <b>Explode</b> to reach the electronics.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="v-bom" class="view" hidden>
+    <div class="wrap">
+      <div class="bomhead">
+        <h1>Parts &amp; purchasing</h1>
+        <div class="bomtools">
+          <select id="bomfilter" aria-label="Filter by status">
+            <option value="">All statuses</option><option>planned</option><option>ordered</option><option>received</option><option>installed</option><option>tested</option>
+          </select>
+          <button id="copystatus">Copy status JSON</button>
+          <span id="copied" class="hint"></span>
+        </div>
+      </div>
+      <p class="hint">Prices marked <b>listing</b> were seen on a real listing on the date shown; <b>estimate</b> must be priced before ordering. Status edits are kept in this browser; use <b>Copy status JSON</b> and paste into <code>data/status.json</code> to make them permanent for everyone.</p>
+      <div id="bomtables"></div>
+    </div>
+  </section>
+
+  <section id="v-manual" class="view" hidden>
+    <div class="wrap manual">
+      <nav class="phasenav scroll" id="phasenav"></nav>
+      <div id="steps"></div>
+    </div>
+  </section>
+
+  <section id="v-budget" class="view" hidden>
+    <div class="wrap" id="budgetwrap"></div>
+  </section>
+</main>
+
+<dialog id="dlg"><div class="dlgbar"><b id="dlgt"></b><button id="dlgx" aria-label="Close">Close</button></div><div id="dlgb"></div></dialog>
+
+<script>/*__DATA__*/</script>
+<script type="module">/*__APP__*/</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "project": "Iron-Man-Suit",
+  "codename": "MK1",
+  "revision": "0.1.0",
+  "revision_date": "2026-12-17",
+  "wearer_reference": {
+    "height_m": 1.80,
+    "note": "All 3D layout coordinates are for a 1.80 m reference wearer (Y up, metres, origin on the floor between the feet, +Z forward). They are replaced by your body-scan data in step S03/S04."
+  },
+  "currency": "USD",
+  "price_basis_legend": {
+    "listing": "Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.",
+    "estimate": "Engineering estimate (no specific listing confirmed). Must be priced before ordering.",
+    "fabricated": "Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.",
+    "owned": "Already owned / included elsewhere."
+  },
+  "subsystems": [
+    {"id": "ARMOR", "name": "Armor shells", "color": "#b3121d"},
+    {"id": "STRUCT", "name": "Structure & load bearing", "color": "#6b7280"},
+    {"id": "POWER", "name": "Power", "color": "#f59e0b"},
+    {"id": "COMPUTE", "name": "Computing & data bus", "color": "#22c55e"},
+    {"id": "HUD", "name": "Heads-up display", "color": "#06b6d4"},
+    {"id": "HELMET", "name": "Helmet electronics", "color": "#3b82f6"},
+    {"id": "SENSORS", "name": "Sensors & cameras", "color": "#a855f7"},
+    {"id": "AUDIO", "name": "Audio & voice", "color": "#ec4899"},
+    {"id": "LIGHTING", "name": "Lighting & effects", "color": "#facc15"},
+    {"id": "ACTUATION", "name": "Actuators & mechanisms", "color": "#f97316"},
+    {"id": "COOLING", "name": "Cooling & ventilation", "color": "#38bdf8"},
+    {"id": "DECOR", "name": "Decorative (non-functional) weapon styling", "color": "#d4a017"},
+    {"id": "HARDWARE", "name": "Hardware & wiring consumables", "color": "#94a3b8"},
+    {"id": "FAB", "name": "Fabrication materials", "color": "#a3a3a3"},
+    {"id": "TOOLS", "name": "Workshop tools & safety equipment", "color": "#737373"}
+  ],
+  "phases": [
+    {"id": "P0", "name": "Workshop & safety setup"},
+    {"id": "P1", "name": "Body capture & digital fitting"},
+    {"id": "P2", "name": "Armor fabrication & finishing"},
+    {"id": "P3", "name": "Structure, strapping & unpowered fit"},
+    {"id": "P4", "name": "Power system (bench)"},
+    {"id": "P5", "name": "Compute & data bus (bench)"},
+    {"id": "P6", "name": "Sensors & audio"},
+    {"id": "P7", "name": "Lighting & effects"},
+    {"id": "P8", "name": "Helmet electronics & HUD"},
+    {"id": "P9", "name": "Actuators & mechanisms"},
+    {"id": "P10", "name": "Cooling & ventilation"},
+    {"id": "P11", "name": "Software (JARVIS) install"},
+    {"id": "P12", "name": "System integration"},
+    {"id": "P13", "name": "Testing, qualification & maintenance"}
+  ],
+  "rails": [
+    {"id": "A15", "name": "Bank A - 15 V USB-PD contract", "source": "PWR-001 via PWR-003", "v": 15.0, "limit_a": 3.0, "eff": 1.0, "note": "Feeds the Jetson DC jack directly (9-20 V input range). 15 V chosen, not 20 V, so PD tolerance cannot exceed the 20 V jack maximum."},
+    {"id": "USB", "name": "Jetson USB ports (5 V from carrier)", "source": "CMP-001", "v": 5.0, "limit_a": 3.0, "eff": 0.9, "parent": "A15", "note": "USB peripheral power is drawn through the Jetson carrier; counted against Bank A."},
+    {"id": "B20", "name": "Bank B - 20 V USB-PD contract", "source": "PWR-002 via PWR-003", "v": 20.0, "limit_a": 5.0, "eff": 1.0, "note": "Feeds the fused distribution board PWR-007 and the three buck regulators."},
+    {"id": "L5", "name": "5 V logic rail", "source": "PWR-005 #1", "v": 5.0, "limit_a": 5.5, "eff": 0.9, "parent": "B20"},
+    {"id": "LED5", "name": "5 V LED rail (via E-stop)", "source": "PWR-005 #2", "v": 5.0, "limit_a": 5.5, "eff": 0.9, "parent": "B20"},
+    {"id": "S6", "name": "6 V servo rail (via E-stop)", "source": "PWR-006", "v": 6.0, "limit_a": 5.5, "eff": 0.9, "parent": "B20"}
+  ],
+  "diagrams": {
+    "D-POWER": {"title": "Power distribution & protection", "file": "docs/diagrams/power.svg"},
+    "D-BUS": {"title": "Data bus & compute topology", "file": "docs/diagrams/bus.svg"},
+    "D-HELMET": {"title": "Helmet layout (side section)", "file": "docs/diagrams/helmet.svg"},
+    "D-FACEPLATE": {"title": "Faceplate actuation & safety interlocks", "file": "docs/diagrams/faceplate.svg"},
+    "D-DOFF": {"title": "Emergency removal sequence", "file": "docs/diagrams/doffing.svg"}
+  }
+}

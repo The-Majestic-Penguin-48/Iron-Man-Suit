@@ -1,0 +1,5 @@
+{
+  "_comment": "Purchase / build status per component ID. Values: planned | ordered | received | installed | tested. Edit here (or in the viewer, then 'Copy status JSON' and paste here) and re-run tools/build.py.",
+  "updated": "2026-12-17",
+  "items": {}
+}

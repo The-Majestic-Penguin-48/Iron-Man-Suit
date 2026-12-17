@@ -1,0 +1,46 @@
+# Iron-Man-Suit — MK1 engineering project
+
+A real, wearable, Iron Man-inspired suit, engineered as one connected system:
+
+| Open this | What it is |
+|---|---|
+| [`index.html`](index.html) | **Interactive 3D engineering model.** Click any part → identification, assembly step, purchasing and technical data. Explode, X-ray, internal view, hide sections, highlight a phase or a manual step, search by name/ID, track purchase/install status. Open it in a browser (needs internet once for the 3D library). |
+| [`docs/MASTER_PROJECT.md`](docs/MASTER_PROJECT.md) | Master project document: vision, architecture, decisions, risks, roadmap, progress. |
+| [`docs/BOM.md`](docs/BOM.md) · [`bom.csv`](bom.csv) | Bill of materials with costs, sources, status and links to the model and manual. |
+| [`docs/ASSEMBLY_MANUAL.md`](docs/ASSEMBLY_MANUAL.md) | 48-step assembly manual (14 phases) with diagrams, safety checks and 3D links. |
+| [`docs/ENGINEERING_CALCS.md`](docs/ENGINEERING_CALCS.md) | Power budget, runtime, mass, servo torque & pinch force, helmet CO₂, thermal, voltage drop, CAN bus load. |
+| [`docs/SAFETY.md`](docs/SAFETY.md) | Safety requirements and test gates. Read before any powered or worn test. |
+| [`docs/JARVIS_ARCHITECTURE.md`](docs/JARVIS_ARCHITECTURE.md) · [`jarvis/`](jarvis/) | The suit's local AI assistant: architecture and working Python code (runs in simulation mode on any PC). |
+| [`firmware/`](firmware/) | ESP32-S3 firmware for the CAN hub and the four body nodes. |
+| [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) | Sources, verified vs estimated facts, open questions. |
+
+## One source of truth
+
+Everything is generated from `data/`:
+
+```
+data/components.json   every component: ID, function, specs, price, supplier, 3D placement
+data/steps.json        every assembly step: phase, prerequisites, parts installed/used
+data/meta.json         subsystems, phases, power rails, diagrams
+data/status.json       purchased / installed / tested status per component ID
+        │
+        └── python3 tools/build.py
+              ├─ validates every cross-reference (fails on a broken ID)
+              ├─ docs/BOM.md + bom.csv
+              ├─ docs/ASSEMBLY_MANUAL.md
+              ├─ docs/ENGINEERING_CALCS.md
+              ├─ docs/diagrams/*.svg
+              └─ index.html (3D model with all data inlined)
+```
+
+Change a component once in `data/components.json`, run the build, and the 3D model, BOM, manual and calculations all update together. Component IDs (e.g. `HUD-001`) are identical everywhere.
+
+```bash
+python3 tools/build.py
+```
+
+## Current status (rev 0.1.0)
+
+Design and research phase. Nothing purchased yet. Start with phase P0 in the manual. The first purchase gate is the **HUD video-chain bench test (S32)** and the **power-bank 15 V check (S18)**: both are flagged in the BOM as must-verify before buying the rest of their subsystems.
+
+Weapon-styled parts (shoulder pods, forearm emitters) are sealed decorative props with LED effects only. Nothing in this project launches, emits laser light or stores harmful energy.
