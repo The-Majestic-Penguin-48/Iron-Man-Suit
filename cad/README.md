@@ -18,6 +18,7 @@ one test piece of each fit (bearing pocket, insert hole, ring seat) and tune `cl
 | [`helmet_interior.scad`](helmet_interior.scad) | `hud_brow_bar`, `hud_stalk`, `hud_pad` (TPU 95A), `cable_clip` (×4), `eye_led_channel` (×2, **black**) | HUD-004, HLM-003 | PETG; pad TPU |
 | [`shoulder_pod.scad`](shoulder_pod.scad) | `shoulder_pod`, `shoulder_pod_base` (×2, mirror for the right side) | DEC-001, ACT-003 | pod PLA+ (decorative), base PETG |
 | [`forearm_emitter.scad`](forearm_emitter.scad) | `emitter_body`, `emitter_diffuser` (×2 each) | DEC-002 (holds a 6-LED cut of LGT-002) | body PLA+; diffuser white/opal PETG, or 2 mm opal acrylic cut to 106 × 21 mm |
+| [`back_flap.scad`](back_flap.scad) | `back_flap` (×2, mirror one in the slicer) | DEC-004 | PLA+ |
 | [`back_frame.scad`](back_frame.scad) | `back_plate_lower`, `back_plate_upper`, `back_retention_bar` (×4), `back_splice` (×3) | STR-004 (holds PWR-001/002, CMP-001, PWR-005/006/007/012, CMP-003, CLG-003) | PETG or ASA — **not PLA** |
 
 ![Faceplate hinge assembly](img/faceplate_hinge.png)
@@ -109,7 +110,17 @@ bay. The strip width (10.2 mm) and thickness (3 mm) are typical for 60 LED/m RGB
 change `strip_w`/`strip_t` before printing. Brightness is capped in firmware like every other zone
 (SAFETY.md §4).
 
+## Back flaps (static)
+
+![Back flap on a stand-in for the back plate](img/back_flap.png)
+
+Static panels (DEC-004): they do not move in v1, so they have no hinge, spring or actuator. Corners have a
+6 mm radius because people standing behind the wearer can walk into them. Each flap stands 6 mm off the back
+plate (ARM-011) on two posts with M3 heat-set inserts; the screws go through ARM-011 from the inside. Place them
+so they do **not** cover the fan intake or exhaust openings in ARM-011 (the air path in SAFETY.md §5 and
+T-VENT-1): the 6 mm gap is for the look and for panel airflow, not a substitute for clear fan openings.
+
 ## Not yet modelled
 
-The armor shells themselves (fitted to the wearer's scan in S04) and the back flaps (DEC-004). Everything with a mechanical or safety function now has a
+The armor shells themselves, which are fitted to the wearer's scan in S04. Everything with a mechanical or safety function now has a
 parametric source here; every part still needs its bought-part dimensions measured before printing.

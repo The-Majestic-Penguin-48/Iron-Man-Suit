@@ -1007,8 +1007,10 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 ### DEC-004 - Back flaps (static 'flight' flaps)
 
 - **Purpose:** Static movie-style back flaps (non-moving in v1).
-- **How it works:** Printed panels screwed to ARM-011.
+- **How it works:** Printed panels standing 6 mm off ARM-011 on two posts, screwed from inside into M3 inserts. Rounded corners; must not cover the fan openings.
 - **Location:** Back plate
+- **Specifications:** Corners: 6 mm radius (no points); Fan openings: Must stay uncovered
+- **Dimensions (mm):** approx. 80 W x 160 L x 9 H
 - **Materials:** PLA+
 - **Connects to:** [ARM-011](#arm-011)
 
