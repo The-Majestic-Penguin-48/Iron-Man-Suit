@@ -662,18 +662,19 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Also uses:** [CMP-004](BOM.md#cmp-004)
 
-**Materials:** USB cable, Arduino IDE / arduino-cli with ESP32 core
+**Materials:** USB-C cable; PlatformIO (pip install platformio)
 
 **Instructions:**
 
-1. Install the ESP32 Arduino core; open firmware/hub/hub.ino and flash CMP-003.
-2. Open firmware/node/node.ino, set NODE_ROLE (HELMET, CHEST, ARM_L, ARM_R), flash each CMP-004 and label it.
-3. Open the serial monitor: each node prints its role and CAN status every second.
-4. Mark each board with its role and component instance.
+1. Install PlatformIO and build everything once: cd firmware && pio run (all five environments must compile).
+2. Flash the hub through its native USB port: pio run -e hub -t upload. It enumerates on the Jetson as /dev/ttyACM*.
+3. Flash each node with its role: pio run -e helmet|chest|arm_l|arm_r -t upload --upload-port <port>; label each board with its role and component instance.
+4. Connect the hub to the Jetson, start one node on the bench bus, run python -m jarvis.tools.buscheck --seconds 5: that node must show >= 4 heartbeats/s.
+5. Run the host logic tests: g++ -std=c++17 -I firmware/include firmware/test/host/test_face_logic.cpp -o face_test && ./face_test (all checks pass).
 
 ![D-BUS](diagrams/bus.svg)
 
-**Expected result:** All five boards report their role.
+**Expected result:** All five boards flashed; buscheck sees each node; host logic tests pass.
 
 **3D model:** [show the components of this step](../index.html#step-S23)
 
@@ -1026,9 +1027,10 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 1. Connect one servo at a time to the bus adapter (ACT-002) on the S6 rail; assign IDs: 1 = faceplate L, 2 = faceplate R, 3 = pod L, 4 = pod R.
 2. Write EEPROM limits: angle window matching the mechanism, max speed, torque limit (start at 25%).
-3. Measure the force at a 100 mm lever with the force gauge at the chosen torque limit; record it.
-4. Verify stall detection: block the horn by hand - firmware must stop and reverse within 200 ms.
-5. Verify the bus-silence failsafe: stop CAN traffic - the helmet node must drive the faceplate OPEN and hold it there within 1 s.
+3. Calibrate the end positions: open the helmet node's USB serial console (pio device monitor), type 'torque off', move the mechanism by hand to fully closed, 'cal closed', to fully open (75 deg), 'cal open', then 'torque on' and 'cal show'. Until both ends are stored the node keeps the servos limp and refuses to close.
+4. Measure the force at a 100 mm lever with the force gauge at the chosen torque limit; record it.
+5. Verify stall detection: block the horn by hand - firmware must stop and reverse within 200 ms.
+6. Verify the bus-silence failsafe: stop CAN traffic - the helmet node must drive the faceplate OPEN and hold it there within 1 s.
 
 ![D-FACEPLATE](diagrams/faceplate.svg)
 
@@ -1057,11 +1059,12 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Instructions:**
 
 1. Press 623ZZ bearings into the hinge bosses, fit shoulder bolts, couple the servo horns via the dog clutch.
-2. Test the manual release (ACT-004): one pull, faceplate swings free, by hand, with the power off.
-3. Test the open detent: with the faceplate open, press the E-stop (servo power cut) - the faceplate must stay open.
-4. Test on a mannequin head (not a person): open by voice/command, close only while HLM-005 is held, stop when released.
-5. Test auto-open triggers: fan unplugged, CO2 simulated high, bus lost, low battery -> faceplate opens.
-6. Record in test log T-FACE-1.
+2. Re-calibrate with the faceplate fitted (helmet node console, as in S35): 'torque off', close by hand → 'cal closed', open to the detent → 'cal open', 'torque on'. The bench values from S35 are not valid once the linkage is installed.
+3. Test the manual release (ACT-004): one pull, faceplate swings free, by hand, with the power off.
+4. Test the open detent: with the faceplate open, press the E-stop (servo power cut) - the faceplate must stay open.
+5. Test on a mannequin head (not a person): open by voice/command, close only while HLM-005 is held, stop when released.
+6. Test auto-open triggers: fan unplugged, CO2 simulated high, bus lost, low battery -> faceplate opens.
+7. Record in test log T-FACE-1.
 
 ![D-FACEPLATE](diagrams/faceplate.svg)
 
@@ -1088,8 +1091,9 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Instructions:**
 
 1. Mount ACT-003 in each pauldron; attach DEC-001 on a printed arm.
-2. Set angle limits so the pod never swings toward the head.
-3. Test with the arm at all positions: the pod must not hit the helmet or pinch the shoulder.
+2. Calibrate on the chest node console the same way as S35: 'torque off', stow → 'cal closed', raise → 'cal open', 'torque on'. Uncalibrated pods never move.
+3. Set angle limits so the pod never swings toward the head.
+4. Test with the arm at all positions: the pod must not hit the helmet or pinch the shoulder.
 
 **Expected result:** Pods deploy in ~1 s; no clash at any arm position.
 

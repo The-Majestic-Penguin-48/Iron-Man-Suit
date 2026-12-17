@@ -28,10 +28,31 @@ cd firmware && pio run
 pio run -e helmet -t upload --upload-port /dev/ttyACM1
 ```
 
+Host tests of the faceplate/breathing logic (`include/face_logic.h`, no hardware needed):
+
+```bash
+g++ -std=c++17 -Wall -I include test/host/test_face_logic.cpp -o face_test && ./face_test
+```
+
 Status: all five environments **compile** (Arduino-ESP32 core via `espressif32@6.9.0`, checked
-2026-12-17). Nothing has run on hardware yet. Placeholders to fix on the bench are marked in the
-code: servo calibration (`OPEN_POS_*`, `CLOSED_POS_*`, pod positions), FSR thresholds, eye strip
-type (RGB vs RGBW), STS register map and adapter echo (`STS_ECHO`).
+2026-12-17) and the 32 host checks pass. Nothing has run on hardware yet. Still to confirm on the
+bench: FSR thresholds, eye strip type (RGB vs RGBW), STS register map and adapter echo (`STS_ECHO`).
+
+## Servo calibration (S35–S37)
+
+Servo end positions are stored in the node's flash (NVS), not in the code. Open the node's USB serial
+console (`pio device monitor`) and type:
+
+| Command | Effect |
+|---|---|
+| `cal show` | stored positions, live positions and loads |
+| `torque off` | servos limp: move the mechanism by hand |
+| `cal closed` | store current positions as closed (faceplate) / stowed (pods) |
+| `cal open` | store current positions as open / raised |
+| `torque on` | servos hold again |
+| `cal reset` | forget calibration |
+
+An uncalibrated helmet keeps its servos limp and refuses to close; uncalibrated pods never move.
 
 ## Safety logic in firmware (the layer that works without the Jetson)
 

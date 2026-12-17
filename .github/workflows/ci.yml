@@ -24,5 +24,7 @@ jobs:
         with:
           path: ~/.platformio
           key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Host tests of the faceplate safety logic
+        run: g++ -std=c++17 -Wall -Wextra -I firmware/include firmware/test/host/test_face_logic.cpp -o face_test && ./face_test
       - run: pip install platformio
       - run: cd firmware && pio run

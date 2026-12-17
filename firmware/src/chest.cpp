@@ -4,6 +4,7 @@
 #if defined(ROLE_CHEST)
 #include <Adafruit_BME680.h>
 #include <Wire.h>
+#include "calib.h"
 #include "leds.h"
 #include "node_common.h"
 #include "pins.h"
@@ -12,10 +13,10 @@
 using namespace proto;
 const uint8_t node::SELF = CHEST;
 
-// ---- pods (placeholders; calibrate in manual step S36)
+// ---- pods: end positions stored in NVS from the serial console (include/calib.h, step S37)
 static const uint8_t POD_L = 3, POD_R = 4;
-static const int POD_DOWN_L = 2048, POD_UP_L = 2048 + 682;   // 60 deg
-static const int POD_DOWN_R = 2048, POD_UP_R = 2048 - 682;
+static Calib cal("pods", POD_L, POD_R);      // "closed" = stowed down, "open" = up
+static LineReader console;
 static const uint16_t POD_TORQUE_PERMILLE = 250;
 static const int POD_STALL_PERMILLE = 200;
 static sts::Bus servos(Serial1);
@@ -32,6 +33,7 @@ static bool extOk = false, intOk = false;
 static float tExt = 0, rhExt = 0, pHpa = 0, tInt = 0, rhInt = 0;
 
 static void podsGo(uint8_t up) {
+  if (!cal.valid()) { podState = 3; return; }   // uncalibrated: never move
   podTarget = up;
   podMoveStart = millis();
   podState = 2;
@@ -39,8 +41,8 @@ static void podsGo(uint8_t up) {
     servos.torqueLimit(id, POD_TORQUE_PERMILLE);
     servos.torque(id, true);
   }
-  servos.moveTo(POD_L, up ? POD_UP_L : POD_DOWN_L, 800, 20);
-  servos.moveTo(POD_R, up ? POD_UP_R : POD_DOWN_R, 800, 20);
+  servos.moveTo(POD_L, up ? cal.openA : cal.closedA, 800, 20);
+  servos.moveTo(POD_R, up ? cal.openB : cal.closedB, 800, 20);
 }
 static void podsStop() {
   for (uint8_t id : {POD_L, POD_R}) {
@@ -56,7 +58,7 @@ static void podTick() {
   podLoad = max(servos.load(POD_L), servos.load(POD_R));
   if (pl < 0) { podState = 3; node::flags |= 0x02; return; }   // bus dead: E-stop
   node::flags &= ~0x02;
-  int goal = podTarget ? POD_UP_L : POD_DOWN_L;
+  int goal = podTarget ? cal.openA : cal.closedA;
   if (abs(pl - goal) < 20) { podState = podTarget; return; }
   if (podLoad > POD_STALL_PERMILLE) {
     if (!stallSince) stallSince = millis();
@@ -85,6 +87,7 @@ void roleSetup() {
   }
   if (!extOk || !intOk) node::event(E_SENSOR_FAIL, extOk ? 2 : 1);
   servos.begin(PIN_SERVO_RX, PIN_SERVO_TX);
+  cal.load();
   reactor.begin(); accent.begin(); boots.begin();
   reactor.set(M_BOOT, 200); accent.set(M_IDLE, 60); boots.set(M_IDLE, 40);
   podsGo(0);                     // power-up: stow
@@ -97,13 +100,16 @@ void roleLoop() {
     podTick();
     reactor.render(); accent.render(); boots.render();
   }
-  envPoll();     // performReading() blocks ~ tens of ms with the heater off (estimate); OK at 0.5 Hz
+  envPoll();
+  String line;
+  if (console.poll(line) && !cal.console(servos, line)) Serial.println("commands: cal show|cal open|cal closed|cal reset|torque on|torque off");     // performReading() blocks ~ tens of ms with the heater off (estimate); OK at 0.5 Hz
 }
 
 void roleCommand(uint8_t seq, const uint8_t* d, uint8_t len) {
   switch (d[0]) {
     case C_PODS:
       if (len < 2) { node::ack(seq, false, A_BADARG); break; }
+      if (!cal.valid()) { node::ack(seq, false, A_UNSAFE); break; }
       if (d[1] == P_UP) { if (node::busSilent) { node::ack(seq, false, A_UNSAFE); break; } podsGo(1); }
       else if (d[1] == P_DOWN) podsGo(0);
       else podsStop();

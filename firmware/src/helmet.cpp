@@ -11,6 +11,8 @@
 #include <Adafruit_BNO08x.h>
 #include <Adafruit_MLX90640.h>
 #include <Wire.h>
+#include "calib.h"
+#include "face_logic.h"
 #include "leds.h"
 #include "node_common.h"
 #include "pins.h"
@@ -19,25 +21,15 @@
 using namespace proto;
 const uint8_t node::SELF = HELMET;
 
-// ---------------- faceplate calibration (set in manual step S35; values are placeholders)
+// ---------------- faceplate (logic in include/face_logic.h, host-tested)
 static const uint8_t SERVO_L = 1, SERVO_R = 2;
-static const int OPEN_POS_L = 2048 + 853, CLOSED_POS_L = 2048;   // 853 steps = 75 deg
-static const int OPEN_POS_R = 2048 - 853, CLOSED_POS_R = 2048;   // right servo mirrored
 static const uint16_t TORQUE_LIMIT_PERMILLE = 250;              // 25 % (ENGINEERING_CALCS sec. 3)
-static const int STALL_LOAD_PERMILLE = 200;                      // 80 % of the limit
-static const uint32_t STALL_MS = 150;
-static const int STEP_PER_TICK = 18;                             // 20 ms tick -> ~62 deg/s
-static const uint32_t SERVO_DEAD_MS = 300;
-
 static sts::Bus servos(Serial1);
-static int facePos = 853;            // 0 = closed, 853 = open (common coordinate)
-static int faceTarget = 853;
-static FaceState faceState = FS_UNKNOWN;
-static bool servoAlive = false;
-static uint32_t lastServoOk = 0, stallSince = 0, lastTick = 0;
+static Calib cal("face", SERVO_L, SERVO_R);
+static LineReader console;
+static face::Controller fc;
+static uint32_t lastTick = 0;
 static int lastLoad = 0;
-static uint8_t whyLastOpen = W_NONE;
-static bool closeArmed = false;
 
 // ---------------- fans
 static const int FAN_PWM[4] = {PIN_FAN_PWM_0, PIN_FAN_PWM_1, PIN_FAN_PWM_2, PIN_FAN_PWM_3};
@@ -45,7 +37,7 @@ static const int FAN_TACH[4] = {PIN_FAN_TACH_0, PIN_FAN_TACH_1, PIN_FAN_TACH_2, 
 static volatile uint32_t tachCount[4];
 static uint16_t fanRpm[4];
 static uint8_t fanDutyPct = 60;
-static uint32_t lastRpmCalc = 0, fanLowSince[4];
+static uint32_t lastRpmCalc = 0;
 static void IRAM_ATTR tach0() { tachCount[0]++; }
 static void IRAM_ATTR tach1() { tachCount[1]++; }
 static void IRAM_ATTR tach2() { tachCount[2]++; }
@@ -55,7 +47,6 @@ static void IRAM_ATTR tach3() { tachCount[3]++; }
 static const uint8_t SCD41_ADDR = 0x62;
 static uint16_t co2 = 0;
 static uint32_t lastCo2Ok = 0, nextCo2Poll = 0;
-static bool co2Fault = false;
 
 static uint8_t sensirionCrc(const uint8_t* d) {
   uint8_t crc = 0xFF;
@@ -104,100 +95,51 @@ static Adafruit_MLX90640 mlx;
 static volatile int16_t thermalMax10 = 0;
 static bool btnHeld() { return digitalRead(PIN_CLOSE_BTN) == LOW; }
 
-// ---------------- faceplate control
-static void event(Evt e, uint8_t a = 0) { node::event(e, a); }
+// ---------------- faceplate + breathing safety
 static void setFan(uint8_t pct) {
   fanDutyPct = max<uint8_t>(FAN_MIN_DUTY_PCT, min<uint8_t>(100, pct));
   for (int i = 0; i < 4; i++) ledcWrite(i, fanDutyPct * 255 / 100);
-}
-static void openFace(Why why) {
-  faceTarget = 853;
-  closeArmed = false;
-  if (why != W_NONE && whyLastOpen != why && facePos < 850) event(E_AUTO_OPEN, why);
-  if (why != W_NONE) whyLastOpen = why;
-}
-
-static void writeServos(int p) {
-  int l = CLOSED_POS_L + (OPEN_POS_L - CLOSED_POS_L) * p / 853;
-  int r = CLOSED_POS_R + (OPEN_POS_R - CLOSED_POS_R) * p / 853;
-  servos.moveTo(SERVO_L, l, 1500, 30);
-  servos.moveTo(SERVO_R, r, 1500, 30);
 }
 
 static void servoInit() {
   for (uint8_t id : {SERVO_L, SERVO_R}) {
     servos.torqueLimit(id, TORQUE_LIMIT_PERMILLE);
-    servos.torque(id, true);
+    servos.torque(id, cal.valid());       // uncalibrated: stay limp
+  }
+}
+
+static face::Inputs readInputs() {
+  face::Inputs in;
+  in.now = millis();
+  in.btn = btnHeld();
+  in.co2 = co2;
+  in.lastCo2Ok = lastCo2Ok;
+  for (int i = 0; i < 4; i++) in.fanRpm[i] = fanRpm[i];
+  in.busSilent = node::busSilent;
+  int raw = cal.valid() ? servos.position(SERVO_L) : -1;
+  if (raw >= 0) {
+    in.pos = constrain(cal.fromRawA(raw, face::OPEN_STEPS), 0, face::OPEN_STEPS);
+    in.load = max(servos.load(SERVO_L), servos.load(SERVO_R));
+    lastLoad = in.load;
+  }
+  return in;
+}
+
+static void handle(const face::Output& o) {
+  if (o.fanFull) setFan(100);
+  if (o.evt) node::event(o.evt, o.evtArg);
+  if (o.writePos >= 0) {
+    servos.moveTo(SERVO_L, cal.rawA(o.writePos, face::OPEN_STEPS), 1500, 30);
+    servos.moveTo(SERVO_R, cal.rawB(o.writePos, face::OPEN_STEPS), 1500, 30);
   }
 }
 
 static void faceTick() {
-  // read actual position from the left servo (both are mechanically tied through the faceplate)
-  int raw = servos.position(SERVO_L);
-  int ld = servos.load(SERVO_L);
-  int ld2 = servos.load(SERVO_R);
-  uint32_t now = millis();
-  if (raw >= 0) {
-    if (!servoAlive) servoInit();              // power just came back (E-stop released): re-apply limits
-    servoAlive = true;
-    lastServoOk = now;
-    int p = (raw - CLOSED_POS_L) * 853 / (OPEN_POS_L - CLOSED_POS_L);
-    // moved by hand (manual release) while we were holding still?
-    if (faceState != FS_OPENING && faceState != FS_CLOSING && abs(p - facePos) > 50) {
-      event(E_FACE_MANUAL);
-      faceTarget = p;
-    }
-    facePos = constrain(p, 0, 853);
-    lastLoad = max(ld, ld2);
-  } else if (now - lastServoOk > SERVO_DEAD_MS) {
-    servoAlive = false;                       // S6 cut by E-stop or wiring fault
-    faceState = FS_LIMP;
-    node::flags |= 0x02;
-    return;
-  }
-  node::flags &= ~0x02;
-
-  bool closing = faceTarget < facePos;
-  if (closing && (!btnHeld() || !closeArmed)) {     // hold-to-run: let go = stop where it is
-    faceTarget = facePos;
-    closeArmed = false;
-    closing = false;
-  }
-  if (closing && lastLoad > STALL_LOAD_PERMILLE) {
-    if (!stallSince) stallSince = now;
-    if (now - stallSince > STALL_MS) {
-      event(E_FACE_STALLED);
-      stallSince = 0;
-      openFace(W_NONE);
-    }
-  } else {
-    stallSince = 0;
-  }
-  if (faceTarget != facePos) {
-    int step = constrain(faceTarget - facePos, -STEP_PER_TICK, STEP_PER_TICK);
-    writeServos(facePos + step);
-    faceState = step > 0 ? FS_OPENING : FS_CLOSING;
-  } else {
-    faceState = facePos >= 850 ? FS_OPEN : facePos <= 3 ? FS_CLOSED : FS_STOPPED;
-  }
-}
-
-// ---------------- autonomous safety
-static void safetyTick() {
-  uint32_t now = millis();
-  bool closedish = facePos < 845;
-  co2Fault = (now - lastCo2Ok > 15000);
-  node::flags = (node::flags & ~0x01) | (co2Fault ? 0x01 : 0);
-  if (co2 >= CO2_OPEN_PPM) { openFace(W_CO2); setFan(100); }
-  if (closedish && co2Fault) openFace(W_SENSOR);
-  for (int i = 0; i < 4; i++) {
-    if (fanRpm[i] < FAN_MIN_RPM) {
-      if (!fanLowSince[i]) fanLowSince[i] = now;
-      if (closedish && now - fanLowSince[i] > 2000) openFace(W_FAN);
-    } else {
-      fanLowSince[i] = 0;
-    }
-  }
+  bool wasAlive = fc.servoAlive;
+  face::Inputs in = readInputs();
+  handle(fc.tick(in));
+  if (fc.servoAlive && !wasAlive) servoInit();   // power back after E-stop: re-apply RAM settings
+  node::flags = (node::flags & ~0x03) | (fc.co2Fault || !cal.valid() ? 0x01 : 0) | (fc.servoAlive ? 0 : 0x02);
 }
 
 // ---------------- thermal camera on core 0 (getFrame blocks for hundreds of ms)
@@ -239,13 +181,14 @@ void roleSetup() {
     mlx.setRefreshRate(MLX90640_4_HZ);
     xTaskCreatePinnedToCore(thermalTask, "thermal", 8192, nullptr, 1, nullptr, 0);
   } else {
-    event(E_SENSOR_FAIL, 2);
+    node::event(E_SENSOR_FAIL, 2);
   }
   servos.begin(PIN_SERVO_RX, PIN_SERVO_TX);
+  cal.load();
   servoInit();
   eyes.begin();
   eyes.set(M_BOOT, 180);
-  faceTarget = 853;               // power-up: always go open
+  fc.open(W_NONE);                // power-up: always go open
 }
 
 void roleLoop() {
@@ -253,7 +196,6 @@ void roleLoop() {
   if (now - lastTick >= 20) {
     lastTick = now;
     faceTick();
-    safetyTick();
     eyes.render();
   }
   if (now - lastRpmCalc >= 1000) {
@@ -268,6 +210,8 @@ void roleLoop() {
     }
   }
   co2Poll();
+  String line;
+  if (console.poll(line) && !cal.console(servos, line)) Serial.println("commands: cal show|cal open|cal closed|cal reset|torque on|torque off");
   if (imuOk && imu.getSensorEvent(&imuVal) && imuVal.sensorId == SH2_GAME_ROTATION_VECTOR) {
     float qr = imuVal.un.gameRotationVector.real, qi = imuVal.un.gameRotationVector.i;
     float qj = imuVal.un.gameRotationVector.j, qk = imuVal.un.gameRotationVector.k;
@@ -281,13 +225,11 @@ void roleCommand(uint8_t seq, const uint8_t* d, uint8_t len) {
   switch (d[0]) {
     case C_FACE: {
       uint8_t a = len > 1 ? d[1] : 255;
-      if (a == F_OPEN) { openFace(W_NONE); node::ack(seq, true); }
-      else if (a == F_STOP) { faceTarget = facePos; node::ack(seq, true); }
+      if (a == F_OPEN) { fc.open(W_NONE); node::ack(seq, true); }
+      else if (a == F_STOP) { fc.stop(); node::ack(seq, true); }
       else if (a == F_CLOSE) {
-        if (!servoAlive) node::ack(seq, false, A_ESTOP);
-        else if (!btnHeld()) node::ack(seq, false, A_BUTTON);
-        else if (node::busSilent || co2Fault || co2 >= CO2_CLOSE_BLOCK_PPM) node::ack(seq, false, A_UNSAFE);
-        else { closeArmed = true; faceTarget = 0; node::ack(seq, true); }
+        AckErr e = cal.valid() ? fc.close(readInputs()) : A_UNSAFE;
+        node::ack(seq, e == A_OK, e);
       } else node::ack(seq, false, A_BADARG);
       break;
     }
@@ -302,7 +244,9 @@ void roleCommand(uint8_t seq, const uint8_t* d, uint8_t len) {
 }
 
 void roleSafe(Why why) {
-  openFace(why);
+  face::Output o;
+  fc.safe(why, &o);
+  handle(o);
   setFan(100);
   eyes.set(M_IDLE, 60);
 }
@@ -310,12 +254,12 @@ void roleSafe(Why why) {
 void roleTelemetry() {
   uint8_t d[8];
   put16(d, co2);
-  d[2] = faceState;
-  d[3] = uint8_t(facePos * 75 / 853);
+  d[2] = fc.state;
+  d[3] = uint8_t(fc.pos * 75 / face::OPEN_STEPS);
   d[4] = uint8_t(min(255, lastLoad / 10));
   d[5] = btnHeld();
   d[6] = node::flags;
-  d[7] = whyLastOpen;
+  d[7] = fc.whyLastOpen;
   canbus::send(T_TEL1, node::SELF, d, 8);
   for (int i = 0; i < 4; i++) put16(d + 2 * i, fanRpm[i]);
   canbus::send(T_TEL2, node::SELF, d, 8);
