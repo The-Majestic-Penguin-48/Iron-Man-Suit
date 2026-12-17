@@ -9,7 +9,7 @@ A real, wearable, Iron Man-inspired suit, engineered as one connected system:
 | [`docs/BOM.md`](docs/BOM.md) · [`bom.csv`](bom.csv) | Bill of materials with costs, sources, status and links to the model and manual. |
 | [`docs/ASSEMBLY_MANUAL.md`](docs/ASSEMBLY_MANUAL.md) | 48-step assembly manual (14 phases) with diagrams, safety checks and 3D links. |
 | [`docs/ENGINEERING_CALCS.md`](docs/ENGINEERING_CALCS.md) | Power budget, runtime, mass, servo torque & pinch force, helmet CO₂, thermal, voltage drop, CAN bus load. |
-| [`docs/SAFETY.md`](docs/SAFETY.md) | Safety requirements and test gates. Read before any powered or worn test. |
+| [`docs/SAFETY.md`](docs/SAFETY.md) · [`docs/TEST_PROCEDURES.md`](docs/TEST_PROCEDURES.md) | Safety requirements, test gates, and the procedures + record sheets for each gate. Read before any powered or worn test. |
 | [`docs/JARVIS_ARCHITECTURE.md`](docs/JARVIS_ARCHITECTURE.md) · [`jarvis/`](jarvis/) | The suit's local AI assistant: architecture and working Python code (runs in simulation mode on any PC). |
 | [`firmware/`](firmware/) | ESP32-S3 firmware for the CAN hub and the four body nodes (PlatformIO; compiles for all five boards; host-tested faceplate safety logic). |
 | [`cad/`](cad/) | Parametric OpenSCAD sources and STLs for the functional printed parts: faceplate hinge, servo cradle, manual release, open detent, fan mounts, arc reactor, palm bezel, umbilical clamp. |

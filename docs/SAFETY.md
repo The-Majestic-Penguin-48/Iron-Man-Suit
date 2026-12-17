@@ -153,7 +153,8 @@ fan thresholds. `config.load()` refuses to start if `faceplate_close_needs_butto
 
 ## 12. Test gates
 
-A gate must pass, with results recorded in `docs/PROGRESS.md`, before work past it.
+A gate must pass, with results recorded in `docs/PROGRESS.md`, before work past it. Step-by-step
+procedures and record sheets: [TEST_PROCEDURES.md](TEST_PROCEDURES.md).
 
 | Gate | After step | Pass criteria | Unlocks |
 |---|---|---|---|
