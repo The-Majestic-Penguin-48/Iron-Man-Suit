@@ -26,6 +26,9 @@ Nothing here was bought or measured yet.
 | Arducam B0196 IMX219 USB UVC camera | ~$31.56 (RobotShop US, out of stock at the time); £28.80 The Pi Hut | Verified (listings) | [Arducam B0196](https://www.arducam.com/product/b0196arducam-8mp-1080p-usb-camera-module-1-4-cmos-imx219-mini-uvc-usb2-0-webcam-board-with-1-64ft-0-5m-usb-cable-for-windows-linux-android-and-mac-os/); [RobotShop](https://www.robotshop.com/products/arducam-8mp-1080p-usb-camera-module) |
 | Smooth-On XTC-3D | $30.91 per 24 oz unit | Verified (manufacturer shop) | [shop.smooth-on.com/xtc-3d](https://shop.smooth-on.com/xtc-3d) |
 | Adafruit SCD-41 (5190) | $49.95 at Mouser; STEMMA QT cable not included | Verified (distributor listing) | [Mouser 485-5190](https://www.mouser.com/ProductDetail/485-5190) |
+| Adafruit MAX98357A (3006) | $5.95 (qty 1–9); 3.2 W into 4 Ω at 5 V | Verified (listing) | [adafruit.com/products/3006](https://www.adafruit.com/products/3006) |
+| Adafruit 166 round FSR | now the Alpha MF01A-N-221-A01 (replaces the Interlink 402), $3.95, ~0.3–10 N | Verified (listing) | [adafruit.com/product/166](https://www.adafruit.com/products/166) |
+| NeoPixel Ring 12 RGB (1643) | price not confirmed (search snippet ambiguous); RGBW versions 2852/2853 ~$9.50–9.95, 37 mm dia | Unverified (1643 price) | [adafruit.com/products/1643](https://www.adafruit.com/products/1643); [2852](https://www.adafruit.com/products/2852) |
 | INA260 | $9.95, integrated 2 mΩ shunt, I2C | Verified | [adafruit.com/product/4226](https://www.adafruit.com/product/4226) |
 | ESP32-S3-DevKitC-1-N8R8 | ~$20.57 | Verified (regional listing) | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) |
 | Feetech STS3215 | 19.5 kg·cm stall at 7.4 V, ~$20, serial bus, position/load feedback | Verified (datasheet values via Seeed/Waveshare) | [waveshare.com/st3215-servo.htm](https://www.waveshare.com/st3215-servo.htm) |

@@ -56,12 +56,12 @@ SEN-002,Internal climate sensor - Adafruit BME688,SENSORS,1,19.95,19.95,listing,
 SEN-003,9-DoF IMUs - Adafruit BNO085,SENSORS,3,24.95,74.85,listing,2026-12-17,Adafruit / Mouser,https://www.adafruit.com/product/4754,planned,S26 S33,"Helmet crown, left forearm, right forearm"
 SEN-004,Rear proximity sensor - Adafruit VL53L1X ToF,SENSORS,1,14.95,14.95,listing,2026-12-17,Adafruit / Mouser,https://www.adafruit.com/product/3967,planned,S26,"Back plate, lower centre"
 SEN-005,Rear camera - Arducam B0196 IMX219 USB (UVC),SENSORS,1,31.56,31.56,listing,2026-12-17,Arducam,https://www.arducam.com/product/b0196arducam-8mp-1080p-usb-camera-module-1-4-cmos-imx219-mini-uvc-usb2-0-webcam-board-with-1-64ft-0-5m-usb-cable-for-windows-linux-android-and-mac-os/,planned,S27,"Back plate, upper centre"
-SEN-006,Palm pressure sensors - FSR 402,SENSORS,2,8,16.0,estimate,,Adafruit / Interlink distributors,https://www.adafruit.com/product/166,planned,S26,"Palms, under the repulsor bezel"
+SEN-006,"Palm pressure sensors - round FSR (Adafruit 166, Alpha MF01A)",SENSORS,2,3.95,7.9,listing,2026-12-17,Adafruit 166 (now Alpha MF01A-N-221-A01); Interlink 402 from distributors as an alternative,https://www.adafruit.com/product/166,planned,S26,"Palms, under the repulsor bezel"
 SEN-007,Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout,SENSORS,1,49.95,49.95,listing,2026-12-17,Adafruit 5190 via Mouser / DigiKey / The Pi Hut / Core Electronics,https://www.mouser.com/ProductDetail/485-5190,planned,S26 S33,"Inside helmet, near the mouth"
 AUD-001,Mic array - Seeed ReSpeaker XMOS XVF3800 USB 4-Mic,AUDIO,1,49.99,49.99,listing,2026-12-17,Seeed Studio / The Pi Hut,https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/,planned,S28,"Inside helmet, chin"
 AUD-002,"In-helmet speaker (28-40 mm, 4 Ohm)",AUDIO,1,5,5.0,estimate,,Generic,,planned,S28,"Inside helmet, beside the right ear"
 AUD-003,"External speaker (40-50 mm, 4 Ohm, 3 W)",AUDIO,1,6,6.0,estimate,,Generic,,planned,S28,Chest plate grille
-AUD-004,I2S class-D amplifier - Adafruit MAX98357A,AUDIO,1,6,6.0,estimate,,Adafruit,https://www.adafruit.com/product/3006,planned,S28,"Chest, behind AUD-003"
+AUD-004,I2S class-D amplifier - Adafruit MAX98357A,AUDIO,1,5.95,5.95,listing,2026-12-17,Adafruit,https://www.adafruit.com/product/3006,planned,S28,"Chest, behind AUD-003"
 LGT-001,Arc reactor - Adafruit NeoPixel Ring 24 + printed housing,LIGHTING,1,16.95,16.95,listing,2026-12-17,Adafruit / Pololu / DigiKey,https://www.adafruit.com/product/1586,planned,S29,Chest centre
 LGT-002,"Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m",LIGHTING,1,20,20.0,estimate,,Adafruit NeoPixel strip or generic,,planned,S30,"Accent seams (chest, forearms); eye and emitter segments are cut from it"
 LGT-003,Palm repulsor rings - Adafruit NeoPixel Ring 16,LIGHTING,2,9.95,19.9,listing,2026-12-17,Adafruit / Pololu,https://www.adafruit.com/product/1463,planned,S30,Palms

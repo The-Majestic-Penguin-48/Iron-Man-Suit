@@ -1,9 +1,9 @@
-// Palm "repulsor" bezel (LGT-003 ring 16 + SEN-006 FSR 402). Light-only effect: the FSR under the
+// Palm "repulsor" bezel (LGT-003 ring 16 + SEN-006 round FSR). Light-only effect: the FSR under the
 // centre cap triggers a brief brightening of the ring (firmware src/arm.cpp). Nothing is emitted.
 include <lib/common.scad>
 
 part = "bezel";      // bezel | cap | assembly
-fsr_d = 18.6;        // FSR 402 round pad diameter - verify (Interlink 402 datasheet)
+fsr_d = 18.6;        // round FSR pad diameter (Interlink 402 size; Adafruit says the Alpha MF01A is the same size) - verify
 bezel_od = 56;
 h = 9;
 

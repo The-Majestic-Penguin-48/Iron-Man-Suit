@@ -741,7 +741,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Complete first:** [S25](#s25)
 
-**Installs:** [SEN-001](BOM.md#sen-001) External environment sensor - Adafruit BME688, [SEN-002](BOM.md#sen-002) Internal climate sensor - Adafruit BME688, [SEN-003](BOM.md#sen-003) 9-DoF IMUs - Adafruit BNO085, [SEN-004](BOM.md#sen-004) Rear proximity sensor - Adafruit VL53L1X ToF, [SEN-006](BOM.md#sen-006) Palm pressure sensors - FSR 402, [SEN-007](BOM.md#sen-007) Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout
+**Installs:** [SEN-001](BOM.md#sen-001) External environment sensor - Adafruit BME688, [SEN-002](BOM.md#sen-002) Internal climate sensor - Adafruit BME688, [SEN-003](BOM.md#sen-003) 9-DoF IMUs - Adafruit BNO085, [SEN-004](BOM.md#sen-004) Rear proximity sensor - Adafruit VL53L1X ToF, [SEN-006](BOM.md#sen-006) Palm pressure sensors - round FSR (Adafruit 166, Alpha MF01A), [SEN-007](BOM.md#sen-007) Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout
 
 **Also uses:** [CMP-003](BOM.md#cmp-003), [CMP-004](BOM.md#cmp-004)
 

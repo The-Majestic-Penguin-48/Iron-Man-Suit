@@ -13,8 +13,8 @@
 | Computing & data bus | $461.85 |
 | Heads-up display | $560.00 |
 | Helmet electronics | $134.51 |
-| Sensors & cameras | $227.21 |
-| Audio & voice | $66.99 |
+| Sensors & cameras | $219.11 |
+| Audio & voice | $66.94 |
 | Lighting & effects | $89.85 |
 | Actuators & mechanisms | $99.98 |
 | Cooling & ventilation | $309.85 |
@@ -22,12 +22,12 @@
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,127.64** |
-| Suit only (excluding workshop tools) | $3,433.64 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $330.21 |
-| **Planning budget incl. shipping** | **$4,457.85** |
+| **Total (parts + tools)** | **$4,119.49** |
+| Suit only (excluding workshop tools) | $3,425.49 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $329.56 |
+| **Planning budget incl. shipping** | **$4,449.05** |
 
-Of the total, $2,437.64 is backed by a real listing seen during research and $1,690.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,451.49 is backed by a real listing seen during research and $1,668.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -122,7 +122,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="sen-003"></a>**SEN-003** | 9-DoF IMUs - Adafruit BNO085 | 3 | $24.95 | $74.85 | listing | Adafruit / Mouser - [link](https://www.adafruit.com/product/4754) | planned | [S26](ASSEMBLY_MANUAL.md#s26), [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-SEN-003) |
 | <a id="sen-004"></a>**SEN-004** | Rear proximity sensor - Adafruit VL53L1X ToF | 1 | $14.95 | $14.95 | listing | Adafruit / Mouser - [link](https://www.adafruit.com/product/3967) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-004) |
 | <a id="sen-005"></a>**SEN-005** | Rear camera - Arducam B0196 IMX219 USB (UVC) | 1 | $31.56 | $31.56 | listing | Arducam - [link](https://www.arducam.com/product/b0196arducam-8mp-1080p-usb-camera-module-1-4-cmos-imx219-mini-uvc-usb2-0-webcam-board-with-1-64ft-0-5m-usb-cable-for-windows-linux-android-and-mac-os/) | planned | [S27](ASSEMBLY_MANUAL.md#s27) | [view](../index.html#c-SEN-005) |
-| <a id="sen-006"></a>**SEN-006** | Palm pressure sensors - FSR 402 | 2 | $8.00 | $16.00 | estimate | Adafruit / Interlink distributors - [link](https://www.adafruit.com/product/166) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-006) |
+| <a id="sen-006"></a>**SEN-006** | Palm pressure sensors - round FSR (Adafruit 166, Alpha MF01A) | 2 | $3.95 | $7.90 | listing | Adafruit 166 (now Alpha MF01A-N-221-A01); Interlink 402 from distributors as an alternative - [link](https://www.adafruit.com/product/166) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-006) |
 | <a id="sen-007"></a>**SEN-007** | Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout | 1 | $49.95 | $49.95 | listing | Adafruit 5190 via Mouser / DigiKey / The Pi Hut / Core Electronics - [link](https://www.mouser.com/ProductDetail/485-5190) | planned | [S26](ASSEMBLY_MANUAL.md#s26), [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-SEN-007) |
 
 ## Audio & voice (AUDIO)
@@ -132,7 +132,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="aud-001"></a>**AUD-001** | Mic array - Seeed ReSpeaker XMOS XVF3800 USB 4-Mic | 1 | $49.99 | $49.99 | listing | Seeed Studio / The Pi Hut - [link](https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/) | planned | [S28](ASSEMBLY_MANUAL.md#s28) | [view](../index.html#c-AUD-001) |
 | <a id="aud-002"></a>**AUD-002** | In-helmet speaker (28-40 mm, 4 Ohm) | 1 | $5.00 | $5.00 | estimate | Generic - search: *40mm 4 ohm 3W speaker* | planned | [S28](ASSEMBLY_MANUAL.md#s28) | [view](../index.html#c-AUD-002) |
 | <a id="aud-003"></a>**AUD-003** | External speaker (40-50 mm, 4 Ohm, 3 W) | 1 | $6.00 | $6.00 | estimate | Generic - search: *50mm 4 ohm 3W speaker* | planned | [S28](ASSEMBLY_MANUAL.md#s28) | [view](../index.html#c-AUD-003) |
-| <a id="aud-004"></a>**AUD-004** | I2S class-D amplifier - Adafruit MAX98357A | 1 | $6.00 | $6.00 | estimate | Adafruit - [link](https://www.adafruit.com/product/3006) | planned | [S28](ASSEMBLY_MANUAL.md#s28) | [view](../index.html#c-AUD-004) |
+| <a id="aud-004"></a>**AUD-004** | I2S class-D amplifier - Adafruit MAX98357A | 1 | $5.95 | $5.95 | listing | Adafruit - [link](https://www.adafruit.com/product/3006) | planned | [S28](ASSEMBLY_MANUAL.md#s28) | [view](../index.html#c-AUD-004) |
 
 ## Lighting & effects (LIGHTING)
 
@@ -765,15 +765,16 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Price source:** RobotShop US listing for Arducam B0196 (search snapshot; was out of stock) (checked 2026-12-17)
 - **Connects to:** [CMP-001](#cmp-001), [ARM-011](#arm-011)
 
-### SEN-006 - Palm pressure sensors - FSR 402
+### SEN-006 - Palm pressure sensors - round FSR (Adafruit 166, Alpha MF01A)
 
 - **Purpose:** Pressing the palm triggers the (light + sound only) repulsor effect.
 - **How it works:** Force-sensitive resistor in a voltage divider read by the arm node ADC.
 - **Location:** Palms, under the repulsor bezel
-- **Specifications:** Type: Round FSR, ~18 mm active area
+- **Specifications:** Type: Round FSR, same size as the Interlink 402 per Adafruit; Range: ~0.3-10 N (Adafruit listing)
 - **Electrical:** rail L5, 0.001 W avg / 0.001 W peak per unit (estimate unless stated)
+- **Price source:** Adafruit product page (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [LGT-003](#lgt-003), [ARM-024](#arm-024)
-- **Verify before buying:** Confirm Adafruit product ID/price.
+- **Verify before buying:** Adafruit 166 is now the Alpha MF01A, not the Interlink 402: calibrate the press threshold on the arm node with the part you have.
 
 ### SEN-007 - Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout
 
@@ -821,6 +822,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Location:** Chest, behind AUD-003
 - **Specifications:** Output: up to ~3 W into 4 Ohm at 5 V
 - **Electrical:** rail L5, 0.6 W avg / 3.0 W peak per unit (estimate unless stated)
+- **Price source:** Adafruit product page, qty 1-9 (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-001](#cmp-001), [AUD-003](#aud-003)
 - **Verify before buying:** Confirm Jetson I2S header pin-mux on your JetPack version (S28); fallback = USB audio adapter.
 
