@@ -462,14 +462,14 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** Dedicated battery for the compute rail (Jetson + USB peripherals).
 - **How it works:** Li-ion power bank with its own BMS and protections; USB-C PD output negotiated to 15 V by PWR-003.
 - **Location:** Back module, left cradle
-- **Specifications:** Capacity: 24,000 mAh / 86.4 Wh (under 100 Wh airline carry-on limit); Output: USB-C up to 140 W (PD 3.1); USB-A 18 W; Ports: 2x USB-C, 1x USB-A
+- **Specifications:** Capacity: 24,000 mAh / 86.4 Wh (under 100 Wh airline carry-on limit); Output: USB-C up to 140 W (PD 3.1); USB-A 18 W; Ports: 2x USB-C, 1x USB-A; USB-C PDOs: 5 V 3 A, 9 V 3 A, 15 V 3 A, 20 V 5 A, 28 V 5 A (Anker support page)
 - **Dimensions (mm):** 155.7 x 54.6 x 49.5
 - **Materials:** Li-ion, plastic housing
 - **Mass (g):** 630
 - **Price source:** Anker US store listing (search snapshot) (checked 2026-12-17)
 - **Alternatives:** Other 100 W+ USB-PD banks (Must offer a 15 V PDO at >=3 A.); Power-tool batteries + adapter (Cheaper per Wh but most adapters lack low-voltage cut-off; rejected for v1.)
 - **Connects to:** [PWR-003](#pwr-003), [CMP-001](#cmp-001), [STR-004](#str-004)
-- **Verify before buying:** Confirm the bank offers a 15 V fixed PDO (bench test in S18).
+- **Verify before buying:** Anker lists a 15 V 3 A PDO (support page); bench test that it holds under a 20-37 W load in S18.
 
 ### PWR-002 - Battery B - Anker 737 Power Bank (PowerCore 24K)
 
