@@ -1,0 +1,1059 @@
+{
+ "note": "Lengths are design estimates from CMP-006 (helmet 0.9 m, arms 1.2 m, chest 0.5 m) plus 10 % service length; measure on the wearer in S26. The CAN bus is one linear chain hub -> arm L -> chest -> arm R -> helmet: each limb harness carries the pair OUT and BACK, so no stub is longer than the node's own pigtail (< 0.1 m). Termination 120 Ohm only at the hub and the helmet (bus ends).",
+ "connectors": {
+  "GH": {
+   "name": "JST-GH housing",
+   "crimp": "JST-GH crimp contact (26-30 AWG)",
+   "pitch_mm": 1.25
+  },
+  "PH": {
+   "name": "JST-PH housing",
+   "crimp": "JST-PH crimp contact (24-32 AWG)",
+   "pitch_mm": 2.0
+  },
+  "XT30": {
+   "name": "XT30 pair (solder)",
+   "crimp": null,
+   "pitch_mm": null
+  },
+  "FAN4": {
+   "name": "4-pin PWM fan header (2.54 mm, keyed)",
+   "crimp": null,
+   "pitch_mm": 2.54
+  },
+  "POGO8": {
+   "name": "8-position magnetic pogo connector pair (>= 2 A per pin)",
+   "crimp": null,
+   "pitch_mm": null
+  },
+  "QT": {
+   "name": "STEMMA QT / Qwiic 4-pin JST-SH cable (bought, 100-200 mm)",
+   "crimp": null,
+   "pitch_mm": 1.0
+  },
+  "SPK": {
+   "name": "Speaker lead (solder / 2-pin JST-PH)",
+   "crimp": null,
+   "pitch_mm": null
+  },
+  "SOLDER": {
+   "name": "Soldered joint + heat-shrink",
+   "crimp": null,
+   "pitch_mm": null
+  }
+ },
+ "runs": [
+  {
+   "id": "W01",
+   "parent": "CMP-006",
+   "name": "Arm L branch (bus out and back + LED5 + L5)",
+   "len_m": 1.35,
+   "cond": [
+    [
+     "CAN-H in",
+     26,
+     "A"
+    ],
+    [
+     "CAN-L in",
+     26,
+     "A"
+    ],
+    [
+     "CAN-H out",
+     26,
+     "B"
+    ],
+    [
+     "CAN-L out",
+     26,
+     "B"
+    ],
+    [
+     "L5 +5 V",
+     20,
+     null
+    ],
+    [
+     "L5 GND",
+     20,
+     null
+    ],
+    [
+     "LED5 +5 V",
+     20,
+     null
+    ],
+    [
+     "LED5 GND",
+     20,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     1
+    ],
+    [
+     "XT30",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     1
+    ],
+    [
+     "XT30",
+     1
+    ]
+   ],
+   "inline": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     2
+    ]
+   ],
+   "inline_note": "shoulder disconnect so the arm can come off"
+  },
+  {
+   "id": "W02",
+   "parent": "CMP-006",
+   "name": "Arm R branch (bus out and back + LED5 + L5)",
+   "len_m": 1.35,
+   "cond": [
+    [
+     "CAN-H in",
+     26,
+     "A"
+    ],
+    [
+     "CAN-L in",
+     26,
+     "A"
+    ],
+    [
+     "CAN-H out",
+     26,
+     "B"
+    ],
+    [
+     "CAN-L out",
+     26,
+     "B"
+    ],
+    [
+     "L5 +5 V",
+     20,
+     null
+    ],
+    [
+     "L5 GND",
+     20,
+     null
+    ],
+    [
+     "LED5 +5 V",
+     20,
+     null
+    ],
+    [
+     "LED5 GND",
+     20,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     1
+    ],
+    [
+     "XT30",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     1
+    ],
+    [
+     "XT30",
+     1
+    ]
+   ],
+   "inline": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     2
+    ]
+   ],
+   "inline_note": "shoulder disconnect"
+  },
+  {
+   "id": "W03",
+   "parent": "CMP-006",
+   "name": "Chest branch (bus out and back + L5 + LED5 + S6 for the pods)",
+   "len_m": 0.55,
+   "cond": [
+    [
+     "CAN-H in",
+     26,
+     "A"
+    ],
+    [
+     "CAN-L in",
+     26,
+     "A"
+    ],
+    [
+     "CAN-H out",
+     26,
+     "B"
+    ],
+    [
+     "CAN-L out",
+     26,
+     "B"
+    ],
+    [
+     "L5 +5 V",
+     20,
+     null
+    ],
+    [
+     "L5 GND",
+     20,
+     null
+    ],
+    [
+     "LED5 +5 V",
+     20,
+     null
+    ],
+    [
+     "LED5 GND",
+     20,
+     null
+    ],
+    [
+     "S6 +6 V",
+     18,
+     null
+    ],
+    [
+     "S6 GND",
+     18,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     3
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     4
+    ],
+    [
+     "XT30",
+     3
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W04",
+   "parent": "HLM-004",
+   "name": "Helmet umbilical power + bus (bus end, terminated in the helmet)",
+   "len_m": 1.0,
+   "cond": [
+    [
+     "CAN-H",
+     26,
+     "A"
+    ],
+    [
+     "CAN-L",
+     26,
+     "A"
+    ],
+    [
+     "L5 +5 V",
+     20,
+     null
+    ],
+    [
+     "LED5 +5 V",
+     20,
+     null
+    ],
+    [
+     "S6 +6 V a",
+     18,
+     null
+    ],
+    [
+     "S6 +6 V b",
+     18,
+     null
+    ],
+    [
+     "GND a",
+     18,
+     null
+    ],
+    [
+     "GND b",
+     18,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "POGO8",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     2
+    ],
+    [
+     "XT30",
+     3
+    ]
+   ],
+   "inline": [],
+   "inline_note": "pogo halves: back-module junction plate / helmet cable; S6 and GND on two pins each"
+  },
+  {
+   "id": "W05",
+   "parent": "LGT-006",
+   "name": "Leg harness L (boot ring L, data back up for ring R)",
+   "len_m": 1.2,
+   "cond": [
+    [
+     "LED5 +5 V",
+     22,
+     null
+    ],
+    [
+     "GND",
+     22,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ],
+    [
+     "DOUT return",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "PH",
+     4
+    ]
+   ],
+   "ends_b": [
+    [
+     "PH",
+     4
+    ]
+   ],
+   "inline": [
+    [
+     "PH",
+     4
+    ]
+   ],
+   "inline_note": "hip disconnect"
+  },
+  {
+   "id": "W06",
+   "parent": "LGT-006",
+   "name": "Leg harness R (boot ring R)",
+   "len_m": 1.2,
+   "cond": [
+    [
+     "LED5 +5 V",
+     22,
+     null
+    ],
+    [
+     "GND",
+     22,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "PH",
+     3
+    ]
+   ],
+   "ends_b": [
+    [
+     "PH",
+     3
+    ]
+   ],
+   "inline": [
+    [
+     "PH",
+     3
+    ]
+   ],
+   "inline_note": "hip disconnect"
+  },
+  {
+   "id": "W07",
+   "parent": "AUD-004",
+   "name": "I2S + 5 V from Jetson header to the chest amplifier",
+   "len_m": 0.6,
+   "cond": [
+    [
+     "BCLK",
+     26,
+     null
+    ],
+    [
+     "LRCLK",
+     26,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ],
+    [
+     "GND (I2S)",
+     26,
+     null
+    ],
+    [
+     "+5 V",
+     22,
+     null
+    ],
+    [
+     "GND",
+     22,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     6
+    ]
+   ],
+   "inline": [],
+   "inline_note": "keep each signal next to a ground; if audio clicks, shorten or move the amp to the back module"
+  },
+  {
+   "id": "W08",
+   "parent": "AUD-003",
+   "name": "External speaker lead",
+   "len_m": 0.15,
+   "cond": [
+    [
+     "SPK+",
+     22,
+     null
+    ],
+    [
+     "SPK-",
+     22,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SPK",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W09",
+   "parent": "PWR-009",
+   "name": "E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense",
+   "len_m": 0.5,
+   "cond": [
+    [
+     "LED5 VIN to E-stop",
+     18,
+     null
+    ],
+    [
+     "LED5 VIN from E-stop",
+     18,
+     null
+    ],
+    [
+     "S6 VIN to E-stop",
+     18,
+     null
+    ],
+    [
+     "S6 VIN from E-stop",
+     18,
+     null
+    ],
+    [
+     "Sense",
+     26,
+     null
+    ],
+    [
+     "Sense GND",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "XT30",
+     2
+    ],
+    [
+     "GH",
+     2
+    ]
+   ],
+   "inline": [],
+   "inline_note": "screw terminals on the contact blocks: crimp ferrules (TLS-005)"
+  },
+  {
+   "id": "W10",
+   "parent": "PWR-007",
+   "name": "Power board wiring (PD trigger, fuses, master switch, INA260s, buck inputs/outputs)",
+   "len_m": 2.4,
+   "cond": [
+    [
+     "B20 +",
+     18,
+     null
+    ],
+    [
+     "B20 -",
+     18,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "XT30",
+     6
+    ]
+   ],
+   "ends_b": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "inline": [],
+   "inline_note": "about twelve 0.2 m links; ring/blade terminals as the fuse block requires"
+  },
+  {
+   "id": "W11",
+   "parent": "CLG-002",
+   "name": "Helmet fan leads (4 fans to the helmet node)",
+   "len_m": 0.25,
+   "count": 4,
+   "cond": [
+    [
+     "GND",
+     24,
+     null
+    ],
+    [
+     "+5 V",
+     24,
+     null
+    ],
+    [
+     "Tach",
+     26,
+     null
+    ],
+    [
+     "PWM",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "FAN4",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     4
+    ]
+   ],
+   "inline": [],
+   "inline_note": "fan cable as supplied plus a short adapter to the node"
+  },
+  {
+   "id": "W12",
+   "parent": "CLG-003",
+   "name": "Back fan leads (2 fans to the hub)",
+   "len_m": 0.2,
+   "count": 2,
+   "cond": [
+    [
+     "GND",
+     24,
+     null
+    ],
+    [
+     "+5 V",
+     24,
+     null
+    ],
+    [
+     "Tach",
+     26,
+     null
+    ],
+    [
+     "PWM",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "FAN4",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     4
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W13",
+   "parent": "HLM-005",
+   "name": "Hold-to-close button",
+   "len_m": 0.3,
+   "cond": [
+    [
+     "BTN",
+     26,
+     null
+    ],
+    [
+     "GND",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     2
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W14",
+   "parent": "HLM-003",
+   "name": "Eye LED segments (both eyes, one chain)",
+   "len_m": 0.35,
+   "cond": [
+    [
+     "LED5 +5 V",
+     24,
+     null
+    ],
+    [
+     "GND",
+     24,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ],
+    [
+     "L-to-R link DOUT",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     3
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W15",
+   "parent": "LGT-001",
+   "name": "Arc reactor ring",
+   "len_m": 0.2,
+   "cond": [
+    [
+     "LED5 +5 V",
+     22,
+     null
+    ],
+    [
+     "GND",
+     22,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     3
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W16",
+   "parent": "LGT-002",
+   "name": "Chest accent strip feed",
+   "len_m": 0.4,
+   "cond": [
+    [
+     "LED5 +5 V",
+     22,
+     null
+    ],
+    [
+     "GND",
+     22,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     3
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W17",
+   "parent": "LGT-003",
+   "name": "Palm ring leads (per arm)",
+   "len_m": 0.35,
+   "count": 2,
+   "cond": [
+    [
+     "LED5 +5 V",
+     24,
+     null
+    ],
+    [
+     "GND",
+     24,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     3
+    ]
+   ],
+   "inline": [],
+   "inline_note": "wrist flex: use silicone wire and a loop"
+  },
+  {
+   "id": "W18",
+   "parent": "DEC-002",
+   "name": "Forearm accent + emitter strip feed (per arm)",
+   "len_m": 0.3,
+   "count": 2,
+   "cond": [
+    [
+     "LED5 +5 V",
+     24,
+     null
+    ],
+    [
+     "GND",
+     24,
+     null
+    ],
+    [
+     "DIN",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     3
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  },
+  {
+   "id": "W19",
+   "parent": "SEN-006",
+   "name": "Palm FSR leads (per arm)",
+   "len_m": 0.35,
+   "count": 2,
+   "cond": [
+    [
+     "FSR",
+     26,
+     null
+    ],
+    [
+     "3V3",
+     26,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "GH",
+     2
+    ]
+   ],
+   "inline": [],
+   "inline_note": "FSR tails must not be soldered hot - use the clincher/connector method from the FSR guide"
+  },
+  {
+   "id": "W20",
+   "parent": "ACT-002",
+   "name": "Servo adapter link (helmet node UART + adapter power)",
+   "len_m": 0.15,
+   "cond": [
+    [
+     "TX",
+     26,
+     null
+    ],
+    [
+     "RX",
+     26,
+     null
+    ],
+    [
+     "GND",
+     26,
+     null
+    ],
+    [
+     "S6 +6 V",
+     18,
+     null
+    ],
+    [
+     "S6 GND",
+     18,
+     null
+    ]
+   ],
+   "ends": [
+    [
+     "GH",
+     3
+    ],
+    [
+     "XT30",
+     1
+    ]
+   ],
+   "ends_b": [
+    [
+     "SOLDER",
+     1
+    ]
+   ],
+   "inline": [],
+   "inline_note": ""
+  }
+ ],
+ "qt_cables": [
+  [
+   "HLM-002",
+   1,
+   "MLX90640 to helmet node (second I2C bus)"
+  ],
+  [
+   "SEN-007",
+   1,
+   "SCD-41 to helmet node"
+  ],
+  [
+   "SEN-003",
+   3,
+   "BNO085 to helmet and arm nodes"
+  ],
+  [
+   "SEN-001",
+   1,
+   "BME688 outside"
+  ],
+  [
+   "SEN-002",
+   1,
+   "BME688 inside (chained)"
+  ],
+  [
+   "SEN-004",
+   1,
+   "VL53L1X to hub"
+  ],
+  [
+   "PWR-012",
+   3,
+   "INA260 chain on the hub"
+  ]
+ ]
+}

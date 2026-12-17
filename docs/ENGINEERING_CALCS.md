@@ -143,12 +143,12 @@ Filament in finished armor: 5.4 kg; with ~40% allowance for supports, failed pri
 | Body segment | Mass (kg) |
 |---|---:|
 | Torso | 8.07 |
-| Distributed | 2.06 |
+| Distributed | 2.56 |
 | Legs | 2.03 |
 | Arms | 1.67 |
 | Head | 1.21 |
 | Body | 0.30 |
-| **Whole suit (worn)** | **15.3 kg** |
+| **Whole suit (worn)** | **15.8 kg** |
 
 Head-borne mass: **1.21 kg** (helmet + everything mounted in it). For comparison, full-face motorcycle helmets are commonly around 1.4-1.8 kg (general figure, not a cited spec). 
 The helmet's CG sits 29 mm in front of the helmet centre, giving an extra neck flexion moment of about 0.34 N*m. Design rule: keep head-borne mass <= 1.8 kg and move anything that does not need to be in the helmet (USB hubs, adapters, processing) to the back module.
@@ -248,4 +248,4 @@ Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal 
 
 ## 9. Cost
 
-Total $4,168.24 (suit only $3,474.24); +8% shipping allowance $333.46. See [BOM](BOM.md).
+Total $4,263.24 (suit only $3,569.24); +8% shipping allowance $341.06. See [BOM](BOM.md).

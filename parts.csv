@@ -1,0 +1,356 @@
+id,parent,name,kind,qty,unit,material,bought_in,mass_g_each,print_h_each,attach
+ARM-001.CRF,ARM-001,Crown front,printed,1,pcs,PLA+ or PETG,,81.4,1.81,b4 k2
+ARM-001.CRR,ARM-001,Crown rear,printed,1,pcs,PLA+ or PETG,,81.4,1.81,b4 k2
+ARM-001.CHL,ARM-001,Cheek left,printed,1,pcs,PLA+ or PETG,,48.8,1.09,b4
+ARM-001.CHR,ARM-001,Cheek right,printed,1,pcs,PLA+ or PETG,,48.8,1.09,b4
+ARM-001.JAW,ARM-001,Jaw / chin,printed,1,pcs,PLA+ or PETG,,48.8,1.09,b4
+ARM-001.NGD,ARM-001,Rear neck guard,printed,1,pcs,PLA+ or PETG,,32.6,0.72,b3
+ARM-001.EAL,ARM-001,Ear disc left,printed,1,pcs,PLA+ or PETG,,8.1,0.18,b2
+ARM-001.EAR,ARM-001,Ear disc right,printed,1,pcs,PLA+ or PETG,,8.1,0.18,b2
+ARM-001.BRW,ARM-001,Brow ridge,printed,1,pcs,PLA+ or PETG,,16.3,0.36,b2 g1
+ARM-001.MOH,ARM-001,Crown centre ridge,printed,1,pcs,PLA+ or PETG,,13.0,0.29,b3
+ARM-001.ILF,ARM-001,Inner liner frame (padding + headband mount),printed,1,pcs,PLA+ or PETG,,19.5,0.43,b6
+ARM-002.UPR,ARM-002,"Faceplate upper (eyes, forehead)",printed,1,pcs,PLA+ / PETG,,49.2,1.09,b2 g1
+ARM-002.LWR,ARM-002,Faceplate lower (mouth),printed,1,pcs,PLA+ / PETG,,32.8,0.73,b2 g1
+ARM-002.IFR,ARM-002,Inner frame (hinge arm mounts),printed,1,pcs,PLA+ / PETG,,24.6,0.55,b4
+ARM-002.EYL,ARM-002,Eye frame left (holds ARM-003 + mesh),printed,1,pcs,PLA+ / PETG,,4.9,0.11,b2
+ARM-002.EYR,ARM-002,Eye frame right,printed,1,pcs,PLA+ / PETG,,4.9,0.11,b2
+ARM-002.MGR,ARM-002,Mouth grille insert (air path),printed,1,pcs,PLA+ / PETG,,6.6,0.15,b2
+ARM-010.RSU,ARM-010,Reactor surround (holds LGT-001 housing),printed,1,pcs,PLA+,,77.4,1.72,b6
+ARM-010.PUL,ARM-010,Upper pec left,printed,1,pcs,PLA+,,77.4,1.72,b4 k2
+ARM-010.PUR,ARM-010,Upper pec right,printed,1,pcs,PLA+,,77.4,1.72,b4 k2
+ARM-010.PLL,ARM-010,Lower pec left,printed,1,pcs,PLA+,,51.6,1.15,b4 k1
+ARM-010.PLR,ARM-010,Lower pec right,printed,1,pcs,PLA+,,51.6,1.15,b4 k1
+ARM-010.RBL,ARM-010,Side rib panel left,printed,1,pcs,PLA+,,38.7,0.86,b3 m2
+ARM-010.RBR,ARM-010,Side rib panel right,printed,1,pcs,PLA+,,38.7,0.86,b3 m2
+ARM-010.CTL,ARM-010,Collar trim left,printed,1,pcs,PLA+,,18.1,0.4,b2
+ARM-010.CTR,ARM-010,Collar trim right,printed,1,pcs,PLA+,,18.1,0.4,b2
+ARM-010.SAL,ARM-010,Accent-light channel left (LGT-002),printed,1,pcs,PLA+,,10.3,0.23,b2
+ARM-010.SAR,ARM-010,Accent-light channel right,printed,1,pcs,PLA+,,10.3,0.23,b2
+ARM-010.IMF,ARM-010,Inner mounting frame to vest (STR-002),printed,1,pcs,PLA+,,38.7,0.86,b6 s4
+ARM-011.UPL,ARM-011,Upper back left,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k2
+ARM-011.UPR,ARM-011,Upper back right,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k2
+ARM-011.LOL,ARM-011,Lower back left,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k1
+ARM-011.LOR,ARM-011,Lower back right,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k1
+ARM-011.SPN,ARM-011,Spine panel,printed,1,pcs,PLA+ (PETG around the vents),,61.8,1.37,b4
+ARM-011.VTL,ARM-011,Fan vent grille left (PETG),printed,1,pcs,PLA+ (PETG around the vents),,15.4,0.34,b4
+ARM-011.VTR,ARM-011,Fan vent grille right (PETG),printed,1,pcs,PLA+ (PETG around the vents),,15.4,0.34,b4
+ARM-011.HAT,ARM-011,"Access hatch (magnetic, opens by hand)",printed,1,pcs,PLA+ (PETG around the vents),,46.3,1.03,m6
+ARM-011.FMT,ARM-011,Flap mount pads (DEC-004),printed,1,pcs,PLA+ (PETG around the vents),,9.3,0.21,b4
+ARM-012.B1L,ARM-012,Abdomen band 1 left,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B1C,ARM-012,Abdomen band 1 centre,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B1R,ARM-012,Abdomen band 1 right,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B2L,ARM-012,Abdomen band 2 left,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B2C,ARM-012,Abdomen band 2 centre,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B2R,ARM-012,Abdomen band 2 right,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B3L,ARM-012,Abdomen band 3 left,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B3C,ARM-012,Abdomen band 3 centre,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-012.B3R,ARM-012,Abdomen band 3 right,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
+ARM-013.BFL,ARM-013,Belt front left,printed,1,pcs,PLA+,,56.8,1.26,b2 s2
+ARM-013.BFR,ARM-013,Belt front right,printed,1,pcs,PLA+,,56.8,1.26,b2 s2
+ARM-013.BRL,ARM-013,Belt rear left,printed,1,pcs,PLA+,,56.8,1.26,b2 s2
+ARM-013.BRR,ARM-013,Belt rear right,printed,1,pcs,PLA+,,56.8,1.26,b2 s2
+ARM-013.BKC,ARM-013,Belt buckle cover,printed,1,pcs,PLA+,,18.9,0.42,m2
+ARM-013.COD,ARM-013,Codpiece,printed,1,pcs,PLA+,,56.8,1.26,r2 e20
+ARM-013.HPL,ARM-013,Hip plate left,printed,1,pcs,PLA+,,45.4,1.01,r2
+ARM-013.HPR,ARM-013,Hip plate right,printed,1,pcs,PLA+,,45.4,1.01,r2
+ARM-013.BTL,ARM-013,Butt plate left,printed,1,pcs,PLA+,,49.2,1.09,r2 e15
+ARM-013.BTR,ARM-013,Butt plate right,printed,1,pcs,PLA+,,49.2,1.09,r2 e15
+ARM-014.FRT,ARM-014,Collar front,printed,1,pcs,PLA+,,18.9,0.42,r2 e10
+ARM-014.REA,ARM-014,Collar rear,printed,1,pcs,PLA+,,18.9,0.42,r2 e10
+ARM-014.SDL,ARM-014,Collar side left,printed,1,pcs,PLA+,,15.1,0.34,r2
+ARM-014.SDR,ARM-014,Collar side right,printed,1,pcs,PLA+,,15.1,0.34,r2
+ARM-020.CAP,ARM-020,Pauldron cap,printed,2,pcs,PLA+,,83.0,1.85,b2 s2
+ARM-020.LB1,ARM-020,Lamellar band 1,printed,2,pcs,PLA+,,33.2,0.74,r2 e10
+ARM-020.LB2,ARM-020,Lamellar band 2,printed,2,pcs,PLA+,,30.4,0.68,r2 e10
+ARM-020.LB3,ARM-020,Lamellar band 3,printed,2,pcs,PLA+,,27.7,0.62,r2 e10
+ARM-020.PMT,ARM-020,Pod mount plate (DEC-001 base),printed,2,pcs,PLA+,,16.6,0.37,b4
+ARM-021.FRH,ARM-021,Upper arm front half,printed,2,pcs,PLA+,,83.0,1.85,m3 h20
+ARM-021.RRH,ARM-021,Upper arm rear half,printed,2,pcs,PLA+,,83.0,1.85,m3
+ARM-021.BTR,ARM-021,Bicep trim ring,printed,2,pcs,PLA+,,24.9,0.55,g1
+ARM-022.COP,ARM-022,Elbow cop,printed,2,pcs,PLA+,,39.3,0.87,e30 r2
+ARM-022.INR,ARM-022,Inner elbow guard (TPU),printed,2,pcs,PLA+,,15.7,0.35,e20
+ARM-023.OUT,ARM-023,"Gauntlet outer half (dorsal, node bay)",printed,2,pcs,PLA+,,78.9,1.75,b4 m3
+ARM-023.INN,ARM-023,Gauntlet inner half,printed,2,pcs,PLA+,,63.2,1.4,m3
+ARM-023.WRR,ARM-023,Wrist ring,printed,2,pcs,PLA+,,18.9,0.42,b2
+ARM-023.BAY,ARM-023,Node bay cover,printed,2,pcs,PLA+,,18.9,0.42,b4
+ARM-024.IP,ARM-024,Index proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
+ARM-024.IM,ARM-024,Index middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
+ARM-024.ID,ARM-024,Index distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
+ARM-024.MP,ARM-024,Middle proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
+ARM-024.MM,ARM-024,Middle middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
+ARM-024.MD,ARM-024,Middle distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
+ARM-024.RP,ARM-024,Ring proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
+ARM-024.RM,ARM-024,Ring middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
+ARM-024.RD,ARM-024,Ring distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
+ARM-024.PP,ARM-024,Little proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
+ARM-024.PM,ARM-024,Little middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
+ARM-024.PD,ARM-024,Little distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
+ARM-024.TP,ARM-024,Thumb proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
+ARM-024.TD,ARM-024,Thumb distal plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
+ARM-024.TM,ARM-024,Thumb metacarpal plate,printed,2,pcs,PLA+/TPU,,4.0,0.09,g1
+ARM-024.KI,ARM-024,Knuckle plate index,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
+ARM-024.KM,ARM-024,Knuckle plate middle,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
+ARM-024.KR,ARM-024,Knuckle plate ring,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
+ARM-024.KP,ARM-024,Knuckle plate little,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
+ARM-024.BHU,ARM-024,Back-of-hand plate upper,printed,2,pcs,PLA+/TPU,,12.0,0.27,g1 h6
+ARM-024.BHL,ARM-024,Back-of-hand plate lower,printed,2,pcs,PLA+/TPU,,10.0,0.22,g1
+ARM-024.PLM,ARM-024,Palm plate (carries the LGT-003 bezel),printed,2,pcs,PLA+/TPU,,10.0,0.22,g1 b2
+ARM-024.WCA,ARM-024,Wrist cuff half A,printed,2,pcs,PLA+/TPU,,5.0,0.11,m1
+ARM-024.WCB,ARM-024,Wrist cuff half B,printed,2,pcs,PLA+/TPU,,5.0,0.11,m1
+ARM-030.FUP,ARM-030,Thigh front upper,printed,2,pcs,PLA+,,88.9,1.97,k1 b2
+ARM-030.FLO,ARM-030,Thigh front lower,printed,2,pcs,PLA+,,88.9,1.97,k1
+ARM-030.RUP,ARM-030,Thigh rear upper,printed,2,pcs,PLA+,,88.9,1.97,k1 m2
+ARM-030.RLO,ARM-030,Thigh rear lower,printed,2,pcs,PLA+,,88.9,1.97,k1 m2
+ARM-030.OST,ARM-030,Outer strip (hanger to hip belt),printed,2,pcs,PLA+,,35.5,0.79,b2 s2
+ARM-031.COP,ARM-031,Knee cop,printed,2,pcs,PLA+,,37.1,0.82,e35 r2
+ARM-031.UFL,ARM-031,Upper flare,printed,2,pcs,PLA+,,15.5,0.34,r2
+ARM-031.LFL,ARM-031,Lower flare,printed,2,pcs,PLA+,,15.5,0.34,r2
+ARM-032.FUP,ARM-032,Shin front upper,printed,2,pcs,PLA+,,80.5,1.79,k1 m2
+ARM-032.FLO,ARM-032,Shin front lower,printed,2,pcs,PLA+,,80.5,1.79,k1 m2
+ARM-032.CUP,ARM-032,Calf upper,printed,2,pcs,PLA+,,72.5,1.61,k1
+ARM-032.CLO,ARM-032,Calf lower,printed,2,pcs,PLA+,,72.5,1.61,k1
+ARM-033.TOE,ARM-033,Toe cap,printed,2,pcs,PLA+/TPU over shoes,,60.0,1.33,h10
+ARM-033.INS,ARM-033,Instep plate,printed,2,pcs,PLA+/TPU over shoes,,45.0,1.0,r2
+ARM-033.HEL,ARM-033,Heel housing (LGT-006 ring + diffuser),printed,2,pcs,PLA+/TPU over shoes,,45.0,1.0,b4
+ARM-033.ACF,ARM-033,Ankle cuff front,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,m2
+ARM-033.ACR,ARM-033,Ankle cuff rear,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,m2
+ARM-033.SDL,ARM-033,Side plate inner,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,h8
+ARM-033.SDR,ARM-033,Side plate outer,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,h8
+ARM-001.HW-insert,ARM-001,M3 brass heat-set insert,fastener,38,pcs,,HDW-002,,,
+ARM-001.HW-shcs8,ARM-001,M3 x 8 socket-head screw (stainless),fastener,38,pcs,,HDW-001,,,
+ARM-001.HW-key,ARM-001,Printed splice key (glued across a seam),fastener,4,pcs,,FAB-001,,,
+ARM-002.HW-insert,ARM-002,M3 brass heat-set insert,fastener,14,pcs,,HDW-002,,,
+ARM-002.HW-shcs8,ARM-002,M3 x 8 socket-head screw (stainless),fastener,14,pcs,,HDW-001,,,
+ARM-010.HW-insert,ARM-010,M3 brass heat-set insert,fastener,42,pcs,,HDW-002,,,
+ARM-010.HW-shcs8,ARM-010,M3 x 8 socket-head screw (stainless),fastener,42,pcs,,HDW-001,,,
+ARM-010.HW-key,ARM-010,Printed splice key (glued across a seam),fastener,6,pcs,,FAB-001,,,
+ARM-010.HW-magnet,ARM-010,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,8,pcs,,STR-009,,,
+ARM-010.HW-ladder,ARM-010,Ladder lock / strap anchor (25 mm webbing),fastener,4,pcs,,STR-005,,,
+ARM-011.HW-insert,ARM-011,M3 brass heat-set insert,fastener,32,pcs,,HDW-002,,,
+ARM-011.HW-shcs8,ARM-011,M3 x 8 socket-head screw (stainless),fastener,32,pcs,,HDW-001,,,
+ARM-011.HW-key,ARM-011,Printed splice key (glued across a seam),fastener,6,pcs,,FAB-001,,,
+ARM-011.HW-magnet,ARM-011,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,12,pcs,,STR-009,,,
+ARM-012.HW-chicago,ARM-012,"Chicago screw set, 5 mm post (pivot / strap rivet)",fastener,18,pcs,,HDW-007,,,
+ARM-012.HW-elastic,ARM-012,Elastic band 25 mm (cm),textile,108,cm,,STR-006,,,
+ARM-013.HW-insert,ARM-013,M3 brass heat-set insert,fastener,8,pcs,,HDW-002,,,
+ARM-013.HW-shcs8,ARM-013,M3 x 8 socket-head screw (stainless),fastener,8,pcs,,HDW-001,,,
+ARM-013.HW-ladder,ARM-013,Ladder lock / strap anchor (25 mm webbing),fastener,8,pcs,,STR-005,,,
+ARM-013.HW-magnet,ARM-013,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,4,pcs,,STR-009,,,
+ARM-013.HW-chicago,ARM-013,"Chicago screw set, 5 mm post (pivot / strap rivet)",fastener,10,pcs,,HDW-007,,,
+ARM-013.HW-elastic,ARM-013,Elastic band 25 mm (cm),textile,50,cm,,STR-006,,,
+ARM-014.HW-chicago,ARM-014,"Chicago screw set, 5 mm post (pivot / strap rivet)",fastener,8,pcs,,HDW-007,,,
+ARM-014.HW-elastic,ARM-014,Elastic band 25 mm (cm),textile,20,cm,,STR-006,,,
+ARM-020.HW-insert,ARM-020,M3 brass heat-set insert,fastener,12,pcs,,HDW-002,,,
+ARM-020.HW-shcs8,ARM-020,M3 x 8 socket-head screw (stainless),fastener,12,pcs,,HDW-001,,,
+ARM-020.HW-ladder,ARM-020,Ladder lock / strap anchor (25 mm webbing),fastener,4,pcs,,STR-005,,,
+ARM-020.HW-chicago,ARM-020,"Chicago screw set, 5 mm post (pivot / strap rivet)",fastener,12,pcs,,HDW-007,,,
+ARM-020.HW-elastic,ARM-020,Elastic band 25 mm (cm),textile,60,cm,,STR-006,,,
+ARM-021.HW-magnet,ARM-021,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,24,pcs,,STR-009,,,
+ARM-021.HW-hookloop,ARM-021,Hook-and-loop 25 mm (cm),textile,40,cm,,STR-006,,,
+ARM-022.HW-elastic,ARM-022,Elastic band 25 mm (cm),textile,100,cm,,STR-006,,,
+ARM-022.HW-chicago,ARM-022,"Chicago screw set, 5 mm post (pivot / strap rivet)",fastener,4,pcs,,HDW-007,,,
+ARM-023.HW-insert,ARM-023,M3 brass heat-set insert,fastener,20,pcs,,HDW-002,,,
+ARM-023.HW-shcs8,ARM-023,M3 x 8 socket-head screw (stainless),fastener,20,pcs,,HDW-001,,,
+ARM-023.HW-magnet,ARM-023,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,24,pcs,,STR-009,,,
+ARM-024.HW-hookloop,ARM-024,Hook-and-loop 25 mm (cm),textile,12,cm,,STR-006,,,
+ARM-024.HW-insert,ARM-024,M3 brass heat-set insert,fastener,4,pcs,,HDW-002,,,
+ARM-024.HW-shcs8,ARM-024,M3 x 8 socket-head screw (stainless),fastener,4,pcs,,HDW-001,,,
+ARM-024.HW-magnet,ARM-024,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,8,pcs,,STR-009,,,
+ARM-030.HW-key,ARM-030,Printed splice key (glued across a seam),fastener,8,pcs,,FAB-001,,,
+ARM-030.HW-insert,ARM-030,M3 brass heat-set insert,fastener,8,pcs,,HDW-002,,,
+ARM-030.HW-shcs8,ARM-030,M3 x 8 socket-head screw (stainless),fastener,8,pcs,,HDW-001,,,
+ARM-030.HW-magnet,ARM-030,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,16,pcs,,STR-009,,,
+ARM-030.HW-ladder,ARM-030,Ladder lock / strap anchor (25 mm webbing),fastener,4,pcs,,STR-005,,,
+ARM-031.HW-elastic,ARM-031,Elastic band 25 mm (cm),textile,70,cm,,STR-006,,,
+ARM-031.HW-chicago,ARM-031,"Chicago screw set, 5 mm post (pivot / strap rivet)",fastener,12,pcs,,HDW-007,,,
+ARM-032.HW-key,ARM-032,Printed splice key (glued across a seam),fastener,8,pcs,,FAB-001,,,
+ARM-032.HW-magnet,ARM-032,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,16,pcs,,STR-009,,,
+ARM-033.HW-hookloop,ARM-033,Hook-and-loop 25 mm (cm),textile,52,cm,,STR-006,,,
+ARM-033.HW-chicago,ARM-033,"Chicago screw set, 5 mm post (pivot / strap rivet)",fastener,4,pcs,,HDW-007,,,
+ARM-033.HW-insert,ARM-033,M3 brass heat-set insert,fastener,8,pcs,,HDW-002,,,
+ARM-033.HW-shcs8,ARM-033,M3 x 8 socket-head screw (stainless),fastener,8,pcs,,HDW-001,,,
+ARM-033.HW-magnet,ARM-033,Neodymium magnet 12 x 3 mm (one pair per closure),fastener,16,pcs,,STR-009,,,
+ACT-005.CAD-face_hinge_boss,ACT-005,face_hinge_boss (cad/stl/face_hinge_boss.stl),printed,2,pcs,PETG,,2.5,0.05,
+ACT-005.CAD-face_arm_hub,ACT-005,face_arm_hub (cad/stl/face_arm_hub.stl),printed,2,pcs,PETG,,10.8,0.24,
+ACT-001.CAD-face_horn_adapter,ACT-001,face_horn_adapter (cad/stl/face_horn_adapter.stl),printed,2,pcs,PETG,,1.7,0.04,
+ACT-001.CAD-face_servo_cradle,ACT-001,face_servo_cradle (cad/stl/face_servo_cradle.stl),printed,2,pcs,PETG,,14.6,0.33,
+ACT-004.CAD-face_detent_block,ACT-004,face_detent_block (cad/stl/face_detent_block.stl),printed,2,pcs,PETG,,1.1,0.02,
+ACT-004.CAD-face_pull_tab,ACT-004,face_pull_tab (cad/stl/face_pull_tab.stl),printed,2,pcs,PETG,,0.9,0.02,
+CLG-002.CAD-fan_helmet,CLG-002,fan_helmet (cad/stl/fan_helmet.stl),printed,4,pcs,PETG,,10.5,0.23,
+CLG-003.CAD-fan_back,CLG-003,fan_back (cad/stl/fan_back.stl),printed,2,pcs,PETG,,6.6,0.15,
+LGT-001.CAD-reactor_body,LGT-001,reactor_body (cad/stl/reactor_body.stl),printed,1,pcs,PETG/ASA,,17.4,0.39,
+LGT-001.CAD-reactor_diffuser,LGT-001,reactor_diffuser (cad/stl/reactor_diffuser.stl),printed,1,pcs,white PETG,,3.1,0.07,
+LGT-001.CAD-reactor_retainer,LGT-001,reactor_retainer (cad/stl/reactor_retainer.stl),printed,1,pcs,PETG,,3.3,0.07,
+LGT-003.CAD-palm_bezel,LGT-003,palm_bezel (cad/stl/palm_bezel.stl),printed,2,pcs,PETG,,3.9,0.09,
+LGT-003.CAD-palm_cap,LGT-003,palm_cap (cad/stl/palm_cap.stl),printed,2,pcs,PETG,,1.7,0.04,
+HLM-004.CAD-umbilical_base,HLM-004,umbilical_base (cad/stl/umbilical_base.stl),printed,1,pcs,PETG,,3.7,0.08,
+HLM-004.CAD-umbilical_lid,HLM-004,umbilical_lid (cad/stl/umbilical_lid.stl),printed,1,pcs,PETG,,2.5,0.06,
+HUD-004.CAD-hud_brow_bar,HUD-004,hud_brow_bar (cad/stl/hud_brow_bar.stl),printed,1,pcs,PETG,,2.9,0.06,
+HUD-004.CAD-hud_stalk,HUD-004,hud_stalk (cad/stl/hud_stalk.stl),printed,1,pcs,PETG,,3.1,0.07,
+HUD-004.CAD-hud_pad,HUD-004,hud_pad (cad/stl/hud_pad.stl),printed,1,pcs,TPU 95A,,0.7,0.01,
+HUD-004.CAD-cable_clip,HUD-004,cable_clip (cad/stl/cable_clip.stl),printed,4,pcs,PETG,,0.3,0.01,
+HLM-003.CAD-eye_led_channel,HLM-003,eye_led_channel (cad/stl/eye_led_channel.stl),printed,2,pcs,black PETG,,2.0,0.04,
+DEC-001.CAD-shoulder_pod,DEC-001,shoulder_pod (cad/stl/shoulder_pod.stl),printed,2,pcs,PLA+,,76.7,1.7,
+ACT-003.CAD-shoulder_pod_base,ACT-003,shoulder_pod_base (cad/stl/shoulder_pod_base.stl),printed,2,pcs,PETG,,6.3,0.14,
+DEC-002.CAD-emitter_body,DEC-002,emitter_body (cad/stl/emitter_body.stl),printed,2,pcs,PLA+,,22.5,0.5,
+DEC-002.CAD-emitter_diffuser,DEC-002,emitter_diffuser (cad/stl/emitter_diffuser.stl),printed,2,pcs,white PETG,,2.4,0.05,
+DEC-004.CAD-back_flap,DEC-004,back_flap (cad/stl/back_flap.stl),printed,2,pcs,PLA+,,19.2,0.43,
+STR-004.CAD-back_plate_lower,STR-004,back_plate_lower (cad/stl/back_plate_lower.stl),printed,1,pcs,PETG/ASA,,146.7,3.26,
+STR-004.CAD-back_plate_upper,STR-004,back_plate_upper (cad/stl/back_plate_upper.stl),printed,1,pcs,PETG/ASA,,97.3,2.16,
+STR-004.CAD-back_retention_bar,STR-004,back_retention_bar (cad/stl/back_retention_bar.stl),printed,4,pcs,PETG/ASA,,2.6,0.06,
+STR-004.CAD-back_splice,STR-004,back_splice (cad/stl/back_splice.stl),printed,3,pcs,PETG/ASA,,1.1,0.02,
+CMP-006.W01-c01,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'CAN-H in' 26 AWG (twisted pair A),wire,1.55,m,,CMP-006,,,
+CMP-006.W01-c02,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'CAN-L in' 26 AWG (twisted pair A),wire,1.55,m,,CMP-006,,,
+CMP-006.W01-c03,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'CAN-H out' 26 AWG (twisted pair B),wire,1.55,m,,CMP-006,,,
+CMP-006.W01-c04,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'CAN-L out' 26 AWG (twisted pair B),wire,1.55,m,,CMP-006,,,
+CMP-006.W01-c05,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'L5 +5 V' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W01-c06,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'L5 GND' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W01-c07,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'LED5 +5 V' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W01-c08,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'LED5 GND' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W01-A1-GH4,CMP-006,Arm L branch (bus out and back + LED5 + L5): JST-GH housing 4-pin (A),connector,1,pcs,,HDW-004,,,
+CMP-006.W01-A2-XT30,CMP-006,Arm L branch (bus out and back + LED5 + L5): XT30 pair (A),connector,1,pcs,,PWR-011,,,
+CMP-006.W01-A3-XT30,CMP-006,Arm L branch (bus out and back + LED5 + L5): XT30 pair (A),connector,1,pcs,,PWR-011,,,
+CMP-006.W01-B1-GH4,CMP-006,Arm L branch (bus out and back + LED5 + L5): JST-GH housing 4-pin (B),connector,1,pcs,,HDW-004,,,
+CMP-006.W01-B2-XT30,CMP-006,Arm L branch (bus out and back + LED5 + L5): XT30 pair (B),connector,1,pcs,,PWR-011,,,
+CMP-006.W01-B3-XT30,CMP-006,Arm L branch (bus out and back + LED5 + L5): XT30 pair (B),connector,1,pcs,,PWR-011,,,
+CMP-006.W01-inline1-GH4,CMP-006,Arm L branch (bus out and back + LED5 + L5): JST-GH housing 4-pin (inline),connector,2,pcs,,HDW-004,,,
+CMP-006.W01-inline2-XT30,CMP-006,Arm L branch (bus out and back + LED5 + L5): XT30 pair (inline),connector,2,pcs,,PWR-011,,,
+CMP-006.W02-c01,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'CAN-H in' 26 AWG (twisted pair A),wire,1.55,m,,CMP-006,,,
+CMP-006.W02-c02,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'CAN-L in' 26 AWG (twisted pair A),wire,1.55,m,,CMP-006,,,
+CMP-006.W02-c03,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'CAN-H out' 26 AWG (twisted pair B),wire,1.55,m,,CMP-006,,,
+CMP-006.W02-c04,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'CAN-L out' 26 AWG (twisted pair B),wire,1.55,m,,CMP-006,,,
+CMP-006.W02-c05,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'L5 +5 V' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W02-c06,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'L5 GND' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W02-c07,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'LED5 +5 V' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W02-c08,CMP-006,Arm R branch (bus out and back + LED5 + L5): wire 'LED5 GND' 20 AWG,wire,1.55,m,,PWR-010,,,
+CMP-006.W02-A1-GH4,CMP-006,Arm R branch (bus out and back + LED5 + L5): JST-GH housing 4-pin (A),connector,1,pcs,,HDW-004,,,
+CMP-006.W02-A2-XT30,CMP-006,Arm R branch (bus out and back + LED5 + L5): XT30 pair (A),connector,1,pcs,,PWR-011,,,
+CMP-006.W02-A3-XT30,CMP-006,Arm R branch (bus out and back + LED5 + L5): XT30 pair (A),connector,1,pcs,,PWR-011,,,
+CMP-006.W02-B1-GH4,CMP-006,Arm R branch (bus out and back + LED5 + L5): JST-GH housing 4-pin (B),connector,1,pcs,,HDW-004,,,
+CMP-006.W02-B2-XT30,CMP-006,Arm R branch (bus out and back + LED5 + L5): XT30 pair (B),connector,1,pcs,,PWR-011,,,
+CMP-006.W02-B3-XT30,CMP-006,Arm R branch (bus out and back + LED5 + L5): XT30 pair (B),connector,1,pcs,,PWR-011,,,
+CMP-006.W02-inline1-GH4,CMP-006,Arm R branch (bus out and back + LED5 + L5): JST-GH housing 4-pin (inline),connector,2,pcs,,HDW-004,,,
+CMP-006.W02-inline2-XT30,CMP-006,Arm R branch (bus out and back + LED5 + L5): XT30 pair (inline),connector,2,pcs,,PWR-011,,,
+CMP-006.W03-c01,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'CAN-H in' 26 AWG (twisted pair A),wire,0.63,m,,CMP-006,,,
+CMP-006.W03-c02,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'CAN-L in' 26 AWG (twisted pair A),wire,0.63,m,,CMP-006,,,
+CMP-006.W03-c03,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'CAN-H out' 26 AWG (twisted pair B),wire,0.63,m,,CMP-006,,,
+CMP-006.W03-c04,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'CAN-L out' 26 AWG (twisted pair B),wire,0.63,m,,CMP-006,,,
+CMP-006.W03-c05,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'L5 +5 V' 20 AWG,wire,0.63,m,,PWR-010,,,
+CMP-006.W03-c06,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'L5 GND' 20 AWG,wire,0.63,m,,PWR-010,,,
+CMP-006.W03-c07,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'LED5 +5 V' 20 AWG,wire,0.63,m,,PWR-010,,,
+CMP-006.W03-c08,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'LED5 GND' 20 AWG,wire,0.63,m,,PWR-010,,,
+CMP-006.W03-c09,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'S6 +6 V' 18 AWG,wire,0.63,m,,PWR-010,,,
+CMP-006.W03-c10,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): wire 'S6 GND' 18 AWG,wire,0.63,m,,PWR-010,,,
+CMP-006.W03-A1-GH4,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): JST-GH housing 4-pin (A),connector,1,pcs,,HDW-004,,,
+CMP-006.W03-A2-XT30,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): XT30 pair (A),connector,3,pcs,,PWR-011,,,
+CMP-006.W03-B1-GH4,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): JST-GH housing 4-pin (B),connector,1,pcs,,HDW-004,,,
+CMP-006.W03-B2-XT30,CMP-006,Chest branch (bus out and back + L5 + LED5 + S6 for the pods): XT30 pair (B),connector,3,pcs,,PWR-011,,,
+HLM-004.W04-c01,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'CAN-H' 26 AWG (twisted pair A)",wire,1.15,m,,CMP-006,,,
+HLM-004.W04-c02,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'CAN-L' 26 AWG (twisted pair A)",wire,1.15,m,,CMP-006,,,
+HLM-004.W04-c03,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'L5 +5 V' 20 AWG",wire,1.15,m,,PWR-010,,,
+HLM-004.W04-c04,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'LED5 +5 V' 20 AWG",wire,1.15,m,,PWR-010,,,
+HLM-004.W04-c05,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'S6 +6 V a' 18 AWG",wire,1.15,m,,PWR-010,,,
+HLM-004.W04-c06,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'S6 +6 V b' 18 AWG",wire,1.15,m,,PWR-010,,,
+HLM-004.W04-c07,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'GND a' 18 AWG",wire,1.15,m,,PWR-010,,,
+HLM-004.W04-c08,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): wire 'GND b' 18 AWG",wire,1.15,m,,PWR-010,,,
+HLM-004.W04-A1-POGO8,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): 8-position magnetic pogo connector pair (>= 2 A per pin) (A)",connector,1,pcs,,HLM-004,,,
+HLM-004.W04-B1-GH2,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): JST-GH housing 2-pin (B)",connector,1,pcs,,HDW-004,,,
+HLM-004.W04-B2-XT30,HLM-004,"Helmet umbilical power + bus (bus end, terminated in the helmet): XT30 pair (B)",connector,3,pcs,,PWR-011,,,
+LGT-006.W05-c01,LGT-006,"Leg harness L (boot ring L, data back up for ring R): wire 'LED5 +5 V' 22 AWG",wire,1.38,m,,PWR-010,,,
+LGT-006.W05-c02,LGT-006,"Leg harness L (boot ring L, data back up for ring R): wire 'GND' 22 AWG",wire,1.38,m,,PWR-010,,,
+LGT-006.W05-c03,LGT-006,"Leg harness L (boot ring L, data back up for ring R): wire 'DIN' 26 AWG",wire,1.38,m,,CMP-006,,,
+LGT-006.W05-c04,LGT-006,"Leg harness L (boot ring L, data back up for ring R): wire 'DOUT return' 26 AWG",wire,1.38,m,,CMP-006,,,
+LGT-006.W05-A1-PH4,LGT-006,"Leg harness L (boot ring L, data back up for ring R): JST-PH housing 4-pin (A)",connector,1,pcs,,HDW-004,,,
+LGT-006.W05-B1-PH4,LGT-006,"Leg harness L (boot ring L, data back up for ring R): JST-PH housing 4-pin (B)",connector,1,pcs,,HDW-004,,,
+LGT-006.W05-inline1-PH4,LGT-006,"Leg harness L (boot ring L, data back up for ring R): JST-PH housing 4-pin (inline)",connector,2,pcs,,HDW-004,,,
+LGT-006.W06-c01,LGT-006,Leg harness R (boot ring R): wire 'LED5 +5 V' 22 AWG,wire,1.38,m,,PWR-010,,,
+LGT-006.W06-c02,LGT-006,Leg harness R (boot ring R): wire 'GND' 22 AWG,wire,1.38,m,,PWR-010,,,
+LGT-006.W06-c03,LGT-006,Leg harness R (boot ring R): wire 'DIN' 26 AWG,wire,1.38,m,,CMP-006,,,
+LGT-006.W06-A1-PH3,LGT-006,Leg harness R (boot ring R): JST-PH housing 3-pin (A),connector,1,pcs,,HDW-004,,,
+LGT-006.W06-B1-PH3,LGT-006,Leg harness R (boot ring R): JST-PH housing 3-pin (B),connector,1,pcs,,HDW-004,,,
+LGT-006.W06-inline1-PH3,LGT-006,Leg harness R (boot ring R): JST-PH housing 3-pin (inline),connector,2,pcs,,HDW-004,,,
+AUD-004.W07-c01,AUD-004,I2S + 5 V from Jetson header to the chest amplifier: wire 'BCLK' 26 AWG,wire,0.69,m,,CMP-006,,,
+AUD-004.W07-c02,AUD-004,I2S + 5 V from Jetson header to the chest amplifier: wire 'LRCLK' 26 AWG,wire,0.69,m,,CMP-006,,,
+AUD-004.W07-c03,AUD-004,I2S + 5 V from Jetson header to the chest amplifier: wire 'DIN' 26 AWG,wire,0.69,m,,CMP-006,,,
+AUD-004.W07-c04,AUD-004,I2S + 5 V from Jetson header to the chest amplifier: wire 'GND (I2S)' 26 AWG,wire,0.69,m,,CMP-006,,,
+AUD-004.W07-c05,AUD-004,I2S + 5 V from Jetson header to the chest amplifier: wire '+5 V' 22 AWG,wire,0.69,m,,PWR-010,,,
+AUD-004.W07-c06,AUD-004,I2S + 5 V from Jetson header to the chest amplifier: wire 'GND' 22 AWG,wire,0.69,m,,PWR-010,,,
+AUD-004.W07-B1-GH6,AUD-004,I2S + 5 V from Jetson header to the chest amplifier: JST-GH housing 6-pin (B),connector,1,pcs,,HDW-004,,,
+AUD-003.W08-c01,AUD-003,External speaker lead: wire 'SPK+' 22 AWG,wire,0.17,m,,PWR-010,,,
+AUD-003.W08-c02,AUD-003,External speaker lead: wire 'SPK-' 22 AWG,wire,0.17,m,,PWR-010,,,
+AUD-003.W08-A1-SPK,AUD-003,External speaker lead: Speaker lead (solder / 2-pin JST-PH) (A),connector,1,pcs,,AUD-003,,,
+PWR-009.W09-c01,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: wire 'LED5 VIN to E-stop' 18 AWG,wire,0.57,m,,PWR-010,,,
+PWR-009.W09-c02,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: wire 'LED5 VIN from E-stop' 18 AWG,wire,0.57,m,,PWR-010,,,
+PWR-009.W09-c03,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: wire 'S6 VIN to E-stop' 18 AWG,wire,0.57,m,,PWR-010,,,
+PWR-009.W09-c04,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: wire 'S6 VIN from E-stop' 18 AWG,wire,0.57,m,,PWR-010,,,
+PWR-009.W09-c05,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: wire 'Sense' 26 AWG,wire,0.57,m,,CMP-006,,,
+PWR-009.W09-c06,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: wire 'Sense GND' 26 AWG,wire,0.57,m,,CMP-006,,,
+PWR-009.W09-B1-XT30,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: XT30 pair (B),connector,2,pcs,,PWR-011,,,
+PWR-009.W09-B2-GH2,PWR-009,E-stop: 2 power contacts (LED5/S6 VIN in and out) + sense: JST-GH housing 2-pin (B),connector,1,pcs,,HDW-004,,,
+PWR-007.W10-c01,PWR-007,"Power board wiring (PD trigger, fuses, master switch, INA260s, buck inputs/outputs): wire 'B20 +' 18 AWG",wire,2.76,m,,PWR-010,,,
+PWR-007.W10-c02,PWR-007,"Power board wiring (PD trigger, fuses, master switch, INA260s, buck inputs/outputs): wire 'B20 -' 18 AWG",wire,2.76,m,,PWR-010,,,
+PWR-007.W10-A1-XT30,PWR-007,"Power board wiring (PD trigger, fuses, master switch, INA260s, buck inputs/outputs): XT30 pair (A)",connector,6,pcs,,PWR-011,,,
+CLG-002.W11-c01,CLG-002,Helmet fan leads (4 fans to the helmet node): wire 'GND' 24 AWG,wire,1.15,m,,CMP-006,,,
+CLG-002.W11-c02,CLG-002,Helmet fan leads (4 fans to the helmet node): wire '+5 V' 24 AWG,wire,1.15,m,,CMP-006,,,
+CLG-002.W11-c03,CLG-002,Helmet fan leads (4 fans to the helmet node): wire 'Tach' 26 AWG,wire,1.15,m,,CMP-006,,,
+CLG-002.W11-c04,CLG-002,Helmet fan leads (4 fans to the helmet node): wire 'PWM' 26 AWG,wire,1.15,m,,CMP-006,,,
+CLG-002.W11-A1-FAN4,CLG-002,"Helmet fan leads (4 fans to the helmet node): 4-pin PWM fan header (2.54 mm, keyed) (A)",connector,4,pcs,,CLG-002,,,
+CLG-002.W11-B1-GH4,CLG-002,Helmet fan leads (4 fans to the helmet node): JST-GH housing 4-pin (B),connector,4,pcs,,HDW-004,,,
+CLG-003.W12-c01,CLG-003,Back fan leads (2 fans to the hub): wire 'GND' 24 AWG,wire,0.46,m,,CMP-006,,,
+CLG-003.W12-c02,CLG-003,Back fan leads (2 fans to the hub): wire '+5 V' 24 AWG,wire,0.46,m,,CMP-006,,,
+CLG-003.W12-c03,CLG-003,Back fan leads (2 fans to the hub): wire 'Tach' 26 AWG,wire,0.46,m,,CMP-006,,,
+CLG-003.W12-c04,CLG-003,Back fan leads (2 fans to the hub): wire 'PWM' 26 AWG,wire,0.46,m,,CMP-006,,,
+CLG-003.W12-A1-FAN4,CLG-003,"Back fan leads (2 fans to the hub): 4-pin PWM fan header (2.54 mm, keyed) (A)",connector,2,pcs,,CLG-003,,,
+CLG-003.W12-B1-GH4,CLG-003,Back fan leads (2 fans to the hub): JST-GH housing 4-pin (B),connector,2,pcs,,HDW-004,,,
+HLM-005.W13-c01,HLM-005,Hold-to-close button: wire 'BTN' 26 AWG,wire,0.34,m,,CMP-006,,,
+HLM-005.W13-c02,HLM-005,Hold-to-close button: wire 'GND' 26 AWG,wire,0.34,m,,CMP-006,,,
+HLM-005.W13-B1-GH2,HLM-005,Hold-to-close button: JST-GH housing 2-pin (B),connector,1,pcs,,HDW-004,,,
+HLM-003.W14-c01,HLM-003,"Eye LED segments (both eyes, one chain): wire 'LED5 +5 V' 24 AWG",wire,0.4,m,,CMP-006,,,
+HLM-003.W14-c02,HLM-003,"Eye LED segments (both eyes, one chain): wire 'GND' 24 AWG",wire,0.4,m,,CMP-006,,,
+HLM-003.W14-c03,HLM-003,"Eye LED segments (both eyes, one chain): wire 'DIN' 26 AWG",wire,0.4,m,,CMP-006,,,
+HLM-003.W14-c04,HLM-003,"Eye LED segments (both eyes, one chain): wire 'L-to-R link DOUT' 26 AWG",wire,0.4,m,,CMP-006,,,
+HLM-003.W14-B1-GH3,HLM-003,"Eye LED segments (both eyes, one chain): JST-GH housing 3-pin (B)",connector,1,pcs,,HDW-004,,,
+LGT-001.W15-c01,LGT-001,Arc reactor ring: wire 'LED5 +5 V' 22 AWG,wire,0.23,m,,PWR-010,,,
+LGT-001.W15-c02,LGT-001,Arc reactor ring: wire 'GND' 22 AWG,wire,0.23,m,,PWR-010,,,
+LGT-001.W15-c03,LGT-001,Arc reactor ring: wire 'DIN' 26 AWG,wire,0.23,m,,CMP-006,,,
+LGT-001.W15-B1-GH3,LGT-001,Arc reactor ring: JST-GH housing 3-pin (B),connector,1,pcs,,HDW-004,,,
+LGT-002.W16-c01,LGT-002,Chest accent strip feed: wire 'LED5 +5 V' 22 AWG,wire,0.46,m,,PWR-010,,,
+LGT-002.W16-c02,LGT-002,Chest accent strip feed: wire 'GND' 22 AWG,wire,0.46,m,,PWR-010,,,
+LGT-002.W16-c03,LGT-002,Chest accent strip feed: wire 'DIN' 26 AWG,wire,0.46,m,,CMP-006,,,
+LGT-002.W16-B1-GH3,LGT-002,Chest accent strip feed: JST-GH housing 3-pin (B),connector,1,pcs,,HDW-004,,,
+LGT-003.W17-c01,LGT-003,Palm ring leads (per arm): wire 'LED5 +5 V' 24 AWG,wire,0.8,m,,CMP-006,,,
+LGT-003.W17-c02,LGT-003,Palm ring leads (per arm): wire 'GND' 24 AWG,wire,0.8,m,,CMP-006,,,
+LGT-003.W17-c03,LGT-003,Palm ring leads (per arm): wire 'DIN' 26 AWG,wire,0.8,m,,CMP-006,,,
+LGT-003.W17-B1-GH3,LGT-003,Palm ring leads (per arm): JST-GH housing 3-pin (B),connector,2,pcs,,HDW-004,,,
+DEC-002.W18-c01,DEC-002,Forearm accent + emitter strip feed (per arm): wire 'LED5 +5 V' 24 AWG,wire,0.69,m,,CMP-006,,,
+DEC-002.W18-c02,DEC-002,Forearm accent + emitter strip feed (per arm): wire 'GND' 24 AWG,wire,0.69,m,,CMP-006,,,
+DEC-002.W18-c03,DEC-002,Forearm accent + emitter strip feed (per arm): wire 'DIN' 26 AWG,wire,0.69,m,,CMP-006,,,
+DEC-002.W18-B1-GH3,DEC-002,Forearm accent + emitter strip feed (per arm): JST-GH housing 3-pin (B),connector,2,pcs,,HDW-004,,,
+SEN-006.W19-c01,SEN-006,Palm FSR leads (per arm): wire 'FSR' 26 AWG,wire,0.8,m,,CMP-006,,,
+SEN-006.W19-c02,SEN-006,Palm FSR leads (per arm): wire '3V3' 26 AWG,wire,0.8,m,,CMP-006,,,
+SEN-006.W19-B1-GH2,SEN-006,Palm FSR leads (per arm): JST-GH housing 2-pin (B),connector,2,pcs,,HDW-004,,,
+ACT-002.W20-c01,ACT-002,Servo adapter link (helmet node UART + adapter power): wire 'TX' 26 AWG,wire,0.17,m,,CMP-006,,,
+ACT-002.W20-c02,ACT-002,Servo adapter link (helmet node UART + adapter power): wire 'RX' 26 AWG,wire,0.17,m,,CMP-006,,,
+ACT-002.W20-c03,ACT-002,Servo adapter link (helmet node UART + adapter power): wire 'GND' 26 AWG,wire,0.17,m,,CMP-006,,,
+ACT-002.W20-c04,ACT-002,Servo adapter link (helmet node UART + adapter power): wire 'S6 +6 V' 18 AWG,wire,0.17,m,,PWR-010,,,
+ACT-002.W20-c05,ACT-002,Servo adapter link (helmet node UART + adapter power): wire 'S6 GND' 18 AWG,wire,0.17,m,,PWR-010,,,
+ACT-002.W20-A1-GH3,ACT-002,Servo adapter link (helmet node UART + adapter power): JST-GH housing 3-pin (A),connector,1,pcs,,HDW-004,,,
+ACT-002.W20-A2-XT30,ACT-002,Servo adapter link (helmet node UART + adapter power): XT30 pair (A),connector,1,pcs,,PWR-011,,,
+HDW-004.crimp-JST-GH-crimp,HDW-004,JST-GH crimp contact (26-30 AWG),crimp,104,pcs,,HDW-004,,,
+HDW-004.crimp-JST-PH-crimp,HDW-004,JST-PH crimp contact (24-32 AWG),crimp,28,pcs,,HDW-004,,,
+HLM-002.QT,HLM-002,STEMMA QT / Qwiic cable - MLX90640 to helmet node (second I2C bus),cable,1,pcs,,HLM-002,,,
+SEN-007.QT,SEN-007,STEMMA QT / Qwiic cable - SCD-41 to helmet node,cable,1,pcs,,SEN-007,,,
+SEN-003.QT,SEN-003,STEMMA QT / Qwiic cable - BNO085 to helmet and arm nodes,cable,3,pcs,,SEN-003,,,
+SEN-001.QT,SEN-001,STEMMA QT / Qwiic cable - BME688 outside,cable,1,pcs,,SEN-001,,,
+SEN-002.QT,SEN-002,STEMMA QT / Qwiic cable - BME688 inside (chained),cable,1,pcs,,SEN-002,,,
+SEN-004.QT,SEN-004,STEMMA QT / Qwiic cable - VL53L1X to hub,cable,1,pcs,,SEN-004,,,
+PWR-012.QT,PWR-012,STEMMA QT / Qwiic cable - INA260 chain on the hub,cable,3,pcs,,PWR-012,,,
+SUP-R330,LGT-004,Resistor 330 Ohm 1/4 W (LED data line series resistor),passive,8,pcs,,SUP,,,
+SUP-C1000,LGT-004,Capacitor 1000 uF 10 V electrolytic (across + and - at each LED chain),passive,8,pcs,,SUP,,,
+SUP-C100N,LGT-004,Capacitor 100 nF ceramic (decoupling),passive,9,pcs,,SUP,,,
+SUP-R10K-T,CLG-002,Resistor 10 kOhm 1/4 W (fan tach pull-up to 3V3),passive,6,pcs,,SUP,,,
+SUP-R10K-F,SEN-006,Resistor 10 kOhm 1/4 W (FSR divider to GND),passive,2,pcs,,SUP,,,
+SUP-C470,ACT-002,Capacitor 470 uF 16 V electrolytic (servo rail bulk at each servo adapter),passive,2,pcs,,SUP,,,
+SUP-FERRULE,PWR-009,Bootlace ferrules 18 AWG (E-stop contact-block screw terminals),consumable,8,pcs,,SUP,,,
+SUP-HS,HDW-003,Heat-shrink sleeves (per solder joint and XT30 pin),consumable,109,pcs,,SUP,,,

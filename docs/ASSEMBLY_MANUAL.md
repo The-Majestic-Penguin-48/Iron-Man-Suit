@@ -186,7 +186,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S04](#s04)
 
-**Installs:** [ARM-001](BOM.md#arm-001) Helmet shell (crown, rear & jaw), [ARM-002](BOM.md#arm-002) Faceplate, [HDW-002](BOM.md#hdw-002) M3 brass heat-set inserts (200 pcs)
+**Installs:** [ARM-001](BOM.md#arm-001) Helmet shell (crown, rear & jaw), [ARM-002](BOM.md#arm-002) Faceplate, [HDW-002](BOM.md#hdw-002) M3 brass heat-set inserts (200-pc bags)
 
 **Also uses:** [FAB-001](BOM.md#fab-001), [HDW-002](BOM.md#hdw-002), [FAB-006](BOM.md#fab-006)
 
@@ -426,22 +426,23 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S12](#s12), [S13](#s13)
 
-**Installs:** [STR-005](BOM.md#str-005) Webbing & side-release buckles kit, [STR-009](BOM.md#str-009) Neodymium countersunk magnets, [STR-007](BOM.md#str-007) Interior foam padding
+**Installs:** [STR-005](BOM.md#str-005) Webbing & side-release buckles kit, [STR-009](BOM.md#str-009) Neodymium countersunk magnets, [STR-007](BOM.md#str-007) Interior foam padding, [HDW-007](BOM.md#hdw-007) Chicago screws (binding posts), M5, 100 sets
 
 **Also uses:** [ARM-021](BOM.md#arm-021), [ARM-030](BOM.md#arm-030), [ARM-032](BOM.md#arm-032), [ARM-020](BOM.md#arm-020)
 
 **Tools:** TLS-002 Temperature-controlled soldering iron + heat-set tip
 
-**Materials:** STR-005, STR-007, STR-009
+**Materials:** STR-005, STR-007, STR-009, HDW-007
 
 **Time (estimate):** ~12 h hands-on
 
 **Instructions:**
 
-1. Epoxy magnets (STR-009) into clam-shell pockets - check polarity with a marked reference magnet.
-2. Rivet/screw webbing hangers: thighs from the hip belt, pauldrons from the vest shoulders, arms to undersuit anchors.
-3. Line shells with 6 mm EVA (STR-007) where they touch the body.
-4. Mark every quick-release point with a small yellow tab (helper visibility).
+1. Epoxy magnets (STR-009) into clam-shell pockets - check polarity with a marked reference magnet. docs/PARTS.md lists every closure (128 magnets, 64 pairs).
+2. Fit the articulation: Chicago screws (HDW-007) through plate and elastic on the abdomen bands, collar, pauldron bands, hip/butt plates and knee/elbow cops (68 sets, one per pivot in docs/PARTS.md); a drop of removable thread-locker on each.
+3. Rivet/screw webbing hangers: thighs from the hip belt, pauldrons from the vest shoulders, arms to undersuit anchors.
+4. Line shells with 6 mm EVA (STR-007) where they touch the body.
+5. Mark every quick-release point with a small yellow tab (helper visibility).
 
 ![D-DOFF](diagrams/doffing.svg)
 
@@ -746,16 +747,17 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Tools:** TLS-002 Temperature-controlled soldering iron + heat-set tip, TLS-005 Crimp tools (JST-GH/PH, ferrule) + wire strippers, TLS-004 Digital multimeter
 
-**Materials:** PWR-010 (twisted pair + 18 AWG), HDW-003, HDW-004
+**Materials:** PWR-010 (20/18 AWG), 26 AWG for twisted pairs, HDW-003, HDW-004
 
 **Time (estimate):** ~10 h hands-on
 
 **Instructions:**
 
-1. Solder a transceiver (CMP-005) to each ESP32 (TX/RX pins defined in firmware/common/protocol.h).
-2. Make branch cables: CAN pair twisted (~30 twists/m) + 5 V/GND 18 AWG pair, sleeved, JST-GH for CAN, XT30 for power.
-3. Fit 120 Ohm termination only at the hub and at the furthest node (measure ~60 Ohm between CAN-H and CAN-L with power off).
-4. Continuity-test every conductor end to end; label each cable with its branch.
+1. Solder a transceiver (CMP-005) to each ESP32 (TX/RX pins in firmware/include/pins.h).
+2. The bus is ONE chain: hub -> arm L -> chest -> arm R -> helmet. Each limb cable carries the pair out to the node and back (two twisted pairs, 26 AWG, ~30 twists/m), so no stub is longer than the node pigtail. A 1.2 m branch stub would exceed the ISO 11898 figure of 0.3 m (quoted for 1 Mbit/s) and sit at the edge of TI's edge-rate rule of thumb, so it is designed out. Runs W01-W04 in docs/PARTS.md.
+3. Power in the same sleeve: L5 and LED5 as separate 20 AWG pairs on XT30s (JST-GH only takes 26-30 AWG, so never put power through it); the chest cable adds an 18 AWG S6 pair for the pods.
+4. Fit 120 Ohm termination only at the hub and in the helmet (the two chain ends); remove it from the other transceiver boards if they carry one. Check: ~60 Ohm between CAN-H and CAN-L with power off.
+5. Continuity-test every conductor end to end; label each cable with its branch.
 
 ![D-BUS](diagrams/bus.svg)
 
@@ -1062,13 +1064,13 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Tools:** TLS-005 Crimp tools (JST-GH/PH, ferrule) + wire strippers, TLS-007 Force gauge (0-50 N) + ABC fire extinguisher + LiPo-safe bag
 
-**Materials:** Magnetic pogo connector, sleeving
+**Materials:** 8-position magnetic pogo connector pair (>= 2 A per pin), sleeving
 
 **Time (estimate):** ~6 h hands-on
 
 **Instructions:**
 
-1. Bundle: USB (camera), USB (mic), glasses cable (to HUD-003), CAN + 5 V + 6 V (via magnetic pogo connector).
+1. Bundle: USB (camera), USB (mic), glasses cable (to HUD-003), and an 8-position magnetic pogo connector for CAN-H, CAN-L, L5, LED5, S6 x2 and GND x2 (run W04). Servo current and ground use two pins each; use a connector rated >= 2 A per pin.
 2. Terminate at a junction plate on the back module; keep a 150 mm service loop at the neck.
 3. Measure the pull-apart force with the force gauge: target < 30 N with all connectors mated.
 4. Confirm the helmet can be lifted off with the cables attached - the junction must separate, not the helmet strap or your neck.

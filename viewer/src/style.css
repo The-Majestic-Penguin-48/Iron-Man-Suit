@@ -71,7 +71,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .empty h2{margin-top:4px}
 .ptitle{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .pid{font-family:"Barlow Semi Condensed";font-weight:700;color:var(--red);font-size:15px}
-.ptabs{display:flex;gap:4px;margin:12px 0 10px;border-bottom:1px solid var(--line);overflow-x:auto}
+.ptabs{display:flex;gap:4px;margin:12px 0 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ptabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:6px 8px;font-weight:600;white-space:nowrap;font-size:14px}
 .ptabs button.on{border-color:var(--red)}
 dl.kv{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
@@ -131,3 +131,9 @@ svg .dg-link{cursor:pointer}svg .dg-link:hover text{fill:#b3121d}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .cadlist{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6}.cadlist a{color:var(--cyan)}
+
+.ptable { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+.ptable th, .ptable td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line, #e5e5e5); vertical-align: top; }
+.ptable th { font-weight: 600; position: sticky; top: 0; background: var(--panel, #fff); }
+.ptable .num { text-align: right; white-space: nowrap; }
+.ptable code { font-size: 11px; }

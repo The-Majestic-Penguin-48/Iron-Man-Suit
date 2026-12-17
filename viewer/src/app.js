@@ -45,6 +45,7 @@ function route() {
 addEventListener('hashchange', route);
 
 // ---------------------------------------------------------------- search
+const PARTS_FLAT = Object.entries(D.parts || {}).flatMap(([cid, list]) => list.map(p => [...p, cid]));
 const q = $('#q'), qres = $('#qres');
 let qi = 0, qhits = [];
 function doSearch() {
@@ -53,8 +54,10 @@ function doSearch() {
   const words = t.split(/\s+/);
   qhits = D.components.filter(c => words.every(w => (c.id + ' ' + c.name + ' ' + c.subsystem + ' ' + (c.location || '')).toLowerCase().includes(w))).slice(0, 14);
   const steps = D.steps.filter(s => words.every(w => (s.id + ' ' + s.title).toLowerCase().includes(w))).slice(0, 5);
+  const parts = qhits.length >= 8 ? [] : PARTS_FLAT.filter(p => words.every(w => (p[0] + ' ' + p[1]).toLowerCase().includes(w))).slice(0, 8 - qhits.length);
   qi = 0;
   qres.innerHTML = qhits.map((c, i) => `<button data-id="${esc(c.id)}" class="${i === 0 ? 'act' : ''}"><b>${esc(c.id)}</b> ${esc(c.name)}<small>${esc(SUB.get(c.subsystem).name)}</small></button>`).join('')
+    + parts.map(p => `<button data-id="${esc(p[6])}" data-ptab="E"><b>${esc(p[0])}</b> ${esc(p[1])}<small>part of ${esc(p[6])}</small></button>`).join('')
     + steps.map(s => `<button data-step="${esc(s.id)}"><b>Step ${s.n}</b> ${esc(s.title)}<small>manual</small></button>`).join('')
     || '<p class="hint" style="padding:8px 12px">No match</p>';
   qres.hidden = false;
@@ -69,6 +72,7 @@ q.addEventListener('keydown', e => {
 qres.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   qres.hidden = true; q.value = '';
+  if (b.dataset.ptab) st.tab = b.dataset.ptab;
   location.hash = b.dataset.id ? 'c-' + b.dataset.id : 'step-' + b.dataset.step;
 });
 document.addEventListener('click', e => { if (!e.target.closest('.search')) qres.hidden = true; });
@@ -131,7 +135,9 @@ function renderPanel() {
   const c = C.get(st.sel), P = $('#panel');
   if (!c) { P.innerHTML = $('#panel').dataset.empty; return; }
   const sub = SUB.get(c.subsystem), inst = c.install_steps[0] ? S.get(c.install_steps[0]) : null;
-  const tabs = [['A', 'Identify'], ['B', 'Assembly'], ['C', 'Purchase'], ['D', 'Tech']];
+  const plist = (D.parts || {})[c.id] || [];
+  const tabs = [['A', 'Identify'], ['B', 'Assembly'], ['C', 'Purchase'], ['D', 'Tech']].concat(plist.length ? [['E', `Parts (${plist.length})`]] : []);
+  if (st.tab === 'E' && !plist.length) st.tab = 'A';
   let body = '';
   if (st.tab === 'A') {
     body = `<dl class="kv"><dt>Component</dt><dd><b>${esc(c.name)}</b></dd><dt>ID</dt><dd>${c.id}</dd><dt>Subsystem</dt><dd><span class="dot" style="background:${sub.color}"></span> ${esc(sub.name)}</dd><dt>Location</dt><dd>${esc(c.location)}</dd><dt>Status</dt><dd>${statusSelect(c.id)}</dd></dl>
@@ -161,6 +167,11 @@ function renderPanel() {
       <dt>Status</dt><dd>${statusSelect(c.id)}</dd></dl>
       ${(c.alternatives || []).length ? `<h3 style="margin-top:14px">Compatible alternatives</h3><ul>${c.alternatives.map(a => `<li><b>${esc(a.name)}</b>${a.note ? ' – ' + esc(a.note) : ''}</li>`).join('')}</ul>` : ''}
       <div class="btnrow"><a href="#bom-${c.id}">Open in parts list</a></div>`;
+  } else if (st.tab === 'E') {
+    const pcs = plist.filter(p => p[4] === 'pcs').reduce((a, p) => a + p[3], 0);
+    body = `<p class="hint">${plist.length} part lines, ${pcs} pieces for the whole suit (wire, elastic and hook-and-loop by length). Generated from the design data – see docs/PARTS.md.</p>
+      <table class="ptable"><thead><tr><th>Part</th><th>Name</th><th>Kind</th><th class="num">Qty</th><th class="num">g each</th></tr></thead><tbody>${plist.map(p => `<tr><td><code>${esc(p[0].replace(c.id + '.', ''))}</code></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td class="num">${p[4] === 'pcs' ? p[3] : p[3] + ' ' + esc(p[4])}</td><td class="num">${p[5] === '' ? '' : p[5]}</td></tr>`).join('')}</tbody></table>
+      <div class="btnrow"><a href="https://github.com/The-Majestic-Penguin-48/Iron-Man-Suit/blob/main/docs/PARTS.md#${c.id.toLowerCase()}---${c.name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-')}" target="_blank" rel="noopener">Open in PARTS.md</a></div>`;
   } else {
     const el = c.electrical;
     body = `<dl class="kv">${c.dims_mm ? `<dt>Dimensions</dt><dd>${esc(c.dims_mm)} mm</dd>` : ''}

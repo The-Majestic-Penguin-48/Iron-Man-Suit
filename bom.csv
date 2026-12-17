@@ -24,7 +24,7 @@ STR-005,Webbing & side-release buckles kit,STRUCT,1,30,30.0,estimate,,Generic ou
 STR-006,Hook-and-loop & elastic,STRUCT,1,20,20.0,estimate,,Generic,,planned,S13,Distributed
 STR-007,Interior foam padding,STRUCT,1,25,25.0,estimate,,Cosplay foam suppliers,,planned,S14,Inside all armor shells
 STR-008,Helmet suspension liner (ratchet headband),STRUCT,1,15,15.0,estimate,,Safety-equipment retailers,,planned,S15,Inside helmet
-STR-009,Neodymium countersunk magnets,STRUCT,40,0.6,24.0,estimate,,Generic,,planned,S14,Distributed (shell closures)
+STR-009,Neodymium countersunk magnets,STRUCT,140,0.6,84.0,estimate,,Generic,,planned,S14,Distributed (shell closures)
 PWR-001,Battery A - Anker 737 Power Bank (PowerCore 24K),POWER,1,109.99,109.99,listing,2026-12-17,Anker,https://www.anker.com/products/a1289,planned,S42,"Back module, left cradle"
 PWR-002,Battery B - Anker 737 Power Bank (PowerCore 24K),POWER,1,109.99,109.99,listing,2026-12-17,Anker,https://www.anker.com/products/a1289,planned,S42,"Back module, right cradle"
 PWR-003,USB-C PD trigger - Adafruit HUSB238 breakout,POWER,2,5.95,11.9,listing,2026-12-17,Adafruit (also DigiKey 1528-5807-ND),https://www.adafruit.com/product/5807,planned,S42,"Back module, at each battery"
@@ -82,7 +82,8 @@ DEC-001,"Shoulder 'micro-missile' pods (decorative, sealed)",DECOR,2,0,0.0,fabri
 DEC-002,Forearm 'laser' emitter housings (LED light-bar only),DECOR,2,0,0.0,fabricated,,Printed in-house,,planned,S10,Top of each forearm
 DEC-004,Back flaps (static 'flight' flaps),DECOR,2,0,0.0,fabricated,,Printed in-house,,planned,S10,Back plate
 HDW-001,M3 socket-head screw & nut assortment (stainless),HARDWARE,1,20,20.0,estimate,,Generic,,planned,S42,Distributed
-HDW-002,M3 brass heat-set inserts (200 pcs),HARDWARE,1,20,20.0,estimate,,CNC Kitchen / Ruthex / generic,,planned,S06,Distributed
+HDW-007,"Chicago screws (binding posts), M5, 100 sets",HARDWARE,1,15,15.0,estimate,2026-12-17,Generic (hardware / leathercraft suppliers),,planned,S14,"Abdomen, pelvis, collar, pauldrons, knees, elbows"
+HDW-002,M3 brass heat-set inserts (200-pc bags),HARDWARE,2,20,40.0,estimate,,CNC Kitchen / Ruthex / generic,,planned,S06,Distributed
 HDW-003,Braided cable sleeving + heat-shrink assortment,HARDWARE,1,20,20.0,estimate,,Generic,,planned,S24,All harnesses
 HDW-004,JST-GH/PH connector kit + crimp contacts,HARDWARE,1,25,25.0,estimate,,Generic,,planned,S24,All signal disconnects
 HDW-006,ATC blade fuse assortment (2-10 A),HARDWARE,1,8,8.0,estimate,,Generic,,planned,S19,PWR-007

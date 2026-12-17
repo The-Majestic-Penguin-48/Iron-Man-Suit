@@ -7,6 +7,7 @@ A real, wearable, Iron Man-inspired suit, engineered as one connected system:
 | [`index.html`](index.html) | **Interactive 3D engineering model.** Click any part → identification, assembly step, purchasing and technical data. Explode, X-ray, internal view, hide sections, highlight a phase or a manual step, search by name/ID, track purchase/install status. Open it in a browser (needs internet once for the 3D library). |
 | [`docs/MASTER_PROJECT.md`](docs/MASTER_PROJECT.md) | Master project document: vision, architecture, decisions, risks, roadmap, progress. |
 | [`docs/BOM.md`](docs/BOM.md) · [`bom.csv`](bom.csv) | Bill of materials with costs, sources, status and links to the model and manual. |
+| [`docs/PARTS.md`](docs/PARTS.md) · [`parts.csv`](parts.csv) | Part-level BOM under each component: every printed armor panel, fastener, magnet, wire run, connector, crimp contact and small electronic part (1,200+ pieces), with build-time checks that the BOM buys enough of each. Also in the 3D model's **Parts** tab. |
 | [`docs/ASSEMBLY_MANUAL.md`](docs/ASSEMBLY_MANUAL.md) | 48-step assembly manual (14 phases) with diagrams, safety checks, 3D links and time estimates per step (~340 h hands-on in total). |
 | [`docs/ENGINEERING_CALCS.md`](docs/ENGINEERING_CALCS.md) | Power budget, runtime, mass, servo torque & pinch force, helmet CO₂, thermal, voltage drop, CAN bus load. |
 | [`docs/SAFETY.md`](docs/SAFETY.md) · [`docs/TEST_PROCEDURES.md`](docs/TEST_PROCEDURES.md) | Safety requirements, test gates, and the procedures + record sheets for each gate. Read before any powered or worn test. |
@@ -25,10 +26,14 @@ data/components.json   every component: ID, function, specs, price, supplier, 3D
 data/steps.json        every assembly step: phase, prerequisites, parts installed/used
 data/meta.json         subsystems, phases, power rails, diagrams
 data/status.json       purchased / installed / tested status per component ID
+data/segmentation.json every printed armor panel and how it attaches
+data/harness.json      every wire run: conductors, gauge, length, connectors
+data/support_parts.json resistors, capacitors, ferrules
         │
         └── python3 tools/build.py
               ├─ validates every cross-reference (fails on a broken ID)
               ├─ docs/BOM.md + bom.csv
+              ├─ docs/PARTS.md + parts.csv (tools/parts.py)
               ├─ docs/ASSEMBLY_MANUAL.md
               ├─ docs/ENGINEERING_CALCS.md
               ├─ docs/diagrams/*.svg

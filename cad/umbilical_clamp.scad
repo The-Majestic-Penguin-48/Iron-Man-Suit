@@ -1,6 +1,6 @@
 // Helmet umbilical strain-relief clamp (HLM-004), bonded inside the rear of the helmet. Cables are
 // clamped so that a pull on the umbilical loads the clamp, not the connectors in the helmet.
-// Channels: HUD glasses USB-C, camera USB, mic-array USB, 5-pin pogo (CAN + 5 V), servo/fan power.
+// Channels: HUD glasses USB-C, camera USB, mic-array USB, 8-pin pogo cable (CAN, L5, LED5, S6, GND), spare.
 // Cable diameters vary by brand: measure and edit.
 include <lib/common.scad>
 

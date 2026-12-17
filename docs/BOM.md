@@ -8,7 +8,7 @@
 | Subsystem | Cost |
 |---|---:|
 | Armor shells | $12.00 |
-| Structure & load bearing | $269.00 |
+| Structure & load bearing | $329.00 |
 | Power | $510.58 |
 | Computing & data bus | $446.80 |
 | Heads-up display | $560.00 |
@@ -19,15 +19,15 @@
 | Actuators & mechanisms | $99.98 |
 | Cooling & ventilation | $309.85 |
 | Decorative (non-functional) weapon styling | $0.00 |
-| Hardware & wiring consumables | $93.00 |
+| Hardware & wiring consumables | $128.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,168.24** |
-| Suit only (excluding workshop tools) | $3,474.24 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $333.46 |
-| **Planning budget incl. shipping** | **$4,501.70** |
+| **Total (parts + tools)** | **$4,263.24** |
+| Suit only (excluding workshop tools) | $3,569.24 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $341.06 |
+| **Planning budget incl. shipping** | **$4,604.30** |
 
-Of the total, $2,534.24 is backed by a real listing seen during research and $1,634.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,534.24 is backed by a real listing seen during research and $1,729.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -65,7 +65,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="str-006"></a>**STR-006** | Hook-and-loop & elastic | 1 | $20.00 | $20.00 | estimate | Generic - search: *sew on hook and loop 2 inch, 1 inch elastic band* | planned | [S13](ASSEMBLY_MANUAL.md#s13) | - |
 | <a id="str-007"></a>**STR-007** | Interior foam padding | 1 | $25.00 | $25.00 | estimate | Cosplay foam suppliers - search: *6mm high density EVA foam sheet* | planned | [S14](ASSEMBLY_MANUAL.md#s14) | - |
 | <a id="str-008"></a>**STR-008** | Helmet suspension liner (ratchet headband) | 1 | $15.00 | $15.00 | estimate | Safety-equipment retailers - search: *hard hat replacement ratchet suspension 6 point* | planned | [S15](ASSEMBLY_MANUAL.md#s15) | [view](../index.html#c-STR-008) |
-| <a id="str-009"></a>**STR-009** | Neodymium countersunk magnets | 40 | $0.60 | $24.00 | estimate | Generic - search: *countersunk neodymium magnets 12x3mm* | planned | [S14](ASSEMBLY_MANUAL.md#s14) | - |
+| <a id="str-009"></a>**STR-009** | Neodymium countersunk magnets | 140 | $0.60 | $84.00 | estimate | Generic - search: *countersunk neodymium magnets 12x3mm* | planned | [S14](ASSEMBLY_MANUAL.md#s14) | - |
 
 ## Power (POWER)
 
@@ -178,7 +178,8 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | ID | Component | Qty | Unit | Ext. | Basis | Source | Status | Install step | 3D |
 |---|---|---:|---:|---:|---|---|---|---|---|
 | <a id="hdw-001"></a>**HDW-001** | M3 socket-head screw & nut assortment (stainless) | 1 | $20.00 | $20.00 | estimate | Generic - search: *M3 stainless socket head assortment* | planned | [S42](ASSEMBLY_MANUAL.md#s42) | - |
-| <a id="hdw-002"></a>**HDW-002** | M3 brass heat-set inserts (200 pcs) | 1 | $20.00 | $20.00 | estimate | CNC Kitchen / Ruthex / generic - search: *M3 heat set inserts 200* | planned | [S06](ASSEMBLY_MANUAL.md#s06) | - |
+| <a id="hdw-007"></a>**HDW-007** | Chicago screws (binding posts), M5, 100 sets | 1 | $15.00 | $15.00 | estimate | Generic (hardware / leathercraft suppliers) - search: *Chicago screws M5 x 6mm 100 sets* | planned | [S14](ASSEMBLY_MANUAL.md#s14) | - |
+| <a id="hdw-002"></a>**HDW-002** | M3 brass heat-set inserts (200-pc bags) | 2 | $20.00 | $40.00 | estimate | CNC Kitchen / Ruthex / generic - search: *M3 heat set inserts 200* | planned | [S06](ASSEMBLY_MANUAL.md#s06) | - |
 | <a id="hdw-003"></a>**HDW-003** | Braided cable sleeving + heat-shrink assortment | 1 | $20.00 | $20.00 | estimate | Generic - search: *PET braided sleeving kit heat shrink assortment* | planned | [S24](ASSEMBLY_MANUAL.md#s24) | - |
 | <a id="hdw-004"></a>**HDW-004** | JST-GH/PH connector kit + crimp contacts | 1 | $25.00 | $25.00 | estimate | Generic - search: *JST GH connector kit with crimp terminals* | planned | [S24](ASSEMBLY_MANUAL.md#s24) | - |
 | <a id="hdw-006"></a>**HDW-006** | ATC blade fuse assortment (2-10 A) | 1 | $8.00 | $8.00 | estimate | Generic - search: *ATC blade fuse assortment 2A 3A 5A 7.5A* | planned | [S19](ASSEMBLY_MANUAL.md#s19) | - |
@@ -269,7 +270,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Flex: >=20 deg forward bend without binding (verify in S16)
 - **Dimensions (mm):** approx. 360 W x 150 H x 250 D
 - **Materials:** PLA+, elastic webbing, rivets
-- **Connects to:** [ARM-010](#arm-010), [ARM-013](#arm-013), [STR-006](#str-006)
+- **Connects to:** [ARM-010](#arm-010), [ARM-013](#arm-013), [STR-006](#str-006), [HDW-007](#hdw-007)
 
 ### ARM-013 - Pelvis assembly (belt, codpiece, hip & butt plates)
 
@@ -279,7 +280,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Cut-outs: E-stop PWR-009 (front left), master switch PWR-008 (left hip)
 - **Dimensions (mm):** approx. 380 W x 160 H x 270 D
 - **Materials:** PLA+
-- **Connects to:** [STR-003](#str-003), [PWR-008](#pwr-008), [PWR-009](#pwr-009), [ARM-012](#arm-012)
+- **Connects to:** [STR-003](#str-003), [PWR-008](#pwr-008), [PWR-009](#pwr-009), [ARM-012](#arm-012), [HDW-007](#hdw-007)
 
 ### ARM-014 - Neck ring / collar
 
@@ -289,7 +290,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Clearance: >=10 mm to helmet rim at full head rotation
 - **Dimensions (mm):** approx. 170 dia x 40 H
 - **Materials:** PLA+
-- **Connects to:** [ARM-010](#arm-010), [ARM-011](#arm-011), [HLM-004](#hlm-004)
+- **Connects to:** [ARM-010](#arm-010), [ARM-011](#arm-011), [HLM-004](#hlm-004), [HDW-007](#hdw-007)
 
 ### ARM-020 - Pauldrons (shoulder armor)
 
@@ -299,7 +300,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Arm raise: >=80 deg abduction (verify S16)
 - **Dimensions (mm):** approx. 150 W x 110 H x 170 D each
 - **Materials:** PLA+
-- **Connects to:** [STR-002](#str-002), [ACT-003](#act-003), [DEC-001](#dec-001)
+- **Connects to:** [STR-002](#str-002), [ACT-003](#act-003), [DEC-001](#dec-001), [HDW-007](#hdw-007)
 
 ### ARM-021 - Upper-arm shells
 
@@ -454,7 +455,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** Tool-free closure of clam-shells; deliberately weak enough to be pulled open by a helper.
 - **How it works:** N52 countersunk magnets screwed/epoxied into printed pockets; paired with a backup strap.
 - **Location:** Distributed (shell closures)
-- **Specifications:** Size: approx. 12 x 3 mm countersunk; Rule: No closure that needs a tool to open (SAFETY.md)
+- **Specifications:** Size: approx. 12 x 3 mm countersunk; Rule: No closure that needs a tool to open (SAFETY.md); Count: 128 needed (64 closures x 2, from data/segmentation.json via tools/parts.py) + spares
 - **Materials:** NdFeB, nickel plated
 - **Connects to:** [ARM-021](#arm-021), [ARM-032](#arm-032)
 
@@ -631,9 +632,9 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 ### CMP-006 - Body harness (CAN twisted pair + 5 V trunk)
 
 - **Purpose:** Carries the CAN bus and 5 V/6 V power from the back module to every node.
-- **How it works:** Per branch: one twisted pair (CAN-H/CAN-L, 24 AWG) + 18 AWG 5 V/GND pair, in braided sleeving, with XT30 + JST-GH connectors at each module boundary so limbs can be unplugged.
+- **How it works:** One linear CAN chain hub -> arm L -> chest -> arm R -> helmet: each limb cable carries the twisted pair out AND back (2 pairs, 26 AWG), plus separate L5 and LED5 pairs (20 AWG) on XT30s; JST-GH for the CAN pairs. Every run, conductor and connector is listed in docs/PARTS.md (data/harness.json).
 - **Location:** Spine to helmet, shoulders to forearms, chest
-- **Specifications:** Topology: Linear bus with short stubs (<0.3 m); Lengths: helmet 0.9 m, each arm 1.2 m, chest 0.5 m
+- **Specifications:** Topology: Linear chain, out-and-back through each limb; stubs only the node pigtails (< 0.1 m); Lengths: helmet 0.9 m, each arm 1.2 m, chest 0.5 m
 - **Connects to:** [CMP-003](#cmp-003), [CMP-004](#cmp-004), [CMP-005](#cmp-005), [PWR-011](#pwr-011), [HDW-003](#hdw-003), [HLM-004](#hlm-004), [HDW-004](#hdw-004)
 
 ### HUD-001 - XREAL One AR glasses
@@ -713,7 +714,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 ### HLM-004 - Helmet umbilical with break-away junction
 
 - **Purpose:** Carries USB (camera, mic), glasses cable, CAN and 5 V/6 V to the helmet. Designed to pull apart rather than hold the helmet on.
-- **How it works:** Cable bundle in braided sleeve with a bulkhead junction at the back module: plain USB/USB-C plugs and a magnetic 5-pin pogo connector that release under a firm pull, so the helmet can always be lifted off in one motion.
+- **How it works:** Cable bundle in braided sleeve with a bulkhead junction at the back module: plain USB/USB-C plugs and an 8-position magnetic pogo connector (CAN-H, CAN-L, L5, LED5, S6 x2, GND x2) that release under a firm pull, so the helmet can always be lifted off in one motion.
 - **Location:** Back of helmet, through the neck ring, to the back module
 - **Specifications:** Release: Pulls apart at < 30 N (design target, measure in S34); Length: 0.9 m service loop
 - **Connects to:** [HLM-001](#hlm-001), [AUD-001](#aud-001), [HUD-001](#hud-001), [CMP-006](#cmp-006), [CMP-001](#cmp-001), [ARM-014](#arm-014), [HUD-004](#hud-004), [HDW-003](#hdw-003)
@@ -1023,14 +1024,24 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** All shell-to-bracket and PCB mounting.
 - **How it works:** M3 x 6-20 mm into heat-set inserts.
 - **Location:** Distributed
+- **Specifications:** Count: 186 x M3x8 for armor joints alone (tools/parts.py) plus the CAD parts: check the assortment has >= 250 short M3 screws or add a 100-pack of M3x8
 - **Connects to:** [HDW-002](#hdw-002)
 
-### HDW-002 - M3 brass heat-set inserts (200 pcs)
+### HDW-007 - Chicago screws (binding posts), M5, 100 sets
+
+- **Purpose:** Pivots and strap rivets for the articulated armor (abdomen bands, lamellar pauldrons, hip/butt plates, knee/elbow cops).
+- **How it works:** Post and screw pair through the printed plate and the elastic; a drop of removable thread-locker. Lets plates pivot so the wearer can bend and sit.
+- **Location:** Abdomen, pelvis, collar, pauldrons, knees, elbows
+- **Specifications:** Count: 68 needed (tools/parts.py); Post length: 6-8 mm for a 2-3 mm plate + elastic; measure your stack
+- **Price source:** 100-set M5 packs listed $13-16 (Walmart search snapshot 2026-12-17) (checked 2026-12-17)
+- **Connects to:** [ARM-012](#arm-012), [ARM-013](#arm-013), [ARM-014](#arm-014), [ARM-020](#arm-020)
+
+### HDW-002 - M3 brass heat-set inserts (200-pc bags)
 
 - **Purpose:** Durable threads in printed parts.
 - **How it works:** Pressed in with a soldering iron tip.
 - **Location:** Distributed
-- **Specifications:** Size: M3 x 5.7 mm (typical)
+- **Specifications:** Size: M3 x 5.7 mm (typical); Count: 282 needed (armor 186 + CAD parts 96, counted by tools/parts.py) -> 2 bags
 - **Connects to:** [HDW-001](#hdw-001)
 
 ### HDW-003 - Braided cable sleeving + heat-shrink assortment

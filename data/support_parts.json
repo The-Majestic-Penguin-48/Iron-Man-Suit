@@ -1,0 +1,69 @@
+{
+ "note": "Small parts the design needs that are not separate BOM lines yet. Values follow common practice (sources in RESEARCH_LOG) or the design; quantities follow the firmware zones and pin map.",
+ "items": [
+  {
+   "id": "SUP-R330",
+   "name": "Resistor 330 Ohm 1/4 W (LED data line series resistor)",
+   "per": "LED chain",
+   "qty": 8,
+   "parent": "LGT-004",
+   "why": "Adafruit NeoPixel best practice: 300-500 Ohm in series with the data line, at the first pixel"
+  },
+  {
+   "id": "SUP-C1000",
+   "name": "Capacitor 1000 uF 10 V electrolytic (across + and - at each LED chain)",
+   "per": "LED chain",
+   "qty": 8,
+   "parent": "LGT-004",
+   "why": "Adafruit NeoPixel guide: 1000 uF, 6.3 V or higher across + and - at the strip"
+  },
+  {
+   "id": "SUP-C100N",
+   "name": "Capacitor 100 nF ceramic (decoupling)",
+   "per": "74AHCT125 + transceiver",
+   "qty": 9,
+   "parent": "LGT-004",
+   "why": "One per 74AHCT125 (4) and per CAN transceiver board (5), close to the supply pin"
+  },
+  {
+   "id": "SUP-R10K-T",
+   "name": "Resistor 10 kOhm 1/4 W (fan tach pull-up to 3V3)",
+   "per": "fan",
+   "qty": 6,
+   "parent": "CLG-002",
+   "why": "Noctua tach is open collector; pins.h: 10k pull-ups on all tach lines (4 helmet + 2 back)"
+  },
+  {
+   "id": "SUP-R10K-F",
+   "name": "Resistor 10 kOhm 1/4 W (FSR divider to GND)",
+   "per": "arm",
+   "qty": 2,
+   "parent": "SEN-006",
+   "why": "pins.h: FSR + 10k to GND divider on ADC1_CH0"
+  },
+  {
+   "id": "SUP-C470",
+   "name": "Capacitor 470 uF 16 V electrolytic (servo rail bulk at each servo adapter)",
+   "per": "servo bus",
+   "qty": 2,
+   "parent": "ACT-002",
+   "why": "Local reservoir for servo current steps on the S6 rail (design choice; measure ripple in S35)"
+  },
+  {
+   "id": "SUP-FERRULE",
+   "name": "Bootlace ferrules 18 AWG (E-stop contact-block screw terminals)",
+   "per": "terminal",
+   "qty": 8,
+   "parent": "PWR-009",
+   "why": "6 wire ends on the contact blocks plus spares; stranded wire in screw terminals needs ferrules"
+  },
+  {
+   "id": "SUP-HS",
+   "name": "Heat-shrink sleeves (per solder joint and XT30 pin)",
+   "per": "joint",
+   "qty": null,
+   "parent": "HDW-003",
+   "why": "Counted from the harness: 1 per soldered conductor end and per XT30 pin"
+  }
+ ]
+}
