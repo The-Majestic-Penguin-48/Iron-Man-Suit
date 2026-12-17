@@ -18,11 +18,11 @@ llm:
 speech:
   stt_model: "small.en"            # faster-whisper model size
   stt_device: "cuda"
-  tts_voice: "en_GB-alan-medium"   # Piper voice name; download the .onnx + .json
+  tts_voice: "~/piper-voices/en_GB-alan-medium.onnx"   # downloaded by deploy/jetson/setup.sh
   tts_bin: "piper"
 
 hub:
-  port: "/dev/ttyACM0"             # CMP-003 hub (USB CDC)
+  port: "/dev/suit-hub"            # CMP-003 hub (USB CDC); udev rule in deploy/jetson
   baud: 921600
   node_timeout_s: 1.0              # node reported missing after this
 
@@ -43,7 +43,7 @@ energy:
   usable_fraction: 0.85
 
 vision:
-  model: "yolov8n.pt"              # exported to TensorRT on the Jetson in S40
+  model: "yolov8n.pt"              # use "yolov8n.engine" after the TensorRT export (setup.sh, S40)
   min_confidence: 0.45
   classes_of_interest: ["person", "chair", "door", "stairs", "cup", "laptop", "cell phone", "bottle"]
 

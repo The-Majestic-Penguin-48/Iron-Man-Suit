@@ -9,6 +9,7 @@ Pipeline on the Jetson (all local):
 """
 from __future__ import annotations
 
+import os
 import queue
 import shutil
 import subprocess
@@ -51,7 +52,7 @@ class LocalVoice(ConsoleVoice):
         s, a = cfg["speech"], cfg["assistant"]
         self.volume = float(a.get("max_in_helmet_volume", 0.6))
         self.piper = shutil.which(s["tts_bin"])
-        self.voice = s["tts_voice"]
+        self.voice = os.path.expanduser(s["tts_voice"])
         self._stt = None
         try:
             import numpy as np  # noqa: F401

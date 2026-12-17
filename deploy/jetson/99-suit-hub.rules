@@ -1,0 +1,4 @@
+# Gives the CAN hub (CMP-003, ESP32-S3 native USB CDC) a stable name: /dev/suit-hub
+# 303a:1001 is the ESP32-S3 built-in USB Serial/JTAG controller (firmware built with ARDUINO_USB_MODE=1).
+# Only the hub should be plugged into the Jetson this way; check with `lsusb` (S25) and edit if needed.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", SYMLINK+="suit-hub", MODE="0660", GROUP="dialout"

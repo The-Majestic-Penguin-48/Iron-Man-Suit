@@ -1,0 +1,19 @@
+# systemd unit for the suit assistant. Installed by setup.sh as /etc/systemd/system/jarvis.service
+[Unit]
+Description=Suit assistant (JARVIS)
+After=network.target sound.target ollama.service graphical.target
+Wants=ollama.service
+
+[Service]
+Type=simple
+User=%SUIT_USER%
+Environment=DISPLAY=:0
+Environment=JARVIS_CONFIG=%SUIT_HOME%/iron-man-suit/jarvis/config.yaml
+WorkingDirectory=%SUIT_HOME%/iron-man-suit/jarvis
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do [ -e /dev/suit-hub ] && exit 0; sleep 1; done; exit 1'
+ExecStart=%SUIT_HOME%/suit-venv/bin/python -m jarvis --hud
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

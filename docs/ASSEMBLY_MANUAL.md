@@ -1148,11 +1148,11 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Instructions:**
 
-1. Clone this repo on the Jetson; `cd jarvis && python3 -m venv .venv && . .venv/bin/activate && pip install -e .[jetson]`.
-2. Install the local models listed in docs/JARVIS_ARCHITECTURE.md (wake word, speech-to-text, LLM via Ollama or llama.cpp, Piper TTS).
-3. Run `python -m jarvis --sim` first, then `python -m jarvis` with hardware.
+1. Clone this repository on the Jetson and run bash deploy/jetson/setup.sh (installs packages, the udev rule for /dev/suit-hub, a Python venv, Ollama + llama3.2:3b, the Piper voice, the TensorRT detector and the systemd unit). Install NVIDIA's PyTorch wheel for your JetPack first if you want vision.
+2. Reboot, plug in the hub, check ls -l /dev/suit-hub.
+3. Run python -m pytest -q in jarvis/ (all tests must pass), then python -m jarvis --sim --text, then python -m jarvis.selftest with the real hub.
 4. Test the command list (docs/JARVIS_ARCHITECTURE.md): 'status report', 'battery', 'open faceplate', 'lights to 50 percent', 'what am I looking at'.
-5. Enable the systemd service so JARVIS starts at boot.
+5. Enable the service: sudo systemctl enable --now jarvis.
 
 ![D-BUS](diagrams/bus.svg)
 
