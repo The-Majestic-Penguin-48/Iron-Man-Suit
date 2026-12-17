@@ -18,8 +18,11 @@
 #endif
 
 #if defined(ROLE_HELMET)
-#define PIN_SERVO_TX 17     // -> Waveshare Bus Servo Adapter (A) RX (ACT-002), 1 Mbps
-#define PIN_SERVO_RX 18     // <- adapter TX
+// Waveshare Bus Servo Adapter (A) (ACT-002), 1 Mbps. Per the Waveshare wiki its pins are labelled
+// from the host's side: wire ESP32 TX -> adapter "TX" and ESP32 RX -> adapter "RX" (not crossed),
+// with the adapter's jumper in position A. If PING gets no reply, swap the two wires and retry.
+#define PIN_SERVO_TX 17
+#define PIN_SERVO_RX 18
 #define PIN_FAN_PWM_0 10    // CLG-002 intake L
 #define PIN_FAN_PWM_1 11    // intake R
 #define PIN_FAN_PWM_2 12    // exhaust L

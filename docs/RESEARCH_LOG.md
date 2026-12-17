@@ -34,7 +34,7 @@ Nothing here was bought or measured yet.
 | INA260 | $9.95, integrated 2 mΩ shunt, I2C | Verified | [adafruit.com/product/4226](https://www.adafruit.com/product/4226) |
 | ESP32-S3-DevKitC-1-N8R8 | ~$20.57 | Verified (regional listing) | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) |
 | Feetech STS3215 | 19.5 kg·cm stall at 7.4 V, ~$20, serial bus, position/load feedback | Verified (datasheet values via Seeed/Waveshare) | [waveshare.com/st3215-servo.htm](https://www.waveshare.com/st3215-servo.htm) |
-| Waveshare Bus Servo Adapter (A) | $4.99 | Verified | [waveshare.com](https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm) |
+| Waveshare Bus Servo Adapter (A) | $4.99; for ESP32 hosts wire RX–RX and TX–TX, jumper in position A; input 9–12.6 V listed for ST servos, 5–8.4 V also stated as usable | Verified (store + wiki); echo behaviour on RX still unverified (`STS_ECHO`) | [waveshare.com](https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm); [wiki](https://www.waveshare.com/wiki/Bus_Servo_Adapter_%28A%29) |
 | STS register map (torque limit 48, position 56, load 60 …) | used in `firmware/include/stservo.h` | Reported (Feetech SCServo library headers) — verify in S35 | Feetech/Waveshare SCServo library |
 | ReSpeaker XVF3800 USB 4-mic | $49.99 launch price, on-board AEC/beamforming | Verified (Seeed) / price varies | [Seeed wiki](https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/) |
 | MLX90640 55° | Adafruit 4407, $74.95 (4469 is the 110° version) | Verified | [adafruit.com/product/4407](https://www.adafruit.com/product/4407) |

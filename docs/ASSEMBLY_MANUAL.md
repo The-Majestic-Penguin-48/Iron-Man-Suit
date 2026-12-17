@@ -1104,12 +1104,13 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Instructions:**
 
-1. Connect one servo at a time to the bus adapter (ACT-002) on the S6 rail; assign IDs: 1 = faceplate L, 2 = faceplate R, 3 = pod L, 4 = pod R.
-2. Write EEPROM limits: angle window matching the mechanism, max speed, torque limit (faceplate 25 %, pods 12 %; the node firmware also writes these at every move, so EEPROM is the fallback).
-3. Calibrate the end positions: open the helmet node's USB serial console (pio device monitor), type 'torque off', move the mechanism by hand to fully closed, 'cal closed', to fully open (75 deg), 'cal open', then 'torque on' and 'cal show'. Until both ends are stored the node keeps the servos limp and refuses to close.
-4. Measure the force at a 100 mm lever with the force gauge at the chosen torque limit; record it.
-5. Verify stall detection: block the horn by hand - firmware must stop and reverse within 200 ms.
-6. Verify the bus-silence failsafe: stop CAN traffic - the helmet node must drive the faceplate OPEN and hold it there within 1 s.
+1. Wire the bus adapter (ACT-002) to the node as Waveshare's wiki shows for ESP32 hosts: TX to TX, RX to RX (its labels are host-side, not crossed), jumper in position A, servo power from the S6 rail (6 V; Waveshare lists 9-12.6 V for ST servos but states 5-8.4 V also works, and our STS3215s run at 6 V by design).
+2. Connect one servo at a time to the bus adapter (ACT-002) on the S6 rail; assign IDs: 1 = faceplate L, 2 = faceplate R, 3 = pod L, 4 = pod R.
+3. Write EEPROM limits: angle window matching the mechanism, max speed, torque limit (faceplate 25 %, pods 12 %; the node firmware also writes these at every move, so EEPROM is the fallback).
+4. Calibrate the end positions: open the helmet node's USB serial console (pio device monitor), type 'torque off', move the mechanism by hand to fully closed, 'cal closed', to fully open (75 deg), 'cal open', then 'torque on' and 'cal show'. Until both ends are stored the node keeps the servos limp and refuses to close.
+5. Measure the force at a 100 mm lever with the force gauge at the chosen torque limit; record it.
+6. Verify stall detection: block the horn by hand - firmware must stop and reverse within 200 ms.
+7. Verify the bus-silence failsafe: stop CAN traffic - the helmet node must drive the faceplate OPEN and hold it there within 1 s.
 
 ![D-FACEPLATE](diagrams/faceplate.svg)
 

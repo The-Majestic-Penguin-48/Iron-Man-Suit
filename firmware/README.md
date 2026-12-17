@@ -88,6 +88,10 @@ Opening is never refused and never rate-limited at any layer.
 
 Termination: 120 Ω at the hub and at the helmet node (the two ends of the trunk).
 Tach lines need 10 kΩ pull-ups to 3.3 V (open-collector outputs on Noctua PWM fans).
+Servo UART to the Waveshare Bus Servo Adapter (A): **TX→TX, RX→RX** (its labels are host-side per the
+[Waveshare wiki](https://www.waveshare.com/wiki/Bus_Servo_Adapter_%28A%29)), jumper in position A. If a PING
+gets no reply, swap the pair. Then check `STS_ECHO` (stservo.h): print raw RX after a PING; if your own
+6 transmitted bytes come back first, build with `-DSTS_ECHO=1`.
 
 ## Protocol
 
