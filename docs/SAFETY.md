@@ -190,3 +190,7 @@ drink if conscious and able, call emergency services for confusion, collapse or 
 1. Batteries inspected, charged, cool. 2. E-stop test passes. 3. `python -m jarvis.selftest` PASS.
 4. Manual release lever moves freely. 5. Fans spin (tach shown on HUD). 6. CO2 reading plausible.
 7. Buddy briefed, phone charged. 8. Room cool, water ready. 9. Session timer started.
+
+Say **"JARVIS, preflight"** to be walked through items 1–4 and 7–9 (`jarvis/checklist.py`): manual items need
+"check" from the crew, the E-stop must actually be pressed and released, any failure aborts, and the
+session timer restarts only on PASS. The buddy dashboard shows the result. Items 5–6 are part of its self test.

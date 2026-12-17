@@ -34,6 +34,7 @@ PATTERNS: list[tuple[str, str]] = [
     ("face_open", r"\b(open|raise|lift)\b.*\b(face ?plate|mask|visor|helmet)\b|\b(face ?plate|mask|visor)\b.*\b(up|open)\b"),
     ("face_close", r"\b(close|lower|shut)\b.*\b(face ?plate|mask|visor|helmet)\b|\b(face ?plate|mask|visor)\b.*\b(down|close[d]?)\b"),
     ("stop", r"^(stop|halt|freeze|cancel)\b|\bstop (moving|that|everything)\b"),
+    ("preflight", r"\b(pre ?flight|pre-wear|checklist)\b"),
     ("pods_up", r"\b(deploy|raise|open|extend)\b.*\b(pods?|shoulders?)\b"),
     ("pods_down", r"\b(retract|lower|close|stow)\b.*\b(pods?|shoulders?)\b"),
     ("repulsor", r"\b(repulsor|hand light|palm light)s?\b(?!.*\boff\b)"),
@@ -43,13 +44,13 @@ PATTERNS: list[tuple[str, str]] = [
     ("fan_max", r"\b(fans?|ventilation|airflow)\b.*\b(max|full|maximum|boost)\b|\bi'?m (hot|overheating)\b"),
     ("fan_level", r"\b(fans?|ventilation|airflow)\b.*\b(to|at)\s+(?P<level>\d{1,3}|[a-z ]+?)\s*(%|percent|per cent)?$"),
     ("battery", r"\b(battery|batteries|power level|charge|how long (do i|can i) (have|last|run))\b"),
+    ("selftest", r"\b(self ?test|run diagnostics)\b"),
     ("status", r"\b(status|report|diagnostics?|systems? check|how (are|is) (we|the suit) doing)\b"),
     ("co2", r"\b(co2|carbon dioxide|air quality)\b"),
     ("temperature", r"\b(temperature|how hot|how warm|heat)\b"),
     ("look", r"\b(what am i looking at|what do you see|what'?s (in front of me|ahead)|identify|scan)\b"),
     ("time", r"\bwhat time\b|\btime is it\b"),
     ("hud_toggle", r"\b(hud|display|overlay)\b.*\b(off|on|hide|show)\b"),
-    ("selftest", r"\b(self ?test|run diagnostics)\b"),
 ]
 _COMPILED = [(n, re.compile(p, re.I)) for n, p in PATTERNS]
 

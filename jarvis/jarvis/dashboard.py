@@ -38,7 +38,7 @@ button{width:100%;margin-top:16px;padding:22px;font-size:22px;font-weight:700;bo
 <button id="em">EMERGENCY: OPEN FACEPLATE</button><div id="age"></div>
 <script>
 const k=new URLSearchParams(location.search).get('k')||'';
-const T=[['co2','Helmet CO2','ppm'],['t_int','Suit inside','°C'],['battery','Lowest bank','%'],['runtime','Runtime left','h'],['face','Faceplate',''],['session','Session','min']];
+const T=[['co2','Helmet CO2','ppm'],['t_int','Suit inside','°C'],['battery','Lowest bank','%'],['runtime','Runtime left','h'],['face','Faceplate',''],['session','Session','min'],['preflight','Preflight','']];
 let last=0;
 async function poll(){try{const r=await fetch('/api/state?k='+encodeURIComponent(k));if(r.ok){const s=await r.json();last=Date.now();
 document.getElementById('tiles').innerHTML=T.map(([id,l,u])=>`<div class="t"><b>${s[id]??'--'}</b><span>${l} ${u}</span></div>`).join('');
@@ -135,6 +135,7 @@ def snapshot(asst) -> dict:
         "face": s.faceplate,
         "session": round((asst.clock() - asst.safety.session_start) / 60),
         "estop": s.estop,
+        "preflight": asst.preflight.status() if getattr(asst, "preflight", None) else "not run",
         "alerts": [{"level": a.level, "message": a.message} for a in alerts],
         "t": time.time(),
     }

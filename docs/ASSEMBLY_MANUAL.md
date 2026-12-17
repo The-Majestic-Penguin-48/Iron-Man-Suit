@@ -1405,7 +1405,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Instructions:**
 
-1. Before every wear: E-stop test, manual release test, battery charge, strap/buckle inspection, helmet break-away check.
+1. Before every wear: say "JARVIS, preflight" and complete the guided checklist (battery inspection, self test, E-stop press/release, manual release, buddy, room); then inspect straps/buckles and check the helmet break-away. The session timer starts when the checklist passes.
 2. Monthly: inspect solder joints and connectors, re-check servo torque limits and break-away force.
 3. Store batteries at ~50% charge when unused for > 2 weeks.
 4. Update docs/PROGRESS.md and data/status.json after any repair.

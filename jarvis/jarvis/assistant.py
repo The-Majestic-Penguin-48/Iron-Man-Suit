@@ -1,6 +1,7 @@
 """Orchestrator: hub telemetry -> state/energy -> safety -> HUD; speech -> intents -> commands."""
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 
@@ -30,6 +31,7 @@ class Assistant:
     dashboard: object = None
     _last_pub: float = 0.0
     log: list = field(default_factory=list)
+    preflight: object = None
 
     def __post_init__(self):
         self.state = self.state or SuitState(clock=self.clock)
@@ -39,6 +41,8 @@ class Assistant:
         self.safety = self.safety or SafetySupervisor(sc, self.state, self.energy, clock=self.clock,
                                                       node_timeout_s=self.cfg["hub"]["node_timeout_s"])
         self.title = self.cfg["assistant"]["address_user_as"]
+        from .checklist import Preflight
+        self.preflight = self.preflight or Preflight(self)
 
     # ------------------------------------------------------------ helpers
     def say(self, text: str, urgent: bool = False):
@@ -82,6 +86,7 @@ class Assistant:
         if now - self._last_ping > 0.25:     # keeps the hub's 1 s watchdog satisfied
             self.hub.ping()
             self._last_ping = now
+        self.preflight.tick()
         alerts, actions = self.safety.evaluate()
         for a in actions:
             key = ("act", a["cmd"], a.get("arg"), a.get("why"))
@@ -95,15 +100,6 @@ class Assistant:
             if now - self._announced.get(key, -1e9) > repeat:
                 self._announced[key] = now
                 self.say(a.message, urgent=a.level == CRIT)
-        if self.dashboard is not None:
-            from .dashboard import snapshot
-            for req in self.dashboard.take_requests():
-                if req == "emergency":
-                    self.log.append(("buddy", req))
-                    self.handle("emergency")
-            if now - self._last_pub > 0.5:
-                self._last_pub = now
-                self.dashboard.publish(snapshot(self))
         if self.dashboard is not None:
             from .dashboard import snapshot
             for req in self.dashboard.take_requests():
@@ -141,6 +137,13 @@ class Assistant:
         it = intents.parse(text)
         self.log.append(("intent", it.name, it.slots))
         n = it.name
+        # the checklist captures answers, but never safety commands
+        if self.preflight.active and re.search(r"\b(checklist|pre ?flight)\b", text, re.I) and n != "emergency":
+            return self.preflight.reply(text)   # e.g. "cancel checklist" (would otherwise parse as stop)
+        if self.preflight.active and n not in ("emergency", "stop", "face_open"):
+            return self.preflight.reply(text)
+        if n == "preflight":
+            return self.preflight.start()
         if n in intents.ACTION_INTENTS:
             cmds = intents.to_commands(it)
             results = [self.send(c) for c in cmds]

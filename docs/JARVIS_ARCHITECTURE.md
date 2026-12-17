@@ -54,6 +54,7 @@ servo, and keeps every action testable (59 unit/simulation tests).
 | `hud.py` | `HudModel` (pure, tested) + pygame renderer for the XREAL One | clear centre rule |
 | `assistant.py` | main loop: telemetry → safety → HUD; speech → intents/LLM | pings hub every 250 ms |
 | `selftest.py` | pre-wear checks (S44, S48) | `python -m jarvis.selftest` |
+| `checklist.py` | guided pre-wear checklist: manual items answered "check"/"fail", live E-stop press/release, self test; restarts the session timer only on PASS | "preflight" |
 | `dashboard.py` | safety-buddy phone page over the Jetson's Wi-Fi: CO2, temperature, battery, faceplate, alerts, and one EMERGENCY button | token in the URL; no other remote control; `--dashboard` |
 | `tools/buscheck.py` | per-node heartbeat/telemetry rates (S25, S26) | |
 
@@ -75,7 +76,8 @@ Wake word "hey jarvis" (openWakeWord pre-trained model), then:
 | "what am I looking at" | describes the largest detected objects and where they are | — |
 | "what's the CO2", "temperature", "what time is it" | readings | — |
 | "HUD off/on" | hides the HUD (critical alerts still show) | — |
-| "self test" | runs the pre-wear checks | — |
+| "self test" / "run diagnostics" | runs the pre-wear checks | — |
+| "preflight" / "checklist" | guided pre-wear checklist (SAFETY §14); "cancel checklist" stops it; emergency/stop/open are never captured by it | — |
 | "emergency" / "get me out" | faceplate open, pods down, alert lights, fans full | never refused |
 | anything else | answered by the language model from the state snapshot | read-only |
 

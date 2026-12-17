@@ -18,6 +18,11 @@ def run_checks(a, settle_s: float = 1.5):
     while time.monotonic() < end:
         a.tick()
         time.sleep(0.05)
+    return evaluate(a)
+
+
+def evaluate(a):
+    """The checks on the telemetry the assistant already has (no waiting)."""
     s, c = a.state, a.cfg["safety"]
     res = []
     missing = s.missing_nodes(a.cfg["hub"]["node_timeout_s"])
