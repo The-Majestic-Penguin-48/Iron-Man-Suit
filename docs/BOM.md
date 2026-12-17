@@ -190,7 +190,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="fab-002"></a>**FAB-002** | PETG (or ASA) filament, 1 kg spools | 2 | $22.00 | $44.00 | estimate | Any major brand - search: *PETG filament 1kg* | planned | used in S02, S10 | - |
 | <a id="fab-003"></a>**FAB-003** | Smooth-On XTC-3D print coating | 2 | $30.91 | $61.82 | listing | Smooth-On distributors - [link](https://shop.smooth-on.com/xtc-3d) | planned | used in S11 | - |
 | <a id="fab-004"></a>**FAB-004** | Filler primer + body filler | 1 | $60.00 | $60.00 | estimate | Automotive paint suppliers - - | planned | used in S11 | - |
-| <a id="fab-005"></a>**FAB-005** | Paint system (metallic base, candy red, gold, 2K clear) | 1 | $180.00 | $180.00 | estimate | Automotive / hobby paint suppliers - - | planned | used in S12 | - |
+| <a id="fab-005"></a>**FAB-005** | Paint system (metallic base, candy red, gold, 1K clear) | 1 | $180.00 | $180.00 | estimate | Automotive / hobby paint suppliers - - | planned | used in S12 | - |
 | <a id="fab-006"></a>**FAB-006** | Abrasives & adhesives (sandpaper, epoxy, CA, contact cement) | 1 | $60.00 | $60.00 | estimate | Hardware store - - | planned | used in S06, S07, S11 | - |
 
 ## Workshop tools & safety equipment (TOOLS)
@@ -1063,10 +1063,10 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** Spray filler primer, spot putty, wet-sanding.
 - **Location:** -
 
-### FAB-005 - Paint system (metallic base, candy red, gold, 2K clear)
+### FAB-005 - Paint system (metallic base, candy red, gold, 1K clear)
 
 - **Purpose:** Movie-style metallic red/gold finish.
-- **How it works:** Metallic silver base, candy red mid-coat, gold for faceplate/arms, 2K clear for durability (2K requires proper respirator).
+- **How it works:** Metallic silver base, candy red mid-coat, gold for faceplate/arms, 1K (non-isocyanate) gloss clear. No 2K isocyanate clear at home (SAFETY.md section 10, ADR 013); if a 2K finish is wanted, have it sprayed in a professional booth.
 - **Location:** -
 
 ### FAB-006 - Abrasives & adhesives (sandpaper, epoxy, CA, contact cement)

@@ -376,13 +376,13 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 **Instructions:**
 
 1. Gloss black base, then metallic silver; candy red on red parts, gold on ARM-002 / hand and forearm accents.
-2. Clear coat; cure fully (see product sheet) before handling.
+2. 1K gloss clear (non-isocyanate); cure fully (see product sheet) before handling. Candy coats show runs: several light coats, test on a scrap print first.
 3. Paint inner surfaces matte black to hide internals through gaps.
 
 **Expected result:** Finished armor shells.
 
 **Safety checks:**
-- 2K clear contains isocyanates: only with appropriate respiratory protection and ventilation, or use a 1K clear.
+- No 2K (isocyanate) clear at home: it needs supplied-air equipment in a professional booth (SAFETY.md section 10). Use 1K paints outdoors or with extraction and an A2/OV respirator (TLS-006).
 
 **3D model:** [show the components of this step](../index.html#step-S12)
 
