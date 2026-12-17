@@ -96,8 +96,10 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 1. Wear the base layer (STR-001) and the cooling vest (CLG-001) and load vest (STR-002) if already owned - armor must fit over these, not over skin.
 2. Take a full-body scan in an A-pose (arms ~30 deg out) and a separate head scan with the hair as it will be worn.
 3. Take 25 tape measurements (list in docs/MASTER_PROJECT.md, Appendix A) to check the scan scale.
-4. Export the scans as OBJ/STL to cad/scans/ (not committed if large - keep a backup).
-5. Update data/meta.json wearer_reference.height_m; the 3D viewer layout is for 1.80 m until real CAD replaces it.
+4. Any scanner that exports OBJ/STL will do (phone LiDAR or photogrammetry app, handheld scanner, or a scanning service). Phone-app accuracy claims are vendor claims with no independent test found during research, so the scan is validated, not trusted: measure 6 circumferences on the scan (head, neck, chest, waist, upper arm, forearm) and compare with the tape. Rescan if any differs by more than 10 mm or 2 %.
+5. Scale the scan uniformly so the tape height matches; never stretch one axis.
+6. Export the scans as OBJ/STL to cad/scans/ (not committed if large - keep a backup).
+7. Update data/meta.json wearer_reference.height_m; the 3D viewer layout is for 1.80 m until real CAD replaces it.
 
 **Expected result:** Scaled body + head meshes that agree with tape measurements within 1%.
 
@@ -119,8 +121,9 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 1. Import the scan into your CAD tool; place each armor mesh over it.
 2. Offset: >= 15 mm head clearance, >= 45 mm eye-to-faceplate (HUD-001 needs it), >= 10 mm elsewhere over the vest/cooling vest.
 3. Split parts to fit 256 mm cubes (TLS-001) with tongue-and-groove seams placed on hidden edges.
-4. Add bosses for HDW-002 inserts, magnet pockets (STR-009), strap slots and cable channels; name each file with its component ID, e.g. cad/ARM-010_chest_A.stl.
-5. Check the viewer's internal view against your CAD for collisions with the back module and helmet electronics (S05).
+4. Before printing any large part, print fit bands: a 20 mm tall ring of the helmet's inner surface at brow height and a 20 mm slice of one forearm and one thigh piece, 2 walls, 0 % infill (about 1 hour each). Try them on over the base layer and cooling vest; correct the offsets in CAD until they fit, then print the real parts.
+5. Add bosses for HDW-002 inserts, magnet pockets (STR-009), strap slots and cable channels; name each file with its component ID, e.g. cad/ARM-010_chest_A.stl.
+6. Check the viewer's internal view against your CAD for collisions with the back module and helmet electronics (S05).
 
 ![D-HELMET](diagrams/helmet.svg)
 
@@ -147,7 +150,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 1. Open the viewer, switch to Internal view and use Explode to inspect the back module and helmet.
 2. Model the real sizes of CMP-001, PWR-001/002, ACT-001 and HUD-001 in your CAD and check against the shell inner surfaces.
 3. Verify the faceplate swing envelope (75 deg) does not hit the glasses, camera or brow.
-4. Verify the back module (STR-004) stack depth is <= 90 mm so the back plate does not stick out.
+4. Verify the back module (STR-004) stack depth is <= 90 mm so the back plate does not stick out: cad/back_frame.scad gives about 57 mm to the top of the battery retention bars (4 mm plate + 49.5 mm battery + foam pad + 5 mm bar); add the armor wall and an air gap.
 5. Record any changes in data/components.json (dimensions/location) and re-run tools/build.py so the BOM, manual and model stay in sync.
 
 ![D-HELMET](diagrams/helmet.svg)
