@@ -654,6 +654,20 @@ md.append(f"- STS3215 stall torque 19.5 kg*cm @ 7.4 V (datasheet). At 6 V, assum
 md.append(f"- Firmware torque limit {SV['limit']*100:.0f}% -> {SV['tau_lim_each']:.3f} N*m per servo -> safety factor on holding torque {SV['sf']:.1f}x")
 md.append(f"- Maximum closing force at the faceplate edge (lever {SV['lever']*1000:.0f} mm, both servos): F = 2 tau_lim / L = **{SV['pinch']:.1f} N**\n")
 md.append("Design target: measured closing force <= 15 N with the force gauge (S35), plus stall detection (reverse within 200 ms), hold-to-run closing (HLM-005), and a mechanical release (ACT-004). The force figure is an engineering target for a hobby build, not a certified limit: never test closing on a person's face; the face stays clear by procedure.\n")
+# open detent (ACT-004, cad/faceplate_hinge.scad): holds the faceplate open unpowered, but must stay
+# far below what the torque-limited servos can pull off without tripping stall detection
+OPEN_DEG = 75
+DETENT_R = 0.022                                   # m, magnet radius from hinge axis (CAD)
+tau_g75 = fp_mass_g / 1000 * 9.81 * R_CG * math.cos(math.radians(OPEN_DEG))
+tau_det_min = 3 * tau_g75
+stall_each = 0.20 * stall_6 * 9.81 / 100           # N*m per servo at the 20 % stall-detect load
+tau_det_max = 0.5 * 2 * stall_each                 # keep breakaway <= half the combined stall-detect torque
+md.append(f"**Open detent (ACT-004).** Gravity torque at {OPEN_DEG} deg open: m g r cos({OPEN_DEG}) = {tau_g75:.3f} N*m. "
+          f"Detent holding torque must be >= 3x that ({tau_det_min:.3f} N*m) and <= half of what both servos deliver at the 20 % "
+          f"stall-detect load ({tau_det_max:.3f} N*m), so closing from the detent never trips stall detection. "
+          f"With the magnet at r = {DETENT_R*1000:.0f} mm this is a pull-off force of **{tau_det_min/DETENT_R:.1f}-{tau_det_max/DETENT_R:.1f} N**. "
+          f"Set it with the printed gap in `detent_block` (cad/) and measure with the force gauge in S36.\n")
+calc["detent"] = dict(tau_g=tau_g75, lo=tau_det_min, hi=tau_det_max, f_lo=tau_det_min / DETENT_R, f_hi=tau_det_max / DETENT_R)
 md.append("## 4. Helmet ventilation and CO2\n")
 md.append(f"Fan flow: NF-A4x10 5V nominal free-air ~{FAN_NOMINAL_M3H} m3/h (commonly listed value; verify), derated x{SYSTEM_DERATE} for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **{CO['Q_m3h']:.1f} m3/h = {CO['Q_lpm']:.0f} L/min**. Helmet air volume ~{CO['vol']} L -> air exchanged every {CO['exch_s']:.1f} s.\n")
 md.append("Steady-state CO2 rise with the faceplate closed and fans as the only exchange (well-mixed box model): dC = G / Q, where G is the wearer's CO2 production (typical physiology ranges, estimates).\n")

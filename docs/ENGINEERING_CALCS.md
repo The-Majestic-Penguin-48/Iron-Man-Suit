@@ -152,6 +152,8 @@ Load path: the back module (computer + 2 x 630 g batteries) is carried by the hi
 
 Design target: measured closing force <= 15 N with the force gauge (S35), plus stall detection (reverse within 200 ms), hold-to-run closing (HLM-005), and a mechanical release (ACT-004). The force figure is an engineering target for a hobby build, not a certified limit: never test closing on a person's face; the face stays clear by procedure.
 
+**Open detent (ACT-004).** Gravity torque at 75 deg open: m g r cos(75) = 0.029 N*m. Detent holding torque must be >= 3x that (0.086 N*m) and <= half of what both servos deliver at the 20 % stall-detect load (0.310 N*m), so closing from the detent never trips stall detection. With the magnet at r = 22 mm this is a pull-off force of **3.9-14.1 N**. Set it with the printed gap in `detent_block` (cad/) and measure with the force gauge in S36.
+
 ## 4. Helmet ventilation and CO2
 
 Fan flow: NF-A4x10 5V nominal free-air ~8.2 m3/h (commonly listed value; verify), derated x0.5 for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **8.2 m3/h = 137 L/min**. Helmet air volume ~4.0 L -> air exchanged every 1.8 s.

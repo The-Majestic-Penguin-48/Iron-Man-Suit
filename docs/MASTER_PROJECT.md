@@ -111,6 +111,7 @@ Prices move: re-check before buying (BOM `price_checked` column).
 | K9 | Price changes / stock-outs | M | L | alternatives listed per BOM line; buy long-lead items after gates | BOM |
 | K10 | Firmware placeholders wrong (servo registers, calibration) | M | M | bench bring-up S35 reads back registers before mounting | S35 |
 | K11 | Wearer pushes past safe limits | M | H | buddy rule, auto-actions, session reminders, test gates | SAFETY |
+| K12 | Umbilical needs > 30 N to separate (several USB-C plugs, ~8–20 N each by spec range) | M | M | measure in S34; one USB hub in the helmet or tested magnetic adapters; service loop so normal doffing never needs separation (cad/README.md) | S34 |
 
 L/I = likelihood / impact (L low, M medium, H high).
 

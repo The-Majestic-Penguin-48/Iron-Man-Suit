@@ -15,7 +15,9 @@ Per-component purchase/install status: `data/status.json` (edit from the 3D mode
 | Safety requirements | ✅ | SAFETY.md with thresholds and test gates G0–G8 |
 | JARVIS software | ✅ simulation | 59 tests pass; runs `--sim`; not yet on a Jetson |
 | Firmware | ✅ compiles | hub + 4 nodes build for ESP32-S3; not yet on hardware |
-| CI | ✅ | data build, generated-file check, tests, firmware build |
+| CI | ✅ | data build, generated-file check, tests, firmware build, host logic tests |
+| Functional-part CAD | 🟡 first pass | hinge, servo cradle, release, detent, fan mounts, reactor, palm bezel, umbilical clamp; back frame, HUD bracket, pod linkage pending S04 |
+| Jetson deployment | ✅ scripted | `deploy/jetson/setup.sh` (untested on a Jetson) |
 | Purchasing | ⬜ not started | first buys: tools (P0) |
 | Fabrication | ⬜ not started | |
 

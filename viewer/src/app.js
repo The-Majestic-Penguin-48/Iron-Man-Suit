@@ -171,7 +171,10 @@ function renderPanel() {
       ${Object.entries(c.specs || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       <h3 style="margin-top:14px">Connections</h3><div class="chips">${(c.connects || []).map(chip).join('') || '<span class="hint">None</span>'}</div>`;
     const dg = [...new Set([...c.install_steps, ...c.used_in_steps].flatMap(s => S.get(s).diagrams))];
-    body += dg.length ? `<h3 style="margin-top:14px">Engineering drawings</h3>${dg.map(diagBtn).join('')}` : '<p class="hint">Detailed CAD drawings are produced in step S04 (cad/).</p>';
+    body += dg.length ? `<h3 style="margin-top:14px">Engineering drawings</h3>${dg.map(diagBtn).join('')}` : '';
+    const REPO = 'https://github.com/The-Majestic-Penguin-48/Iron-Man-Suit/blob/main/';
+    if (c.cad && c.cad.length) body += `<h3 style="margin-top:14px">Printable CAD</h3><ul class="cadlist">${c.cad.map(f => `<li><a href="${REPO}cad/${esc(f.file)}" target="_blank" rel="noopener">${esc(f.file)}</a> · ${f.parts.map(x => `<a href="${REPO}cad/stl/${esc(x)}.stl" target="_blank" rel="noopener">${esc(x)}.stl</a>`).join(', ')}</li>`).join('')}</ul>`;
+    else if (!dg.length) body += '<p class="hint">Fabricated to the fitted armor CAD (step S04).</p>';
   }
   P.innerHTML = `<div class="ptitle"><div><div class="pid">${c.id}</div><h2>${esc(c.name)}</h2></div><button id="hidebtn" title="Hide this component in the model">${st.hidden[c.id] ? 'Show' : 'Hide'}</button></div>
     <div class="ptabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" class="${st.tab === k ? 'on' : ''}">${k}. ${n}</button>`).join('')}</div>${body}`;

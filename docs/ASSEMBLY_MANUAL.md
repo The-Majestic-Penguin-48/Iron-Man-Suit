@@ -1048,7 +1048,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Complete first:** [S35](#s35), [S33](#s33)
 
-**Installs:** [ACT-001](BOM.md#act-001) Faceplate servos - Feetech STS3215 (serial bus), [ACT-005](BOM.md#act-005) Faceplate hinge set (shoulder bolts + 623ZZ bearings), [ACT-004](BOM.md#act-004) Faceplate manual release lever + open detent, [ARM-002](BOM.md#arm-002) Faceplate
+**Installs:** [ACT-001](BOM.md#act-001) Faceplate servos - Feetech STS3215 (serial bus), [ACT-005](BOM.md#act-005) Faceplate hinge set (M3 axle screws + 623ZZ bearings), [ACT-004](BOM.md#act-004) Faceplate manual release lever + open detent, [ARM-002](BOM.md#arm-002) Faceplate
 
 **Also uses:** [HLM-005](BOM.md#hlm-005), [SEN-007](BOM.md#sen-007), [CLG-002](BOM.md#clg-002)
 

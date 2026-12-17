@@ -72,7 +72,7 @@ ACT-001,Faceplate servos - Feetech STS3215 (serial bus),ACTUATION,2,20,40.0,list
 ACT-002,Bus servo driver - Waveshare Bus Servo Adapter (A),ACTUATION,2,4.99,9.98,listing,2026-12-17,Waveshare,https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm,planned,S35,Helmet (faceplate bus) and chest (shoulder-pod bus)
 ACT-003,Shoulder pod servos - Feetech STS3215,ACTUATION,2,20,40.0,listing,2026-12-17,Waveshare / Seeed,https://www.waveshare.com/st3215-servo.htm,planned,S37,Inside each pauldron
 ACT-004,Faceplate manual release lever + open detent,ACTUATION,1,0,0.0,fabricated,,Printed in-house + HDW-001,,planned,S10 S36,"Right jaw, outside, recessed"
-ACT-005,Faceplate hinge set (shoulder bolts + 623ZZ bearings),ACTUATION,1,10,10.0,estimate,,Generic bearing / fastener suppliers,,planned,S36,Helmet temples
+ACT-005,Faceplate hinge set (M3 axle screws + 623ZZ bearings),ACTUATION,1,10,10.0,estimate,,Generic bearing / fastener suppliers,,planned,S36,Helmet temples
 CLG-001,Phase-change cooling vest - Ergodyne Chill-Its 6260,COOLING,1,203.85,203.85,listing,2026-12-17,Ergodyne,https://www.ergodyne.com/chill-its-6260-lightweight-phase-change-cooling-vest-rechargeable-ice-packs,planned,S13,"Torso, over the base layer, under the load vest"
 CLG-002,Helmet fans - Noctua NF-A4x10 5V PWM,COOLING,4,16,64.0,listing,2026-12-17,Noctua retailers,https://www.noctua.at/en/products/nf-a4x10-5v-pwm,planned,S33,"Helmet cheeks/chin (2 intake, in parallel) and crown (2 exhaust, in parallel)"
 CLG-003,Back module fans - Noctua NF-A4x10 5V PWM,COOLING,2,16,32.0,listing,2026-12-17,Noctua retailers,https://www.noctua.at/en/products/nf-a4x10-5v-pwm,planned,S38,Back plate vents

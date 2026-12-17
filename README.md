@@ -11,7 +11,9 @@ A real, wearable, Iron Man-inspired suit, engineered as one connected system:
 | [`docs/ENGINEERING_CALCS.md`](docs/ENGINEERING_CALCS.md) | Power budget, runtime, mass, servo torque & pinch force, helmet CO₂, thermal, voltage drop, CAN bus load. |
 | [`docs/SAFETY.md`](docs/SAFETY.md) | Safety requirements and test gates. Read before any powered or worn test. |
 | [`docs/JARVIS_ARCHITECTURE.md`](docs/JARVIS_ARCHITECTURE.md) · [`jarvis/`](jarvis/) | The suit's local AI assistant: architecture and working Python code (runs in simulation mode on any PC). |
-| [`firmware/`](firmware/) | ESP32-S3 firmware for the CAN hub and the four body nodes. |
+| [`firmware/`](firmware/) | ESP32-S3 firmware for the CAN hub and the four body nodes (PlatformIO; compiles for all five boards; host-tested faceplate safety logic). |
+| [`cad/`](cad/) | Parametric OpenSCAD sources and STLs for the functional printed parts: faceplate hinge, servo cradle, manual release, open detent, fan mounts, arc reactor, palm bezel, umbilical clamp. |
+| [`deploy/jetson/`](deploy/jetson/) | Jetson setup script, systemd service and udev rule. |
 | [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) | Sources, verified vs estimated facts, open questions. |
 
 ## One source of truth
@@ -41,6 +43,6 @@ python3 tools/build.py
 
 ## Current status (rev 0.1.0)
 
-Design and research phase. Nothing purchased yet. Start with phase P0 in the manual. The first purchase gate is the **HUD video-chain bench test (S32)** and the **power-bank 15 V check (S18)**: both are flagged in the BOM as must-verify before buying the rest of their subsystems.
+Design and research phase; software runs in simulation and firmware compiles, nothing tested on hardware yet ([progress](docs/PROGRESS.md)). Nothing purchased yet. Start with phase P0 in the manual. The first purchase gate is the **HUD video-chain bench test (S32)** and the **power-bank 15 V check (S18)**: both are flagged in the BOM as must-verify before buying the rest of their subsystems.
 
 Weapon-styled parts (shoulder pods, forearm emitters) are sealed decorative props with LED effects only. Nothing in this project launches, emits laser light or stores harmful energy.

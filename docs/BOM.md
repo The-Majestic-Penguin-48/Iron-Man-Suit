@@ -153,7 +153,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="act-002"></a>**ACT-002** | Bus servo driver - Waveshare Bus Servo Adapter (A) | 2 | $4.99 | $9.98 | listing | Waveshare - [link](https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm) | planned | [S35](ASSEMBLY_MANUAL.md#s35) | [view](../index.html#c-ACT-002) |
 | <a id="act-003"></a>**ACT-003** | Shoulder pod servos - Feetech STS3215 | 2 | $20.00 | $40.00 | listing | Waveshare / Seeed - [link](https://www.waveshare.com/st3215-servo.htm) | planned | [S37](ASSEMBLY_MANUAL.md#s37) | [view](../index.html#c-ACT-003) |
 | <a id="act-004"></a>**ACT-004** | Faceplate manual release lever + open detent | 1 | $0.00 | $0.00 | fabricated | Printed in-house + HDW-001 - - | planned | [S10](ASSEMBLY_MANUAL.md#s10), [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-004) |
-| <a id="act-005"></a>**ACT-005** | Faceplate hinge set (shoulder bolts + 623ZZ bearings) | 1 | $10.00 | $10.00 | estimate | Generic bearing / fastener suppliers - search: *623ZZ bearing 3x10x4; M3 shoulder bolt* | planned | [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-005) |
+| <a id="act-005"></a>**ACT-005** | Faceplate hinge set (M3 axle screws + 623ZZ bearings) | 1 | $10.00 | $10.00 | estimate | Generic bearing / fastener suppliers - search: *623ZZ bearing 3x10x4; M3 shoulder bolt* | planned | [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-005) |
 
 ## Cooling & ventilation (COOLING)
 
@@ -705,6 +705,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Location:** Back of helmet, through the neck ring, to the back module
 - **Specifications:** Release: Pulls apart at < 30 N (design target, measure in S34); Length: 0.9 m service loop
 - **Connects to:** [HLM-001](#hlm-001), [AUD-001](#aud-001), [HUD-001](#hud-001), [CMP-006](#cmp-006), [CMP-001](#cmp-001), [ARM-014](#arm-014), [HUD-004](#hud-004), [HDW-003](#hdw-003)
+- **Verify before buying:** Measure total pull-out force in S34. USB-C plugs alone may need ~8-20 N each (spec range, verify); if the total exceeds 30 N, use one USB hub in the helmet or tested magnetic adapters, and rely on the service loop for normal doffing (cad/README.md).
 
 ### HLM-005 - Faceplate hold-to-close button
 
@@ -920,12 +921,12 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Materials:** PETG, compression spring, 3 mm steel pin, 2 x 10x3 mm magnets
 - **Connects to:** [ARM-002](#arm-002), [ACT-001](#act-001), [ACT-005](#act-005)
 
-### ACT-005 - Faceplate hinge set (shoulder bolts + 623ZZ bearings)
+### ACT-005 - Faceplate hinge set (M3 axle screws + 623ZZ bearings)
 
 - **Purpose:** Low-friction, slop-free faceplate pivots.
-- **How it works:** M3 shoulder bolts through flanged 623ZZ ball bearings pressed into printed bosses; servo horn couples through the ACT-004 dog clutch.
+- **How it works:** M3 x 30 socket screws as axles (inner races clamped, as on 3D-printer idlers) through 623ZZ ball bearings pressed into the printed arm hubs; the servo horn couples through the ACT-004 spring-pin clutch. CAD: cad/faceplate_hinge.scad.
 - **Location:** Helmet temples
-- **Specifications:** Bearings: 4 x 623ZZ (3x10x4 mm)
+- **Specifications:** Bearings: 4 x 623ZZ (3x10x4 mm); Axle: M3 x 30 socket head screw + nut, 4 mm spacer between bearings
 - **Connects to:** [ARM-001](#arm-001), [ARM-002](#arm-002), [ACT-001](#act-001), [ACT-004](#act-004)
 
 ### CLG-001 - Phase-change cooling vest - Ergodyne Chill-Its 6260

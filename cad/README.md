@@ -1,0 +1,48 @@
+# CAD — functional printed parts (rev 0.1.0)
+
+Parametric OpenSCAD sources for the parts that have to *work*: hinge, servo mount, release, detent,
+fan mounts, lighting housings and cable strain relief. The armor shells themselves are fitted to the
+wearer's body scan in S03–S05 (separate, scan-based CAD) and are not in this folder.
+
+All sizes that come from bought parts are at the top of [`lib/common.scad`](lib/common.scad), marked
+*verify*. **Measure your actual parts with calipers and edit there before printing**; then print
+one test piece of each fit (bearing pocket, insert hole, ring seat) and tune `clr`/`brg_press`.
+
+| File | Parts (STL in `stl/`) | Component IDs | Material |
+|---|---|---|---|
+| [`faceplate_hinge.scad`](faceplate_hinge.scad) | `face_hinge_boss`, `face_arm_hub`, `face_horn_adapter`, `face_servo_cradle`, `face_detent_block`, `face_pull_tab` (×2, mirror for the right side) | ACT-001, ACT-004, ACT-005, ARM-002 | PETG, 5 walls, 40 % gyroid |
+| [`fan_mount_40.scad`](fan_mount_40.scad) | `fan_helmet` (×4, curved foot + finger guard), `fan_back` (×2) | CLG-002, CLG-003 | PETG |
+| [`arc_reactor.scad`](arc_reactor.scad) | `reactor_body`, `reactor_diffuser`, `reactor_retainer` | LGT-001, LGT-005 | body PETG/ASA, diffuser white PETG 1 mm |
+| [`palm_repulsor.scad`](palm_repulsor.scad) | `palm_bezel`, `palm_cap` (×2) | LGT-003, SEN-006 | PETG |
+| [`umbilical_clamp.scad`](umbilical_clamp.scad) | `umbilical_base`, `umbilical_lid` | HLM-004 | PETG |
+
+![Faceplate hinge assembly](img/faceplate_hinge.png)
+
+Regenerate every STL and preview image:
+
+```bash
+bash cad/build.sh
+```
+
+## Faceplate hinge — how it works
+
+Along the hinge axis, from the helmet shell inwards:
+
+1. **Hinge boss** — bonded inside the temple; an M3 × 30 socket screw is the axle, clamped by a nut in the boss (as on 3D-printer idlers; the 623ZZ inner races are clamped, the outer races turn).
+2. **Arm hub** — two 623ZZ bearings pressed in (with a 4 mm spacer between the inner races). Its ear bolts to the faceplate edge.
+3. **Horn adapter** — screwed to the servo's round horn.
+4. **Servo cradle** — the STS3215 is zip-tied in; three posts carry it back to the shell outside the arm's swept volume.
+
+**Coupling and manual release (ACT-004).** A 3 mm steel dowel slides in a bore in the arm hub, pushed by a small spring into a hole in the horn adapter: hub and servo turn together. A 1.2 mm cable from the dowel runs to the **pull tab** recessed at the right jaw. Pulling it withdraws the dowel; the faceplate is then free on its bearings and lifts by hand, whatever the servo is doing and with or without power. Re-engage by lining up the holes (the dowel snaps in).
+
+**Open detent.** A disc magnet in the arm hub meets the magnet in the **detent block** at 75°. Pull-off force target **3.9–14.1 N** at 22 mm radius (ENGINEERING_CALCS §3: ≥ 3× the gravity torque, ≤ half the servos' stall-detect torque). Adjust with the printed gap `g` and check with the force gauge in S36.
+
+## Design issues found while modelling (actions)
+
+1. **Umbilical pull-out force.** The helmet umbilical carries several USB plugs. USB-C plugs are specified for a withdrawal force of roughly 8–20 N each (USB Type-C spec range, from memory — verify), so three plugs could need 24–60 N, more than the < 30 N break-away target in HLM-004. Actions, in order of preference: (a) measure the real pull-out force in S34 with the force gauge; (b) if it is over 30 N, combine the helmet USB devices behind one small USB hub so only one data plug crosses the junction, or use magnetic break-away USB adapters for the low-speed devices (camera, mic) after testing them; (c) keep a 0.9 m service loop so that lifting the helmet off never *needs* the junction to separate — the break-away is for snags, not for normal doffing. The `umbilical_clamp` takes the pull on the cable jackets so the connectors inside the helmet are never the weak point.
+2. **Axle hardware.** 623ZZ bearings have a 3 mm bore; ISO shoulder screws with M3 threads have a 4 mm shoulder. The design therefore uses a plain M3 socket screw as the axle (inner races clamped), and the BOM entry ACT-005 is updated accordingly.
+3. **Servo mounting.** The servo cannot be held by the helmet's inner surface alone (that side faces the head). The cradle stands on three posts bonded to the shell; the fourth corner is left out because it would sit in the arm's swept volume.
+
+## Not yet modelled
+
+Back-module frame and battery cradles (STR-004), HUD glasses bracket (HUD-004), shoulder-pod linkage (ACT-003/DEC-001), eye-LED holders (HLM-003). These depend on the fitted armor CAD from S04 and come next.
