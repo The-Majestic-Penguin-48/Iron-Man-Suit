@@ -16,7 +16,7 @@ Per-component purchase/install status: `data/status.json` (edit from the 3D mode
 | JARVIS software | ✅ simulation | 71 tests pass; runs `--sim`; not yet on a Jetson |
 | Firmware | ✅ compiles | hub + 4 nodes build for ESP32-S3; not yet on hardware |
 | CI | ✅ | data build, generated-file check, tests, firmware build, host logic tests |
-| Functional-part CAD | ✅ first pass | 8 OpenSCAD files / 26 STLs: faceplate hinge set, fan mounts, reactor, palm bezel, umbilical clamp, back frame, HUD limiter, eye-LED channels, shoulder pod. Not yet printed; Jetson hole pattern unverified |
+| Functional-part CAD | ✅ first pass | 10 OpenSCAD files / 29 STLs: faceplate hinge set, fan mounts, reactor, palm bezel, umbilical clamp, back frame, HUD limiter, eye-LED channels, shoulder pod, forearm light bar, back flaps. Armor shells wait for the scan (S04). Not yet printed; Jetson hole pattern unverified |
 | Jetson deployment | ✅ scripted | `deploy/jetson/setup.sh` (untested on a Jetson) |
 | Purchasing | ⬜ not started | first buys: tools (P0) |
 | Fabrication | ⬜ not started | |
@@ -57,6 +57,8 @@ then update `tools/build.py` constants or `data/components.json` and rebuild.
   - Verified against manufacturer/distributor pages: Anker 737 PDOs (15 V 3 A) and dimensions,
     Jetson size, XREAL One specs, SCD-41, MAX98357A, FSR, 74AHCT125, SN65HVD230, D36V50F6,
     Arducam B0196, XTC-3D, NF-A4x10 5V PWM.
+  - CAD for the last decorative parts: forearm light bar (DEC-002, closed nose, light only through a
+    top diffuser) and static back flaps (DEC-004, rounded corners, must not cover the fan openings).
   - JARVIS: guided "preflight" checklist with a live E-stop test; fixed a duplicated dashboard
     block and the "run diagnostics" intent. 71 tests.
   - Manual: time estimates per step (~336 h hands-on, ~237 h printing), scan validation, fit bands,

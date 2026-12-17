@@ -12,7 +12,7 @@ A real, wearable, Iron Man-inspired suit, engineered as one connected system:
 | [`docs/SAFETY.md`](docs/SAFETY.md) · [`docs/TEST_PROCEDURES.md`](docs/TEST_PROCEDURES.md) | Safety requirements, test gates, and the procedures + record sheets for each gate. Read before any powered or worn test. |
 | [`docs/JARVIS_ARCHITECTURE.md`](docs/JARVIS_ARCHITECTURE.md) · [`jarvis/`](jarvis/) | The suit's local AI assistant: architecture and working Python code (runs in simulation mode on any PC; say "preflight" for the guided pre-wear checklist). |
 | [`firmware/`](firmware/) | ESP32-S3 firmware for the CAN hub and the four body nodes (PlatformIO; compiles for all five boards; host-tested faceplate safety logic). |
-| [`cad/`](cad/) | Parametric OpenSCAD sources and STLs for the functional printed parts: faceplate hinge, servo cradle, manual release, open detent, fan mounts, arc reactor, palm bezel, umbilical clamp, back-module frame, HUD limiter, eye-LED baffles, decorative shoulder pod. Rendered in CI. |
+| [`cad/`](cad/) | Parametric OpenSCAD sources and STLs for the functional printed parts: faceplate hinge, servo cradle, manual release, open detent, fan mounts, arc reactor, palm bezel, umbilical clamp, back-module frame, HUD limiter, eye-LED baffles, and the decorative shoulder pod, forearm light bar and back flaps. Only the armor shells (fitted to your scan) are left. Rendered in CI. |
 | [`deploy/jetson/`](deploy/jetson/) | Jetson setup script, systemd service and udev rule. |
 | [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) | Sources, verified vs estimated facts, open questions. |
 
