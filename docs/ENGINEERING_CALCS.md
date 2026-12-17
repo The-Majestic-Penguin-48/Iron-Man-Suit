@@ -81,8 +81,8 @@ Capacity: 5.0 V x 5.5 A = 28 W -> peak utilisation 45%.
 
 | Load | n | avg/unit W | peak/unit W | avg W | peak W |
 |---|---:|---:|---:|---:|---:|
-| ACT-001 Faceplate servos - Feetech STS3215 (serial bus) | 2 | 0.15 | 6.00 | 0.30 | 12.00 |
-| ACT-003 Shoulder pod servos - Feetech STS3215 | 2 | 0.15 | 6.00 | 0.30 | 12.00 |
+| ACT-001 Faceplate servos - Feetech ST3215-7.4V (STS3215) (serial bus) | 2 | 0.15 | 6.00 | 0.30 | 12.00 |
+| ACT-003 Shoulder pod servos - Feetech ST3215-7.4V (STS3215) | 2 | 0.15 | 6.00 | 0.30 | 12.00 |
 | **Total** | | | | **0.60** | **24.00** |
 
 Capacity: 6.0 V x 5.5 A = 33 W -> peak utilisation 73%. 

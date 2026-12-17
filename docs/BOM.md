@@ -149,9 +149,9 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 
 | ID | Component | Qty | Unit | Ext. | Basis | Source | Status | Install step | 3D |
 |---|---|---:|---:|---:|---|---|---|---|---|
-| <a id="act-001"></a>**ACT-001** | Faceplate servos - Feetech STS3215 (serial bus) | 2 | $20.00 | $40.00 | listing | Waveshare / Seeed / DFRobot - [link](https://www.waveshare.com/st3215-servo.htm) | planned | [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-001) |
+| <a id="act-001"></a>**ACT-001** | Faceplate servos - Feetech ST3215-7.4V (STS3215) (serial bus) | 2 | $20.00 | $40.00 | listing | Waveshare / Seeed / DFRobot - [link](https://www.waveshare.com/st3215-servo.htm) | planned | [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-001) |
 | <a id="act-002"></a>**ACT-002** | Bus servo driver - Waveshare Bus Servo Adapter (A) | 2 | $4.99 | $9.98 | listing | Waveshare - [link](https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm) | planned | [S35](ASSEMBLY_MANUAL.md#s35) | [view](../index.html#c-ACT-002) |
-| <a id="act-003"></a>**ACT-003** | Shoulder pod servos - Feetech STS3215 | 2 | $20.00 | $40.00 | listing | Waveshare / Seeed - [link](https://www.waveshare.com/st3215-servo.htm) | planned | [S37](ASSEMBLY_MANUAL.md#s37) | [view](../index.html#c-ACT-003) |
+| <a id="act-003"></a>**ACT-003** | Shoulder pod servos - Feetech ST3215-7.4V (STS3215) | 2 | $20.00 | $40.00 | listing | Waveshare / Seeed - [link](https://www.waveshare.com/st3215-servo.htm) | planned | [S37](ASSEMBLY_MANUAL.md#s37) | [view](../index.html#c-ACT-003) |
 | <a id="act-004"></a>**ACT-004** | Faceplate manual release lever + open detent | 1 | $0.00 | $0.00 | fabricated | Printed in-house + HDW-001 - - | planned | [S10](ASSEMBLY_MANUAL.md#s10), [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-004) |
 | <a id="act-005"></a>**ACT-005** | Faceplate hinge set (M3 axle screws + 623ZZ bearings) | 1 | $10.00 | $10.00 | estimate | Generic bearing / fastener suppliers - search: *623ZZ bearing 3x10x4; M3 shoulder bolt* | planned | [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-005) |
 
@@ -884,19 +884,19 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Connects to:** [CMP-004](#cmp-004), [ARM-033](#arm-033), [LGT-005](#lgt-005)
 - **Verify before buying:** Price not confirmed.
 
-### ACT-001 - Faceplate servos - Feetech STS3215 (serial bus)
+### ACT-001 - Faceplate servos - Feetech ST3215-7.4V (STS3215) (serial bus)
 
 - **Purpose:** Open/close the faceplate.
 - **How it works:** Smart serial-bus servos with 12-bit magnetic encoders; report position, load and temperature, and accept a torque limit - used to cap pinch force and detect obstruction.
 - **Location:** Helmet temples, one per side
-- **Specifications:** Stall torque: 19.5 kg-cm @ 7.4 V (7.4 V version); Rated torque: 5-6.5 kg-cm (sources differ); Feedback: Position, speed, load, voltage, temperature; Run voltage: 6 V here (S6 rail) - lower torque by design
+- **Specifications:** Stall torque: 19.5 kg-cm @ 7.4 V (Waveshare); Rated torque: 5-6.5 kg-cm (sources differ); Feedback: Position, speed, load, voltage, temperature; Run voltage: 6 V here (S6 rail) - lower torque by design; Variant: 7.4 V version (Waveshare SKU 33014): 4-7.4 V. NOT the 12 V ST3215 (SKU 22414, 6-12.6 V, 30 kg-cm @ 12 V); Speed: 0.192 s/60 deg @ 7.4 V; Encoder: 12-bit magnetic, 360 deg/4096
 - **Dimensions (mm):** approx. 45 x 24 x 35
 - **Mass (g):** 55
 - **Electrical:** rail S6, 0.15 W avg / 6 W peak per unit (estimate unless stated)
-- **Price source:** Seeed datasheet price $20 (7.4 V version); Waveshare/DFRobot ~$17-22 (checked 2026-12-17)
+- **Price source:** Waveshare listing US$16.99-21.99 across variants (search snapshot); Seeed lists the 7.4 V version at $20 (checked 2026-12-17)
 - **Alternatives:** Hobby PWM micro servos (MG90S class) (Cheaper, but no load feedback -> cannot detect pinching.); No motor (magnetic faceplate) (Safest; loses the effect.)
 - **Connects to:** [ACT-002](#act-002), [ACT-005](#act-005), [ARM-002](#arm-002), [HLM-005](#hlm-005), [SEN-007](#sen-007), [ACT-004](#act-004)
-- **Verify before buying:** Mass/dimensions from typical listings; confirm. Buy the 7.4 V version (NOT 12 V).
+- **Verify before buying:** Buy the 7.4 V version (Waveshare SKU 33014); the Waveshare page shows both variants. Mass/dimensions are from typical listings: measure.
 
 ### ACT-002 - Bus servo driver - Waveshare Bus Servo Adapter (A)
 
@@ -907,16 +907,17 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Price source:** Waveshare store listing (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [ACT-001](#act-001), [ACT-003](#act-003), [PWR-006](#pwr-006)
 
-### ACT-003 - Shoulder pod servos - Feetech STS3215
+### ACT-003 - Shoulder pod servos - Feetech ST3215-7.4V (STS3215)
 
 - **Purpose:** Raise the decorative shoulder pods.
 - **How it works:** Same smart servo as ACT-001 for common spares and torque limiting.
 - **Location:** Inside each pauldron
-- **Specifications:** Run voltage: 6 V
+- **Specifications:** Run voltage: 6 V; Variant: 7.4 V version (Waveshare SKU 33014): 4-7.4 V. NOT the 12 V ST3215 (SKU 22414, 6-12.6 V, 30 kg-cm @ 12 V); Stall torque: 19.5 kg-cm @ 7.4 V (Waveshare); Speed: 0.192 s/60 deg @ 7.4 V; Encoder: 12-bit magnetic, 360 deg/4096
 - **Mass (g):** 55
 - **Electrical:** rail S6, 0.15 W avg / 6 W peak per unit (estimate unless stated)
-- **Price source:** Seeed datasheet price (checked 2026-12-17)
+- **Price source:** Waveshare listing US$16.99-21.99 across variants (search snapshot); Seeed lists the 7.4 V version at $20 (checked 2026-12-17)
 - **Connects to:** [ACT-002](#act-002), [DEC-001](#dec-001), [ARM-020](#arm-020)
+- **Verify before buying:** Buy the 7.4 V version (Waveshare SKU 33014); the Waveshare page shows both variants. Mass/dimensions are from typical listings: measure.
 
 ### ACT-004 - Faceplate manual release lever + open detent
 

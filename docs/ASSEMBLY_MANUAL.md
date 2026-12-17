@@ -1128,7 +1128,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S35](#s35), [S33](#s33)
 
-**Installs:** [ACT-001](BOM.md#act-001) Faceplate servos - Feetech STS3215 (serial bus), [ACT-005](BOM.md#act-005) Faceplate hinge set (M3 axle screws + 623ZZ bearings), [ACT-004](BOM.md#act-004) Faceplate manual release lever + open detent, [ARM-002](BOM.md#arm-002) Faceplate
+**Installs:** [ACT-001](BOM.md#act-001) Faceplate servos - Feetech ST3215-7.4V (STS3215) (serial bus), [ACT-005](BOM.md#act-005) Faceplate hinge set (M3 axle screws + 623ZZ bearings), [ACT-004](BOM.md#act-004) Faceplate manual release lever + open detent, [ARM-002](BOM.md#arm-002) Faceplate
 
 **Also uses:** [HLM-005](BOM.md#hlm-005), [SEN-007](BOM.md#sen-007), [CLG-002](BOM.md#clg-002)
 
@@ -1164,7 +1164,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S35](#s35), [S10](#s10)
 
-**Installs:** [ACT-003](BOM.md#act-003) Shoulder pod servos - Feetech STS3215, [DEC-001](BOM.md#dec-001) Shoulder 'micro-missile' pods (decorative, sealed)
+**Installs:** [ACT-003](BOM.md#act-003) Shoulder pod servos - Feetech ST3215-7.4V (STS3215), [DEC-001](BOM.md#dec-001) Shoulder 'micro-missile' pods (decorative, sealed)
 
 **Also uses:** [ARM-020](BOM.md#arm-020), [ACT-002](BOM.md#act-002)
 
