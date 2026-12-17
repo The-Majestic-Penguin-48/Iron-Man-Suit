@@ -29,6 +29,16 @@ Regenerate every STL and preview image:
 bash cad/build.sh
 ```
 
+Then check that every part fits the printer bed (TLS-001, 256 mm cube, 5 mm edge margin) and is a closed
+solid; CI runs the same check on freshly rendered parts:
+
+```bash
+python3 tools/check_stl.py
+```
+
+The `cm3` column it prints is *solid* volume. Printed mass is lower (walls + infill): roughly 35–50 % of
+solid volume × 1.24 g/cm³ for PLA+ at 15–20 % infill, more for the 40 % infill hinge parts.
+
 ## Faceplate hinge — how it works
 
 Along the hinge axis, from the helmet shell inwards:

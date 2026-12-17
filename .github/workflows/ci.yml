@@ -43,3 +43,5 @@ jobs:
                   if not os.path.exists(f"cad/stl/{p}.stl")]
           print("missing:", miss); sys.exit(1 if miss else 0)
           PY
+      - name: Freshly rendered parts fit the printer bed and are closed solids
+        run: python3 tools/check_stl.py /tmp/stl

@@ -8,7 +8,7 @@ part = "body";              // body | diffuser | assembly
 
 led_n = 6; led_pitch = 1000 / 60;
 strip_w = 10.2; strip_t = 3.0;      // 60 LED/m strip - verify yours
-L = led_n * led_pitch + 12;         // ~112 mm box + 8 mm closed nose = ~120 mm
+L = led_n * led_pitch + 12;         // ~112 mm box + closed nose = ~129 mm overall
 W = 24; H = 22; wall = 2; floor_t = 6;   // floor holds the M3 inserts below the strip
 dif_t = 2.0;                        // opal acrylic or white PETG (LGT-005)
 

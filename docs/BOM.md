@@ -1000,7 +1000,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** Printed housing with a 6-LED strip segment (from LGT-002) behind an opal diffuser.
 - **Location:** Top of each forearm
 - **Specifications:** Rule: Diffused LEDs only; brightness capped
-- **Dimensions (mm):** approx. 120 L x 24 W x 22 H
+- **Dimensions (mm):** approx. 130 L x 24 W x 22 H
 - **Materials:** PLA+, opal acrylic
 - **Connects to:** [ARM-023](#arm-023), [LGT-002](#lgt-002), [CMP-004](#cmp-004)
 
