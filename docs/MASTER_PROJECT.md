@@ -97,6 +97,10 @@ Prices move: re-check before buying (BOM `price_checked` column).
 | 011 | Closed faceplate only at rest; auto-open at 2500 ppm CO2 | CO2 model (ENGINEERING_CALCS §4) shows fans alone are not enough while active | assume fans suffice |
 | 012 | FDM printing (Bambu P1S) in PLA+/PETG, PETG/ASA near heat | home-workshop feasible, iterate fast | EVA foam (less precise for fitted hard armor); fibreglass (hazardous) |
 | 013 | No 2K isocyanate clear coats | respiratory sensitiser needs supplied air | 2K clear |
+| 014 | Shoulder pods at 12 % torque limit (faceplate stays 25 %) | pods need ~2 % to lift; pinch force near the pivot is ~3x the edge force (ENGINEERING_CALCS §3) | same 25 % as the faceplate |
+| 015 | HUD via Jetson DP → HDMI → powered HDMI-to-USB-C adapter | NVIDIA: no video over the dev kit's USB-C; XREAL: HDMI sources need a powered adapter | custom carrier with DP Alt Mode mux (NVIDIA says unsupported) |
+| 016 | Guided voice preflight with a live E-stop test before every session | the checklist only works if it is actually done; JARVIS records it and the buddy dashboard shows it | paper checklist only |
+| 017 | Battery retention by screwed-down bars, not hook-and-loop | a 630 g bank must not leave its cradle in a fall | hook-and-loop straps |
 
 ## 5. Risk register
 

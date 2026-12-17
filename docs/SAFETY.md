@@ -78,6 +78,9 @@ rating, the helmet is not a crash or hard hat, and nothing in it protects agains
 | Faceplate torque limit | 25 % (≈ 7 N edge force calc) | helmet firmware |
 | Faceplate stall reverse | 20 % load for 150 ms | helmet firmware |
 | Faceplate closing force (measured) | ≤ 15 N | S35 test gate |
+| Shoulder-pod torque limit | 12 % (≈ 2.4 N edge, 7 N at 25 mm calc) | chest firmware |
+| Shoulder-pod stall stop | 8 % load for 150 ms | chest firmware |
+| Shoulder-pod edge force (measured) | ≤ 5 N | T-POD-1 |
 | Head-borne mass | ≤ 1.8 kg | design rule |
 | Helmet removal time | < 10 s (buddy), < 60 s full torso | S17 drill |
 | Umbilical break-away force | < 30 N | S34 |
@@ -86,7 +89,7 @@ rating, the helmet is not a crash or hard hat, and nothing in it protects agains
 | Eye lens visible-light transmission | ≥ 50 % | lens purchase spec |
 
 `jarvis/tests/test_protocol_sync.py` fails if firmware and `config.yaml` disagree on the CO2 and
-fan thresholds. `config.load()` refuses to start if `faceplate_close_needs_button` is not `true`.
+fan thresholds, and `jarvis/tests/test_safety_doc.py` fails if this table disagrees with them. `config.load()` refuses to start if `faceplate_close_needs_button` is not `true`.
 
 ## 5. Faceplate and breathing rules
 
