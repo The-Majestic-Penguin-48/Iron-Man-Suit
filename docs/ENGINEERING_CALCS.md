@@ -209,6 +209,19 @@ R = rho_wire x 2L (go and return). Copper resistance per AWG from standard table
 
 All branches stay under 3%. 18 AWG for long 5 V LED runs is the deciding choice.
 
+### Fuse coordination
+
+USB-C cable rating: B20 computed peak 3.17 A exceeds the 3 A of a cable without an e-marker, so PWR-013 (5 A e-marked) is required.
+
+Rule: fuse >= 1.25 x computed peak current (no nuisance blows) and the B20 source itself is limited to 5 A by the PD contract. 18 AWG silicone wire carries these currents with margin (manufacturer ampacity tables; check your wire's rating).
+
+| Fuse (S19) | Rating A | Computed peak A | Ratio |
+|---|---:|---:|---:|
+| B20 main (after the PD trigger) | 7.5 | 3.17 | 2.4x |
+| L5 buck input | 5.0 | 0.78 | 6.4x |
+| LED5 buck input | 5.0 | 1.06 | 4.7x |
+| S6 buck input | 5.0 | 1.33 | 3.8x |
+
 ## 8. CAN bus load
 
 Worst-case classic CAN frame with 8 data bytes and bit stuffing ~135 bits.
@@ -228,4 +241,4 @@ Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal 
 
 ## 9. Cost
 
-Total $4,104.44 (suit only $3,410.44); +8% shipping allowance $328.36. See [BOM](BOM.md).
+Total $4,128.44 (suit only $3,434.44); +8% shipping allowance $330.28. See [BOM](BOM.md).

@@ -792,6 +792,23 @@ md.append("| Branch | AWG | L (m) | I (A) | R loop (Ohm) | Drop (V) | Drop % |\n
 for r in calc["vdrop"]:
     md.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]:.3f} | {r[5]:.3f} | {r[6]:.1f}% |")
 md.append("\nAll branches stay under 3%. 18 AWG for long 5 V LED runs is the deciding choice.\n")
+# fuse coordination (ratings from step S19; blade fuses HDW-006)
+FUSES = [("B20 main (after the PD trigger)", 7.5, rails["B20"]["peak"] / rails["B20"]["v"]),
+         ("L5 buck input", 5.0, rails["L5"]["peak"] / rails["L5"]["eff"] / rails["B20"]["v"]),
+         ("LED5 buck input", 5.0, rails["LED5"]["peak"] / rails["LED5"]["eff"] / rails["B20"]["v"]),
+         ("S6 buck input", 5.0, rails["S6"]["peak"] / rails["S6"]["eff"] / rails["B20"]["v"])]
+md.append("### Fuse coordination\n")
+b20_pk_a = rails["B20"]["peak"] / rails["B20"]["v"]
+md.append(f"USB-C cable rating: B20 computed peak {b20_pk_a:.2f} A " + ("exceeds the 3 A of a cable without an e-marker, so PWR-013 (5 A e-marked) is required.\n" if b20_pk_a > 3 else "is within 3 A.\n"))
+if b20_pk_a > 3 and "PWR-013" not in C:
+    errors.append("B20 peak exceeds 3 A: a 5 A e-marked USB-C cable must be in the BOM")
+md.append("Rule: fuse >= 1.25 x computed peak current (no nuisance blows) and the B20 source itself is limited to 5 A by the PD contract. 18 AWG silicone wire carries these currents with margin (manufacturer ampacity tables; check your wire's rating).\n")
+md.append("| Fuse (S19) | Rating A | Computed peak A | Ratio |\n|---|---:|---:|---:|")
+for name, rating, i_pk in FUSES:
+    md.append(f"| {name} | {rating} | {i_pk:.2f} | {rating / i_pk:.1f}x |")
+    if rating < 1.25 * i_pk:
+        errors.append(f"fuse '{name}' {rating} A is below 1.25 x the computed peak {i_pk:.2f} A")
+md.append("")
 md.append("## 8. CAN bus load\n")
 md.append(f"Worst-case classic CAN frame with 8 data bytes and bit stuffing ~{BITS} bits.\n")
 md.append("| Traffic | frames per msg x rate | frames/s |\n|---|---|---:|")

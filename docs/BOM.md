@@ -9,7 +9,7 @@
 |---|---:|
 | Armor shells | $12.00 |
 | Structure & load bearing | $269.00 |
-| Power | $463.58 |
+| Power | $487.58 |
 | Computing & data bus | $446.80 |
 | Heads-up display | $560.00 |
 | Helmet electronics | $134.51 |
@@ -22,12 +22,12 @@
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,104.44** |
-| Suit only (excluding workshop tools) | $3,410.44 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $328.36 |
-| **Planning budget incl. shipping** | **$4,432.80** |
+| **Total (parts + tools)** | **$4,128.44** |
+| Suit only (excluding workshop tools) | $3,434.44 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $330.28 |
+| **Planning budget incl. shipping** | **$4,458.72** |
 
-Of the total, $2,482.44 is backed by a real listing seen during research and $1,622.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,482.44 is backed by a real listing seen during research and $1,646.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -81,6 +81,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="pwr-009"></a>**PWR-009** | Emergency stop (latching mushroom, NC contacts) | 1 | $12.00 | $12.00 | estimate | Generic industrial controls - search: *22mm emergency stop button NC latching* | planned | [S20](ASSEMBLY_MANUAL.md#s20) | [view](../index.html#c-PWR-009) |
 | <a id="pwr-010"></a>**PWR-010** | Silicone hook-up wire kit (18/20/22 AWG) | 1 | $35.00 | $35.00 | estimate | Generic - search: *silicone wire kit 18 20 22 awg* | planned | [S19](ASSEMBLY_MANUAL.md#s19) | - |
 | <a id="pwr-011"></a>**PWR-011** | XT30 connectors (power disconnects) | 10 | $1.20 | $12.00 | estimate | Generic RC hobby - search: *XT30 connector pairs* | planned | [S19](ASSEMBLY_MANUAL.md#s19) | - |
+| <a id="pwr-013"></a>**PWR-013** | USB-C to USB-C cables, 5 A (e-marked), short | 2 | $12.00 | $24.00 | estimate | Any reputable cable brand stating '5A e-marker' - search: *USB-C to USB-C cable 5A e-marker 100W short 0.3m* | planned | [S42](ASSEMBLY_MANUAL.md#s42) | - |
 | <a id="pwr-012"></a>**PWR-012** | Rail monitors - Adafruit INA260 | 3 | $9.95 | $29.85 | listing | Adafruit (also DigiKey) - [link](https://www.adafruit.com/product/4226) | planned | [S19](ASSEMBLY_MANUAL.md#s19) | [view](../index.html#c-PWR-012) |
 
 ## Computing & data bus (COMPUTE)
@@ -468,7 +469,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Mass (g):** 630
 - **Price source:** Anker US store listing (search snapshot) (checked 2026-12-17)
 - **Alternatives:** Other 100 W+ USB-PD banks (Must offer a 15 V PDO at >=3 A.); Power-tool batteries + adapter (Cheaper per Wh but most adapters lack low-voltage cut-off; rejected for v1.)
-- **Connects to:** [PWR-003](#pwr-003), [CMP-001](#cmp-001), [STR-004](#str-004)
+- **Connects to:** [PWR-003](#pwr-003), [CMP-001](#cmp-001), [STR-004](#str-004), [PWR-013](#pwr-013)
 - **Verify before buying:** Anker lists a 15 V 3 A PDO (support page); bench test that it holds under a 20-37 W load in S18.
 
 ### PWR-002 - Battery B - Anker 737 Power Bank (PowerCore 24K)
@@ -480,7 +481,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Dimensions (mm):** 155.7 x 54.6 x 49.5
 - **Mass (g):** 630
 - **Price source:** Anker US store listing (search snapshot) (checked 2026-12-17)
-- **Connects to:** [PWR-003](#pwr-003), [PWR-007](#pwr-007), [STR-004](#str-004)
+- **Connects to:** [PWR-003](#pwr-003), [PWR-007](#pwr-007), [STR-004](#str-004), [PWR-013](#pwr-013)
 
 ### PWR-003 - USB-C PD trigger - Adafruit HUSB238 breakout
 
@@ -490,7 +491,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Max: 20 V / 5 A (100 W); Note: Needs a PD-capable source and a cable with CC lines; 5 A at 20 V needs an e-marked cable
 - **Price source:** Adafruit product page (search snapshot) (checked 2026-12-17)
 - **Alternatives:** Fixed-voltage PD trigger cable (USB-C to 5.5x2.5 mm) (Simpler for Bank A if a 15 V version is sourced.)
-- **Connects to:** [PWR-001](#pwr-001), [PWR-002](#pwr-002), [CMP-001](#cmp-001), [PWR-007](#pwr-007)
+- **Connects to:** [PWR-001](#pwr-001), [PWR-002](#pwr-002), [CMP-001](#cmp-001), [PWR-007](#pwr-007), [PWR-013](#pwr-013)
 
 ### PWR-005 - 5 V 5.5 A buck regulator - Pololu D36V50F5
 
@@ -551,6 +552,15 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Location:** Back module & limb junctions
 - **Specifications:** Rating: ~30 A class
 - **Connects to:** [PWR-010](#pwr-010), [CMP-006](#cmp-006)
+
+### PWR-013 - USB-C to USB-C cables, 5 A (e-marked), short
+
+- **Purpose:** Carry each bank's USB-PD contract to its HUSB238 trigger.
+- **How it works:** Without an e-marker a USB-C cable is limited to 3 A. Bank B's computed peak is just over 3 A at 20 V (ENGINEERING_CALCS fuse table), so both leads use 5 A e-marked cables; keep them short (<= 0.3 m) to limit voltage drop.
+- **Location:** Back module, bank to PD trigger
+- **Specifications:** Rating: 5 A / 100 W or 240 W, e-marked; Length: <= 0.3 m
+- **Connects to:** [PWR-001](#pwr-001), [PWR-002](#pwr-002), [PWR-003](#pwr-003)
+- **Verify before buying:** A cable listed as 100 W/5 A must contain an e-marker; check the listing says so.
 
 ### PWR-012 - Rail monitors - Adafruit INA260
 

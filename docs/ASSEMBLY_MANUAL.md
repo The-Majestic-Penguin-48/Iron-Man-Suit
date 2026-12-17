@@ -546,11 +546,11 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S01](#s01)
 
-**Also uses:** [PWR-001](BOM.md#pwr-001), [PWR-002](BOM.md#pwr-002), [PWR-003](BOM.md#pwr-003)
+**Also uses:** [PWR-001](BOM.md#pwr-001), [PWR-002](BOM.md#pwr-002), [PWR-003](BOM.md#pwr-003), [PWR-013](BOM.md#pwr-013)
 
 **Tools:** TLS-004 Digital multimeter
 
-**Materials:** USB-C e-marked 5 A cable, dummy load or 10-20 Ohm power resistors
+**Materials:** PWR-013 cables, electronic load or power resistors
 
 **Time (estimate):** ~3 h hands-on
 
@@ -1313,7 +1313,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S21](#s21), [S25](#s25), [S32](#s32)
 
-**Installs:** [PWR-001](BOM.md#pwr-001) Battery A - Anker 737 Power Bank (PowerCore 24K), [PWR-002](BOM.md#pwr-002) Battery B - Anker 737 Power Bank (PowerCore 24K), [PWR-003](BOM.md#pwr-003) USB-C PD trigger - Adafruit HUSB238 breakout, [HDW-001](BOM.md#hdw-001) M3 socket-head screw & nut assortment (stainless)
+**Installs:** [PWR-001](BOM.md#pwr-001) Battery A - Anker 737 Power Bank (PowerCore 24K), [PWR-002](BOM.md#pwr-002) Battery B - Anker 737 Power Bank (PowerCore 24K), [PWR-003](BOM.md#pwr-003) USB-C PD trigger - Adafruit HUSB238 breakout, [PWR-013](BOM.md#pwr-013) USB-C to USB-C cables, 5 A (e-marked), short, [HDW-001](BOM.md#hdw-001) M3 socket-head screw & nut assortment (stainless)
 
 **Also uses:** [STR-004](BOM.md#str-004), [CMP-001](BOM.md#cmp-001), [CMP-003](BOM.md#cmp-003), [PWR-007](BOM.md#pwr-007), [HUD-002](BOM.md#hud-002), [HUD-003](BOM.md#hud-003), [CLG-003](BOM.md#clg-003)
 

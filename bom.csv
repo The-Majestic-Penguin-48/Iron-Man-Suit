@@ -35,6 +35,7 @@ PWR-008,"Master power switch (latching, DC rated)",POWER,1,8,8.0,estimate,,Gener
 PWR-009,"Emergency stop (latching mushroom, NC contacts)",POWER,1,12,12.0,estimate,,Generic industrial controls,,planned,S20,Front left of belt - reachable by wearer and helper
 PWR-010,Silicone hook-up wire kit (18/20/22 AWG),POWER,1,35,35.0,estimate,,Generic,,planned,S19,Distributed
 PWR-011,XT30 connectors (power disconnects),POWER,10,1.2,12.0,estimate,,Generic RC hobby,,planned,S19,Back module & limb junctions
+PWR-013,"USB-C to USB-C cables, 5 A (e-marked), short",POWER,2,12,24.0,estimate,,Any reputable cable brand stating '5A e-marker',,planned,S42,"Back module, bank to PD trigger"
 PWR-012,Rail monitors - Adafruit INA260,POWER,3,9.95,29.85,listing,2026-12-17,Adafruit (also DigiKey),https://www.adafruit.com/product/4226,planned,S19,"Back module, power board"
 CMP-001,NVIDIA Jetson Orin Nano Super Developer Kit (8 GB),COMPUTE,1,249,249.0,listing,2026-12-17,NVIDIA / SparkFun / Micro Center / RS,https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html,planned,S22,"Back module, upper bay"
 CMP-002,"NVMe SSD, M.2 2280, 500 GB",COMPUTE,1,50,50.0,estimate,,Any major SSD brand,,planned,S22,Underside of CMP-001
