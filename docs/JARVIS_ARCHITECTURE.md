@@ -54,6 +54,7 @@ servo, and keeps every action testable (59 unit/simulation tests).
 | `hud.py` | `HudModel` (pure, tested) + pygame renderer for the XREAL One | clear centre rule |
 | `assistant.py` | main loop: telemetry → safety → HUD; speech → intents/LLM | pings hub every 250 ms |
 | `selftest.py` | pre-wear checks (S44, S48) | `python -m jarvis.selftest` |
+| `dashboard.py` | safety-buddy phone page over the Jetson's Wi-Fi: CO2, temperature, battery, faceplate, alerts, and one EMERGENCY button | token in the URL; no other remote control; `--dashboard` |
 | `tools/buscheck.py` | per-node heartbeat/telemetry rates (S25, S26) | |
 
 ## 3. Voice commands
@@ -167,7 +168,15 @@ On the Jetson (S39): `pip install -e '.[jetson]'`, install Ollama and pull the m
 voice, export YOLO to TensorRT, then `python -m jarvis --hud`. A systemd unit should start it at boot
 after the hub enumerates (`/dev/ttyACM0`).
 
-## 9. Known limitations
+## 9. Safety-buddy dashboard
+
+`python -m jarvis --dashboard` (or `dashboard.enabled: true`) serves a phone page on port 8080 and
+prints its URL with a session token. The buddy sees the same readings as the HUD and gets a
+"no data" warning if updates stop for more than 3 s. The only command is EMERGENCY, which runs the
+same path as the spoken word "emergency". Run the Jetson as a Wi-Fi hotspot (NetworkManager) so the
+page works without other infrastructure, and bind `dashboard.host` to the hotspot address.
+
+## 10. Known limitations
 
 - Speech recognition in a helmet with fans is unproven; the XVF3800's processing should help but S28/S40 must measure word error rate with fans at 60 %.
 - Energy estimation drifts (no battery telemetry): start full, or set the state of charge manually.

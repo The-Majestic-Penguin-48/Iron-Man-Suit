@@ -54,3 +54,8 @@ hud:
   colour: [80, 220, 255]
   alert_colour: [255, 70, 70]
   clear_centre_deg: 30             # keep the centre of vision empty except alerts (SAFETY)
+
+dashboard:                         # safety-buddy phone page (read-only + EMERGENCY button)
+  enabled: false                   # or start with --dashboard
+  host: "0.0.0.0"                  # bind to the Jetson hotspot address in real use
+  port: 8080

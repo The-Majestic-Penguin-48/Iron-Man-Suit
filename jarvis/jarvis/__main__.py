@@ -24,6 +24,7 @@ def main(argv=None):
     ap.add_argument("--sim", action="store_true", help="use the simulated hub and nodes")
     ap.add_argument("--text", action="store_true", help="typed input instead of microphone")
     ap.add_argument("--hud", action="store_true", help="open the pygame HUD window")
+    ap.add_argument("--dashboard", action="store_true", help="serve the safety-buddy page (see dashboard.py)")
     ap.add_argument("--no-llm", action="store_true", help="never call a language model")
     ap.add_argument("--config", help="path to config.yaml")
     ap.add_argument("--script", nargs="*", help="run these commands then exit (with --sim)")
@@ -39,6 +40,11 @@ def main(argv=None):
         hud_model = HudModel(cfg["hud"]["width"], cfg["hud"]["height"], clear_centre_deg=cfg["hud"]["clear_centre_deg"])
         hud = PygameHud(cfg)
     asst = Assistant(cfg, hub, voice, brain, make_detector(cfg, a.sim), hud_model, hud)
+    if a.dashboard or cfg["dashboard"]["enabled"]:
+        from .dashboard import Dashboard
+        d = cfg["dashboard"]
+        asst.dashboard = Dashboard(d["host"], d["port"]).start()
+        print(f"buddy dashboard: {asst.dashboard.url}  (open on the buddy's phone)", flush=True)
 
     if a.script is not None:
         end = time.monotonic() + 1.0

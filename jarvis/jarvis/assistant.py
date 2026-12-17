@@ -27,6 +27,8 @@ class Assistant:
     safety: SafetySupervisor = None
     _announced: dict = field(default_factory=dict)
     _last_ping: float = 0.0
+    dashboard: object = None
+    _last_pub: float = 0.0
     log: list = field(default_factory=list)
 
     def __post_init__(self):
@@ -93,6 +95,24 @@ class Assistant:
             if now - self._announced.get(key, -1e9) > repeat:
                 self._announced[key] = now
                 self.say(a.message, urgent=a.level == CRIT)
+        if self.dashboard is not None:
+            from .dashboard import snapshot
+            for req in self.dashboard.take_requests():
+                if req == "emergency":
+                    self.log.append(("buddy", req))
+                    self.handle("emergency")
+            if now - self._last_pub > 0.5:
+                self._last_pub = now
+                self.dashboard.publish(snapshot(self))
+        if self.dashboard is not None:
+            from .dashboard import snapshot
+            for req in self.dashboard.take_requests():
+                if req == "emergency":
+                    self.log.append(("buddy", req))
+                    self.handle("emergency")
+            if now - self._last_pub > 0.5:
+                self._last_pub = now
+                self.dashboard.publish(snapshot(self))
         if self.hud_model is not None:
             dets = self.detector.detect() if self.detector else None
             self.hud_model.update(self.state, self.energy, alerts, dets)

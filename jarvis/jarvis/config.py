@@ -17,6 +17,7 @@ DEFAULTS: dict[str, Any] = {
                "rear_proximity_warn_mm": 800, "faceplate_close_needs_button": True},
     "energy": {"bank_wh": 86.4, "usable_fraction": 0.85},
     "vision": {"model": "yolov8n.pt", "min_confidence": 0.45, "classes_of_interest": []},
+    "dashboard": {"enabled": False, "host": "0.0.0.0", "port": 8080},
     "hud": {"width": 1920, "height": 1080, "fullscreen": True, "colour": [80, 220, 255],
             "alert_colour": [255, 70, 70], "clear_centre_deg": 30},
 }

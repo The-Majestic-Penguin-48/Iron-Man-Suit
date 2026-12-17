@@ -50,8 +50,9 @@ rating, the helmet is not a crash or hard hat, and nothing in it protects agains
 
 - **Wearer**: knows the emergency procedures, the E-stop, the manual release and the commands.
 - **Safety buddy** (required for every worn test, every session): can remove the helmet unaided,
-  knows where the E-stop and manual release are, watches for heat symptoms, holds a phone, stays
-  within arm's reach while the faceplate is closed.
+  knows where the E-stop and manual release are, watches for heat symptoms, holds a phone with the
+  buddy dashboard open (`--dashboard`: live CO2/temperature/battery and an EMERGENCY button), stays
+  within arm's reach while the faceplate is closed. The dashboard is an aid; eyes on the wearer come first.
 - **Adult supervision required** for: soldering and power wiring (P4), first power-up of each
   subsystem, battery testing, spray painting, resin work, all worn tests (P13), any use of power tools.
 - **Ask a professional** (electrical engineer / qualified electrician / occupational health advice)
