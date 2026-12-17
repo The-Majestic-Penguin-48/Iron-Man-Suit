@@ -90,8 +90,8 @@ HDW-006,ATC blade fuse assortment (2-10 A),HARDWARE,1,8,8.0,estimate,,Generic,,p
 FAB-001,"PLA+ filament, 1 kg spools",FAB,12,20,240.0,estimate,,Bambu Lab / Polymaker / eSun etc.,,planned,,-
 FAB-002,"PETG (or ASA) filament, 1 kg spools",FAB,2,22,44.0,estimate,,Any major brand,,planned,,-
 FAB-003,Smooth-On XTC-3D print coating,FAB,2,30.91,61.82,listing,2026-12-17,Smooth-On distributors,https://shop.smooth-on.com/xtc-3d,planned,,-
-FAB-004,Filler primer + body filler,FAB,1,60,60.0,estimate,,Automotive paint suppliers,,planned,,-
-FAB-005,"Paint system (metallic base, candy red, gold, 1K clear)",FAB,1,180,180.0,estimate,,Automotive / hobby paint suppliers,,planned,,-
+FAB-004,"Filler primer, 12 oz spray cans (+ spot putty)",FAB,10,10,100.0,estimate,2026-12-17,Automotive paint suppliers,,planned,,-
+FAB-005,"Paint system, 12 oz spray cans (gloss black, metallic silver, candy red, gold, 1K clear, matte black)",FAB,38,11,418.0,estimate,2026-12-17,Automotive / hobby paint suppliers,,planned,,-
 FAB-006,"Abrasives & adhesives (sandpaper, epoxy, CA, contact cement)",FAB,1,60,60.0,estimate,,Hardware store,,planned,,-
 TLS-001,3D printer - Bambu Lab P1S,TOOLS,1,349,349.0,listing,2026-12-17,Bambu Lab store,https://bambulab.com/,planned,,Workshop
 TLS-002,Temperature-controlled soldering iron + heat-set tip,TOOLS,1,60,60.0,estimate,,Generic,,planned,,Workshop

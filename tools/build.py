@@ -830,6 +830,32 @@ for name, a, b in CN["rows"]:
     md.append(f"| {name} | {a} x {b} Hz | {a*b} |")
 md.append(f"| **Total** | | **{CN['fps']}** |\n")
 md.append(f"Bus = {CN['fps']} x {BITS} = {CN['kbps']:.0f} kbit/s -> **{CN['load']:.0f}% of 500 kbit/s** (keep < ~50%). The thermal image dominates; it can be sent as 8-bit to halve the load.\n")
+# ---- finishing materials from painted area (S11/S12 coat schedule)
+CAN_M2 = 10 * 0.0929          # 10 sq ft per 12 oz can per coat: low end of retail listings (RESEARCH_LOG)
+OVERSPRAY = 1.3               # curved, small parts waste more than a flat panel (estimate)
+painted = {c["id"]: c["area_cm2"] * c["qty"] / 1e4 for c in comps if c["id"].startswith(("ARM", "DEC")) and "area_cm2" in c}
+A_out = sum(painted.values())
+A_gold = painted.get("ARM-002", 0) + painted.get("ARM-024", 0) + 0.25 * painted.get("ARM-023", 0)
+A_red = A_out - A_gold
+COATS = [("Filler primer (S11)", "FAB-004", A_out, 3), ("Gloss black base (S12)", "FAB-005", A_out, 2),
+         ("Metallic silver (S12)", "FAB-005", A_out, 2), ("Candy red (S12)", "FAB-005", A_red, 3),
+         ("Gold (S12)", "FAB-005", A_gold, 3), ("1K gloss clear (S12)", "FAB-005", A_out, 3),
+         ("Matte black inner surfaces (S12)", "FAB-005", A_out, 1)]
+fin_rows, cans_by = [], defaultdict(int)
+for name, fab, area, coats in COATS:
+    n = math.ceil(area * coats * OVERSPRAY / CAN_M2)
+    fin_rows.append((name, fab, area, coats, n)); cans_by[fab] += n
+md.append("## 8b. Finishing materials\n")
+md.append(f"Painted outer area (ARM-*, DEC-*) = **{A_out:.2f} m2** (red {A_red:.2f}, gold {A_gold:.2f}). Coverage {CAN_M2:.2f} m2 per 12 oz can per coat "
+          f"(10 sq ft, low end of the 8-12 sq ft retail figure), x{OVERSPRAY} overspray on curved parts (estimate).\n")
+md.append("| Coat | BOM line | Area m2 | Coats | Cans |\n|---|---|---:|---:|---:|")
+for r in fin_rows:
+    md.append(f"| {r[0]} | {r[1]} | {r[2]:.2f} | {r[3]} | {r[4]} |")
+md.append(f"| **Total** | | | | **{sum(cans_by.values())}** |\n")
+for fab, n in cans_by.items():
+    if C[fab]["qty"] < n:
+        errors.append(f"{fab} buys {C[fab]['qty']} cans but the coat schedule needs {n}")
+calc["finish"] = dict(area=A_out, cans=dict(cans_by))
 md.append("## 9. Cost\n")
 md.append(f"Total {money(total)} (suit only {money(total_suit)}); +{SHIPPING_FRACTION*100:.0f}% shipping allowance {money(total*SHIPPING_FRACTION)}. See [BOM](BOM.md).\n")
 with open(D("docs", "ENGINEERING_CALCS.md"), "w", encoding="utf-8") as f:

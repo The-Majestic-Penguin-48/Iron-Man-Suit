@@ -9,7 +9,7 @@ Per-component purchase/install status: `data/status.json` (edit from the 3D mode
 |---|---|---|
 | Research & specification | ✅ rev 0.1.0 | 100 components, prices for 2026-12-17; see RESEARCH_LOG |
 | 3D engineering model | ✅ | `index.html`, all components clickable, linked to BOM and manual; private hosted copy on claude.ai (owner's account) |
-| BOM | ✅ | <!-- generated:total -->$4,263.24 total / $3,569.24 suit only (generated from BOM)<!-- /generated:total --> |
+| BOM | ✅ | <!-- generated:total -->$4,541.24 total / $3,847.24 suit only (generated from BOM)<!-- /generated:total --> |
 | Assembly manual | ✅ | 48 steps, 14 phases, 5 diagrams |
 | Engineering calculations | ✅ | power, mass, torque, CO2, thermal, voltage drop, CAN load |
 | Safety requirements | ✅ | SAFETY.md with thresholds and test gates G0–G8 |
@@ -61,6 +61,8 @@ then update `tools/build.py` constants or `data/components.json` and rebuild.
     101 components - 175 armor panels, 55 CAD prints, fasteners derived per joint, 20 wire runs with every
     conductor, connector and crimp, LED/fan/FSR passives. Its checks found real BOM gaps: magnets 40 -> 140,
     heat-set inserts 200 -> 400, Chicago screws added (HDW-007, 68 needed).
+  - **Paint budget fix:** new calculation (ENGINEERING_CALCS 8b) from the 2.23 m2 painted area and the S11/S12 coat
+    schedule needs ~48 spray cans; the BOM had ~$240 for all finishing. FAB-004/005 now counted in cans (+$278).
   - **Bus fix:** the 1.2 m arm branches were CAN stubs; the bus is now one chain run out and back through each
     limb. Helmet umbilical needs 8 pogo pins (CAN, L5, LED5, S6 x2, GND x2), not 5. Power never on JST-GH.
   - **Safety fix:** the E-stop was wired to the bucks' EN pins, which Pololu pulls up to VIN, so a press would

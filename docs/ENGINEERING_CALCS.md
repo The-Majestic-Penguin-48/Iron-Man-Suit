@@ -246,6 +246,21 @@ Worst-case classic CAN frame with 8 data bytes and bit stuffing ~135 bits.
 
 Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal image dominates; it can be sent as 8-bit to halve the load.
 
+## 8b. Finishing materials
+
+Painted outer area (ARM-*, DEC-*) = **2.23 m2** (red 2.08, gold 0.15). Coverage 0.93 m2 per 12 oz can per coat (10 sq ft, low end of the 8-12 sq ft retail figure), x1.3 overspray on curved parts (estimate).
+
+| Coat | BOM line | Area m2 | Coats | Cans |
+|---|---|---:|---:|---:|
+| Filler primer (S11) | FAB-004 | 2.23 | 3 | 10 |
+| Gloss black base (S12) | FAB-005 | 2.23 | 2 | 7 |
+| Metallic silver (S12) | FAB-005 | 2.23 | 2 | 7 |
+| Candy red (S12) | FAB-005 | 2.08 | 3 | 9 |
+| Gold (S12) | FAB-005 | 0.15 | 3 | 1 |
+| 1K gloss clear (S12) | FAB-005 | 2.23 | 3 | 10 |
+| Matte black inner surfaces (S12) | FAB-005 | 2.23 | 1 | 4 |
+| **Total** | | | | **48** |
+
 ## 9. Cost
 
-Total $4,263.24 (suit only $3,569.24); +8% shipping allowance $341.06. See [BOM](BOM.md).
+Total $4,541.24 (suit only $3,847.24); +8% shipping allowance $363.30. See [BOM](BOM.md).

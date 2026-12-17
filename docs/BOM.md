@@ -20,14 +20,14 @@
 | Cooling & ventilation | $309.85 |
 | Decorative (non-functional) weapon styling | $0.00 |
 | Hardware & wiring consumables | $128.00 |
-| Fabrication materials | $645.82 |
+| Fabrication materials | $923.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,263.24** |
-| Suit only (excluding workshop tools) | $3,569.24 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $341.06 |
-| **Planning budget incl. shipping** | **$4,604.30** |
+| **Total (parts + tools)** | **$4,541.24** |
+| Suit only (excluding workshop tools) | $3,847.24 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $363.30 |
+| **Planning budget incl. shipping** | **$4,904.54** |
 
-Of the total, $2,534.24 is backed by a real listing seen during research and $1,729.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,534.24 is backed by a real listing seen during research and $2,007.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -191,8 +191,8 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="fab-001"></a>**FAB-001** | PLA+ filament, 1 kg spools | 12 | $20.00 | $240.00 | estimate | Bambu Lab / Polymaker / eSun etc. - search: *PLA+ 1kg filament* | planned | used in S02, S06, S07, S08, S09, S10 | - |
 | <a id="fab-002"></a>**FAB-002** | PETG (or ASA) filament, 1 kg spools | 2 | $22.00 | $44.00 | estimate | Any major brand - search: *PETG filament 1kg* | planned | used in S02, S10 | - |
 | <a id="fab-003"></a>**FAB-003** | Smooth-On XTC-3D print coating | 2 | $30.91 | $61.82 | listing | Smooth-On distributors - [link](https://shop.smooth-on.com/xtc-3d) | planned | used in S11 | - |
-| <a id="fab-004"></a>**FAB-004** | Filler primer + body filler | 1 | $60.00 | $60.00 | estimate | Automotive paint suppliers - - | planned | used in S11 | - |
-| <a id="fab-005"></a>**FAB-005** | Paint system (metallic base, candy red, gold, 1K clear) | 1 | $180.00 | $180.00 | estimate | Automotive / hobby paint suppliers - - | planned | used in S12 | - |
+| <a id="fab-004"></a>**FAB-004** | Filler primer, 12 oz spray cans (+ spot putty) | 10 | $10.00 | $100.00 | estimate | Automotive paint suppliers - - | planned | used in S11 | - |
+| <a id="fab-005"></a>**FAB-005** | Paint system, 12 oz spray cans (gloss black, metallic silver, candy red, gold, 1K clear, matte black) | 38 | $11.00 | $418.00 | estimate | Automotive / hobby paint suppliers - - | planned | used in S12 | - |
 | <a id="fab-006"></a>**FAB-006** | Abrasives & adhesives (sandpaper, epoxy, CA, contact cement) | 1 | $60.00 | $60.00 | estimate | Hardware store - - | planned | used in S06, S07, S11 | - |
 
 ## Workshop tools & safety equipment (TOOLS)
@@ -1085,17 +1085,21 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Location:** -
 - **Price source:** Smooth-On shop, 24 oz unit (search snapshot) (checked 2026-12-17)
 
-### FAB-004 - Filler primer + body filler
+### FAB-004 - Filler primer, 12 oz spray cans (+ spot putty)
 
 - **Purpose:** Surface preparation before paint.
 - **How it works:** Spray filler primer, spot putty, wet-sanding.
 - **Location:** -
+- **Specifications:** Count: 10 cans = 2.23 m2 x 3 coats x 1.3 overspray / 0.93 m2 per can (ENGINEERING_CALCS 8b); Coverage: ~10-12 sq ft per can per coat (retail listings)
+- **Price source:** Estimate ~$9-10 per can incl. a share of spot putty; coverage from retail listings (RESEARCH_LOG) (checked 2026-12-17)
 
-### FAB-005 - Paint system (metallic base, candy red, gold, 1K clear)
+### FAB-005 - Paint system, 12 oz spray cans (gloss black, metallic silver, candy red, gold, 1K clear, matte black)
 
 - **Purpose:** Movie-style metallic red/gold finish.
 - **How it works:** Metallic silver base, candy red mid-coat, gold for faceplate/arms, 1K (non-isocyanate) gloss clear. No 2K isocyanate clear at home (SAFETY.md section 10, ADR 013); if a 2K finish is wanted, have it sprayed in a professional booth.
 - **Location:** -
+- **Specifications:** Count: 38 cans: black 7, silver 7, candy red 9, gold 1, 1K clear 10, inner matte black 4 (ENGINEERING_CALCS 8b); Clear: 1K only (SAFETY.md section 10, ADR 013)
+- **Price source:** Average estimate: plain colours ~$8-10, candy red (e.g. Dupli-Color Metalcast MC200, 11 oz) $12.99-16.04 at retailers (search snapshot) (checked 2026-12-17)
 
 ### FAB-006 - Abrasives & adhesives (sandpaper, epoxy, CA, contact cement)
 
