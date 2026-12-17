@@ -44,7 +44,7 @@ CMP-005,"CAN transceiver boards (SN65HVD230, 3.3 V)",COMPUTE,5,8,40.0,estimate,,
 CMP-006,Body harness (CAN twisted pair + 5 V trunk),COMPUTE,1,20,20.0,estimate,,Built from PWR-010 + HDW-003 + HDW-004,,planned,S24,"Spine to helmet, shoulders to forearms, chest"
 HUD-001,XREAL One AR glasses,HUD,1,499,499.0,listing,2026-12-17,XREAL store / Micro Center,https://us.shop.xreal.com/,planned,S33,Worn on the face inside the helmet
 HUD-002,DisplayPort-to-HDMI adapter (passive DP++),HUD,1,12,12.0,estimate,,Generic,,planned,S32,"Back module, Jetson DP port"
-HUD-003,XREAL Adapter (HDMI to glasses),HUD,1,49,49.0,listing,2026-12-17,XREAL,https://us.shop.xreal.com/,planned,S32,Back module
+HUD-003,Powered HDMI-to-USB-C (DP Alt) adapter for the glasses,HUD,1,49,49.0,estimate,2026-12-17,XREAL accessory or third-party listing that names the One series,https://tutorials.xreal.com/docs/glasses/one-series/first-use/connect-device,planned,S32,Back module
 HUD-004,HUD glasses mount & cable guide,HUD,1,0,0.0,fabricated,,Printed in-house,,planned,S10 S33,Inside helmet brow
 HLM-001,Front camera - Arducam IMX219 USB (UVC),HELMET,1,46,46.0,estimate,,Arducam,https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/,planned,S33,"Helmet forehead, behind a small window"
 HLM-002,Thermal camera - Adafruit MLX90640 (55 deg),HELMET,1,74.95,74.95,listing,2026-12-17,Adafruit,https://www.adafruit.com/product/4407,planned,S33,"Helmet forehead, beside HLM-001"

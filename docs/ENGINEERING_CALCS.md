@@ -49,7 +49,7 @@ Capacity: 20.0 V x 5.0 A = 100 W -> peak utilisation 57%. Feeds the fused distri
 | CMP-004 Body node MCUs - ESP32-S3-DevKitC-1-N8R8 | 4 | 0.40 | 0.80 | 1.60 | 3.20 |
 | CMP-005 CAN transceiver boards (SN65HVD230, 3.3 V) | 5 | 0.03 | 0.10 | 0.15 | 0.50 |
 | HUD-001 XREAL One AR glasses | 1 | 2.00 | 3.00 | 2.00 | 3.00 |
-| HUD-003 XREAL Adapter (HDMI to glasses) | 1 | 0.80 | 1.50 | 0.80 | 1.50 |
+| HUD-003 Powered HDMI-to-USB-C (DP Alt) adapter for the glasses | 1 | 0.80 | 1.50 | 0.80 | 1.50 |
 | HLM-002 Thermal camera - Adafruit MLX90640 (55 deg) | 1 | 0.12 | 0.15 | 0.12 | 0.15 |
 | SEN-001 External environment sensor - Adafruit BME688 | 1 | 0.02 | 0.06 | 0.02 | 0.06 |
 | SEN-002 Internal climate sensor - Adafruit BME688 | 1 | 0.02 | 0.06 | 0.02 | 0.06 |

@@ -27,7 +27,7 @@
 | Shipping allowance (8% assumption - no carrier quotes yet) | $332.38 |
 | **Planning budget incl. shipping** | **$4,487.18** |
 
-Of the total, $2,271.80 is backed by a real listing seen during research and $1,883.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,222.80 is backed by a real listing seen during research and $1,932.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -100,7 +100,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 |---|---|---:|---:|---:|---|---|---|---|---|
 | <a id="hud-001"></a>**HUD-001** | XREAL One AR glasses | 1 | $499.00 | $499.00 | listing | XREAL store / Micro Center - [link](https://us.shop.xreal.com/) | planned | [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-HUD-001) |
 | <a id="hud-002"></a>**HUD-002** | DisplayPort-to-HDMI adapter (passive DP++) | 1 | $12.00 | $12.00 | estimate | Generic - search: *DisplayPort to HDMI adapter 4K passive* | planned | [S32](ASSEMBLY_MANUAL.md#s32) | [view](../index.html#c-HUD-002) |
-| <a id="hud-003"></a>**HUD-003** | XREAL Adapter (HDMI to glasses) | 1 | $49.00 | $49.00 | listing | XREAL - [link](https://us.shop.xreal.com/) | planned | [S32](ASSEMBLY_MANUAL.md#s32) | [view](../index.html#c-HUD-003) |
+| <a id="hud-003"></a>**HUD-003** | Powered HDMI-to-USB-C (DP Alt) adapter for the glasses | 1 | $49.00 | $49.00 | estimate | XREAL accessory or third-party listing that names the One series - [link](https://tutorials.xreal.com/docs/glasses/one-series/first-use/connect-device) | planned | [S32](ASSEMBLY_MANUAL.md#s32) | [view](../index.html#c-HUD-003) |
 | <a id="hud-004"></a>**HUD-004** | HUD glasses mount & cable guide | 1 | $0.00 | $0.00 | fabricated | Printed in-house - - | planned | [S10](ASSEMBLY_MANUAL.md#s10), [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-HUD-004) |
 
 ## Helmet electronics (HELMET)
@@ -645,17 +645,17 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Support: 1080p60 minimum
 - **Connects to:** [CMP-001](#cmp-001), [HUD-003](#hud-003)
 
-### HUD-003 - XREAL Adapter (HDMI to glasses)
+### HUD-003 - Powered HDMI-to-USB-C (DP Alt) adapter for the glasses
 
-- **Purpose:** Takes HDMI video and outputs USB-C DisplayPort to the glasses, powering them from its own USB-C input.
-- **How it works:** Active HDMI-to-USB-C DP converter made for XREAL glasses; its power input is fed from the L5 rail.
+- **Purpose:** Takes HDMI video and outputs USB-C DisplayPort to the glasses, powering them from its own 5 V input (the XREAL One has no battery).
+- **How it works:** One-way active HDMI-to-USB-C (DP Alt Mode) converter with a separate USB-C power input, fed from the L5 rail. XREAL's own guidance: HDMI-only sources need an HDMI-to-USB-C adapter with HDMI in, USB-C (DP) out and a power input. Needed because the Jetson dev kit has no video over USB-C (NVIDIA).
 - **Location:** Back module
-- **Specifications:** In: HDMI + USB-C power; Out: USB-C DisplayPort to glasses
+- **Specifications:** In: HDMI + USB-C 5 V power (>= 5 V 1 A per XREAL); Out: USB-C DisplayPort Alt Mode to glasses; Direction: One-way HDMI -> USB-C only
 - **Electrical:** rail L5, 0.8 W avg / 1.5 W peak per unit (estimate unless stated)
-- **Price source:** Older article price ($49); verify current XREAL accessory (checked 2026-12-17)
-- **Alternatives:** Generic HDMI to USB-C (DP Alt) converter (Must be one-way HDMI->USB-C with power input; compatibility varies.)
+- **Price source:** Estimate: XREAL-branded and third-party adapters sell around this price; no current listing confirmed for the One series (checked 2026-12-17)
+- **Alternatives:** XREAL-branded adapter (Preferred if currently sold and listed as One-compatible.); Custom carrier with DP mux on the DP1 lanes (NVIDIA staff say Orin modules do not support DP Alt Mode on USB-C; a mux design is unproven. Not for this build.)
 - **Connects to:** [HUD-002](#hud-002), [HUD-001](#hud-001), [PWR-007](#pwr-007)
-- **Verify before buying:** Confirm it is still sold and works with the One series.
+- **Verify before buying:** Buy one that explicitly lists XREAL One and has a power input; bench test S32 (no power = no signal, per listings). Check audio routes if HUD audio is wanted.
 
 ### HUD-004 - HUD glasses mount & cable guide
 

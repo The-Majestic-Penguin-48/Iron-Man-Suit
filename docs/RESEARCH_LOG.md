@@ -16,7 +16,7 @@ Nothing here was bought or measured yet.
 | Jetson display out | DisplayPort on the dev kit, no USB-C video | Verified (dev kit spec) | NVIDIA dev kit page |
 | Jetson mass ~174 g | used in the mass budget | Reported (forum; may be module-only) | weigh on arrival (S22) |
 | XREAL One | $499 US, ~84 g, USB-C DP-alt input | Reported (reviews) | TechRadar / Tom's Hardware reviews; [XREAL store](https://us.shop.xreal.com/) |
-| XREAL Adapter (HDMI → glasses) | ~$49, needed because the Jetson has no USB-C video | Reported (older article) — **must verify availability and One compatibility** | XREAL store; bench test S32 |
+| HDMI → glasses adapter (HUD-003) | Jetson dev kit has no video over USB-C (DisplayPort only); HDMI-only sources need a one-way HDMI→USB-C adapter **with a power input** (the One has no battery) | Verified (NVIDIA user guide; XREAL connection guide). Specific One-compatible product and price still **unverified** | [NVIDIA hardware layout](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html); [XREAL: connect devices](https://tutorials.xreal.com/docs/glasses/one-series/first-use/connect-device); [NVIDIA forum on DP Alt Mode](https://forums.developer.nvidia.com/t/usb-type-c-display-output-support-on-custom-carrier-board-jetson-orin-nano/373862) |
 | Anker 737 Power Bank (PowerCore 24K) | 86.4 Wh, $109.99, USB-C PD up to 140 W | Verified (listing) | [anker.com A1289](https://www.anker.com/products/a1289) |
 | Anker 737 dimensions / mass | 155.7 × 54.6 × 49.5 mm, 630 g (storefront); 155.8 × 54.5 × 48.8 mm, 607 g (Anker service page). Back-frame cradles cover both with 0.8 mm per side | Verified (two Anker pages disagree by ~1 mm / 23 g) | [anker.com A1289](https://www.anker.com/products/a1289); [Anker service page](https://service.anker.com/product-description/a085g000004xGWmAAM) |
 | 15 V fixed PDO on the Anker 737 | needed for Bank A | **Unverified** — bench test S18 | — |
@@ -73,7 +73,7 @@ Nothing here was bought or measured yet.
 
 ## 4. Open questions
 
-1. Does the XREAL Adapter still ship, and does it drive the XREAL One from a DP→HDMI source? (S32)
+1. Which powered HDMI→USB-C adapter reliably drives the XREAL One from the Jetson's DP→HDMI chain (and does audio follow)? (S32)
 2. Does the Anker 737 offer a fixed 15 V PDO under 20–25 W load without renegotiation glitches? (S18)
 3. Real helmet CO2 with fans + mouth grille, at rest and standing. (S38)
 4. Speech recognition accuracy inside the helmet with fans at 60 %. (S40)

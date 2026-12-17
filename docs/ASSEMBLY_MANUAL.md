@@ -922,7 +922,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Complete first:** [S22](#s22)
 
-**Installs:** [HUD-002](BOM.md#hud-002) DisplayPort-to-HDMI adapter (passive DP++), [HUD-003](BOM.md#hud-003) XREAL Adapter (HDMI to glasses)
+**Installs:** [HUD-002](BOM.md#hud-002) DisplayPort-to-HDMI adapter (passive DP++), [HUD-003](BOM.md#hud-003) Powered HDMI-to-USB-C (DP Alt) adapter for the glasses
 
 **Also uses:** [HUD-001](BOM.md#hud-001), [CMP-001](BOM.md#cmp-001)
 

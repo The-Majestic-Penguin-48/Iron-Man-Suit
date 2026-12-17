@@ -100,7 +100,7 @@ Prices move: re-check before buying (BOM `price_checked` column).
 
 | # | Risk | L | I | Mitigation | Owner/step |
 |---|---|---|---|---|---|
-| K1 | HUD chain (Jetson DP → HDMI → XREAL Adapter → One) doesn't work or the adapter is unavailable | M | H | bench test S32 **before** buying the rest of HUD; fallback: USB-C DP-alt glasses on a USB-C DP source, or a small HDMI viewfinder | S32 |
+| K1 | HUD chain (Jetson DP → HDMI → powered HDMI→USB-C adapter → One) doesn't work or the adapter is unavailable | M | H | bench test S32 **before** buying the rest of HUD; fallback: USB-C DP-alt glasses on a USB-C DP source, or a small HDMI viewfinder | S32 |
 | K2 | Power bank won't hold 15 V PD under Jetson load | L | H | test S18 with meter; alternative bank on the list | S18 |
 | K3 | Helmet CO2 too high even at rest | M | H | mouth grille, bigger fans, keep faceplate open; feature disabled if gate G5 fails | S38 |
 | K4 | Heat limits sessions below 30 min | H | M | PCM vest, vents, breaks; accept shorter sessions | S47 |
