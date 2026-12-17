@@ -13,7 +13,7 @@ Per-component purchase/install status: `data/status.json` (edit from the 3D mode
 | Assembly manual | ✅ | 48 steps, 14 phases, 5 diagrams |
 | Engineering calculations | ✅ | power, mass, torque, CO2, thermal, voltage drop, CAN load |
 | Safety requirements | ✅ | SAFETY.md with thresholds and test gates G0–G8 |
-| JARVIS software | ✅ simulation | 60 tests pass; runs `--sim`; not yet on a Jetson |
+| JARVIS software | ✅ simulation | 71 tests pass; runs `--sim`; not yet on a Jetson |
 | Firmware | ✅ compiles | hub + 4 nodes build for ESP32-S3; not yet on hardware |
 | CI | ✅ | data build, generated-file check, tests, firmware build, host logic tests |
 | Functional-part CAD | ✅ first pass | 8 OpenSCAD files / 26 STLs: faceplate hinge set, fan mounts, reactor, palm bezel, umbilical clamp, back frame, HUD limiter, eye-LED channels, shoulder pod. Not yet printed; Jetson hole pattern unverified |
@@ -46,8 +46,21 @@ then update `tools/build.py` constants or `data/components.json` and rebuild.
 
 ## Changelog
 
-- **0.1.0+ (2026-12-17)** — CAD for the back module frame, HUD limiter, eye-LED baffles and shoulder
-  pods; shoulder-pod torque limit lowered from 25 % to 12 % (stall threshold 8 %) after the pinch
-  calculation (ENGINEERING_CALCS §3); test procedures for gates G2–G8.
+- **0.1.0+ (2026-12-17, overnight)**
+  - CAD: back-module frame, HUD limiter, eye-LED baffle channels, decorative shoulder pod; all
+    parts re-rendered in CI with warnings as errors.
+  - Fixes found by checking sources and cross-checking documents: fan airflow (8.9 m³/h for the PWM
+    model, not 8.2); servo variant (ST3215-**7.4V**, not the 12 V model on the same page); servo
+    adapter wiring (TX→TX, RX→RX per Waveshare); HUD adapter (must be a *powered* HDMI→USB-C);
+    paint (1K clear only, as SAFETY.md already required); eye LEDs (2×5 px, hard 25 % cap in
+    firmware); shoulder-pod torque limit 25 % → 12 % after the pinch calculation.
+  - Verified against manufacturer/distributor pages: Anker 737 PDOs (15 V 3 A) and dimensions,
+    Jetson size, XREAL One specs, SCD-41, MAX98357A, FSR, 74AHCT125, SN65HVD230, D36V50F6,
+    Arducam B0196, XTC-3D, NF-A4x10 5V PWM.
+  - JARVIS: guided "preflight" checklist with a live E-stop test; fixed a duplicated dashboard
+    block and the "run diagnostics" intent. 71 tests.
+  - Manual: time estimates per step (~336 h hands-on, ~237 h printing), scan validation, fit bands,
+    stronger S18 battery test. Budget tables and schedule in the docs are now generated and the
+    SAFETY.md threshold table is checked against config and firmware by tests.
 - **0.1.0 (2026-12-17)** — first complete engineering package: data model, 3D viewer, BOM, manual,
   calculations, diagrams, JARVIS (simulation), firmware (compiles), safety document, CI.
