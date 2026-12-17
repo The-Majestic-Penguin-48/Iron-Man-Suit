@@ -11,11 +11,14 @@ Nothing here was bought or measured yet.
 |---|---|---|---|
 | Jetson Orin Nano Super Dev Kit | $249 | Verified (price) | NVIDIA announcement / [SparkFun listing](https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html) |
 | Jetson power input | DC barrel jack 9–20 V; USB-C port is data only (cannot power the kit) | Reported (NVIDIA developer forum answers) | NVIDIA developer forums |
+| Jetson dev kit size | 100 × 79 × 21 mm overall | Verified (NVIDIA user guide) | [NVIDIA hardware layout](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html) |
+| Jetson dev kit mounting holes | not given in the user guide; in the carrier board design files. CAD uses the older Jetson Nano kit's 86 × 58 mm pattern, slotted ±3 mm | **Unverified assumption** — measure before printing `back_plate_upper` | [NVIDIA forum: carrier mechanics](https://forums.developer.nvidia.com/t/jetson-orin-nano-carrier-mechanics/339279) |
 | Jetson display out | DisplayPort on the dev kit, no USB-C video | Verified (dev kit spec) | NVIDIA dev kit page |
 | Jetson mass ~174 g | used in the mass budget | Reported (forum; may be module-only) | weigh on arrival (S22) |
 | XREAL One | $499 US, ~84 g, USB-C DP-alt input | Reported (reviews) | TechRadar / Tom's Hardware reviews; [XREAL store](https://us.shop.xreal.com/) |
 | XREAL Adapter (HDMI → glasses) | ~$49, needed because the Jetson has no USB-C video | Reported (older article) — **must verify availability and One compatibility** | XREAL store; bench test S32 |
 | Anker 737 Power Bank (PowerCore 24K) | 86.4 Wh, $109.99, USB-C PD up to 140 W | Verified (listing) | [anker.com A1289](https://www.anker.com/products/a1289) |
+| Anker 737 dimensions / mass | 155.7 × 54.6 × 49.5 mm, 630 g (storefront); 155.8 × 54.5 × 48.8 mm, 607 g (Anker service page). Back-frame cradles cover both with 0.8 mm per side | Verified (two Anker pages disagree by ~1 mm / 23 g) | [anker.com A1289](https://www.anker.com/products/a1289); [Anker service page](https://service.anker.com/product-description/a085g000004xGWmAAM) |
 | 15 V fixed PDO on the Anker 737 | needed for Bank A | **Unverified** — bench test S18 | — |
 | Adafruit HUSB238 PD trigger | $5.95, selectable 5–20 V | Verified | [adafruit.com/product/5807](https://www.adafruit.com/product/5807) |
 | Pololu D36V50F5 | $39.95, 5 V 5.5 A buck, EN pin | Verified | [pololu.com/product/4091](https://www.pololu.com/product/4091) |
