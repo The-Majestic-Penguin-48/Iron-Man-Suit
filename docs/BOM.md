@@ -152,7 +152,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="act-001"></a>**ACT-001** | Faceplate servos - Feetech STS3215 (serial bus) | 2 | $20.00 | $40.00 | listing | Waveshare / Seeed / DFRobot - [link](https://www.waveshare.com/st3215-servo.htm) | planned | [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-001) |
 | <a id="act-002"></a>**ACT-002** | Bus servo driver - Waveshare Bus Servo Adapter (A) | 2 | $4.99 | $9.98 | listing | Waveshare - [link](https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm) | planned | [S35](ASSEMBLY_MANUAL.md#s35) | [view](../index.html#c-ACT-002) |
 | <a id="act-003"></a>**ACT-003** | Shoulder pod servos - Feetech STS3215 | 2 | $20.00 | $40.00 | listing | Waveshare / Seeed - [link](https://www.waveshare.com/st3215-servo.htm) | planned | [S37](ASSEMBLY_MANUAL.md#s37) | [view](../index.html#c-ACT-003) |
-| <a id="act-004"></a>**ACT-004** | Faceplate manual release lever | 1 | $0.00 | $0.00 | fabricated | Printed in-house + HDW-001 - - | planned | [S10](ASSEMBLY_MANUAL.md#s10), [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-004) |
+| <a id="act-004"></a>**ACT-004** | Faceplate manual release lever + open detent | 1 | $0.00 | $0.00 | fabricated | Printed in-house + HDW-001 - - | planned | [S10](ASSEMBLY_MANUAL.md#s10), [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-004) |
 | <a id="act-005"></a>**ACT-005** | Faceplate hinge set (shoulder bolts + 623ZZ bearings) | 1 | $10.00 | $10.00 | estimate | Generic bearing / fastener suppliers - search: *623ZZ bearing 3x10x4; M3 shoulder bolt* | planned | [S36](ASSEMBLY_MANUAL.md#s36) | [view](../index.html#c-ACT-005) |
 
 ## Cooling & ventilation (COOLING)
@@ -598,7 +598,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 ### CMP-004 - Body node MCUs - ESP32-S3-DevKitC-1-N8R8
 
 - **Purpose:** Local controllers: each node drives the LEDs, sensors and servos in its body zone and talks to the hub over CAN.
-- **How it works:** Same board as the hub, running firmware/node with a role set at boot (HELMET, CHEST, ARM_L, ARM_R). Nodes fail safe: lights dim and servos hold/limp if the bus goes silent for 500 ms.
+- **How it works:** Same board as the hub, running firmware/node with a role set at boot (HELMET, CHEST, ARM_L, ARM_R). Nodes fail safe on their own: if the bus goes silent for 500 ms the helmet node opens the faceplate and holds it open, and all nodes dim their lights.
 - **Location:** Helmet, chest, left forearm, right forearm
 - **Specifications:** Roles: HELMET, CHEST, ARM_L, ARM_R
 - **Electrical:** rail L5, 0.4 W avg / 0.8 W peak per unit (estimate unless stated)
@@ -911,13 +911,13 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Price source:** Seeed datasheet price (checked 2026-12-17)
 - **Connects to:** [ACT-002](#act-002), [DEC-001](#dec-001), [ARM-020](#arm-020)
 
-### ACT-004 - Faceplate manual release lever
+### ACT-004 - Faceplate manual release lever + open detent
 
 - **Purpose:** Mechanical override: anyone can open the faceplate with no power, no software.
-- **How it works:** Printed lever pulls a spring pin that decouples the faceplate from the servo horn (dog clutch), after which the faceplate lifts freely by hand.
+- **How it works:** Printed lever pulls a spring pin that decouples the faceplate from the servo horn (dog clutch), after which the faceplate lifts freely by hand. A magnetic detent holds the faceplate in the OPEN position with no power, because at 75 deg its centre of gravity is still in front of the hinge and gravity would otherwise close it.
 - **Location:** Right jaw, outside, recessed
-- **Specifications:** Operation: One hand, < 2 s, gloved
-- **Materials:** PETG, compression spring, 3 mm steel pin
+- **Specifications:** Operation: One hand, < 2 s, gloved; Open detent: Holds open unpowered; gravity torque at 75 deg ~0.03 N*m (calc), detent sized >= 3x
+- **Materials:** PETG, compression spring, 3 mm steel pin, 2 x 10x3 mm magnets
 - **Connects to:** [ARM-002](#arm-002), [ACT-001](#act-001), [ACT-005](#act-005)
 
 ### ACT-005 - Faceplate hinge set (shoulder bolts + 623ZZ bearings)

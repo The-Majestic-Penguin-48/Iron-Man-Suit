@@ -277,7 +277,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Complete first:** [S05](#s05)
 
-**Installs:** [STR-004](BOM.md#str-004) Back module frame, [HUD-004](BOM.md#hud-004) HUD glasses mount & cable guide, [DEC-001](BOM.md#dec-001) Shoulder 'micro-missile' pods (decorative, sealed), [DEC-002](BOM.md#dec-002) Forearm 'laser' emitter housings (LED light-bar only), [DEC-004](BOM.md#dec-004) Back flaps (static 'flight' flaps), [ACT-004](BOM.md#act-004) Faceplate manual release lever
+**Installs:** [STR-004](BOM.md#str-004) Back module frame, [HUD-004](BOM.md#hud-004) HUD glasses mount & cable guide, [DEC-001](BOM.md#dec-001) Shoulder 'micro-missile' pods (decorative, sealed), [DEC-002](BOM.md#dec-002) Forearm 'laser' emitter housings (LED light-bar only), [DEC-004](BOM.md#dec-004) Back flaps (static 'flight' flaps), [ACT-004](BOM.md#act-004) Faceplate manual release lever + open detent
 
 **Also uses:** [FAB-002](BOM.md#fab-002), [FAB-001](BOM.md#fab-001), [HDW-002](BOM.md#hdw-002)
 
@@ -1028,7 +1028,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 2. Write EEPROM limits: angle window matching the mechanism, max speed, torque limit (start at 25%).
 3. Measure the force at a 100 mm lever with the force gauge at the chosen torque limit; record it.
 4. Verify stall detection: block the horn by hand - firmware must stop and reverse within 200 ms.
-5. Verify the bus-silence failsafe: stop CAN traffic - servos go limp (torque off) within 500 ms.
+5. Verify the bus-silence failsafe: stop CAN traffic - the helmet node must drive the faceplate OPEN and hold it there within 1 s.
 
 ![D-FACEPLATE](diagrams/faceplate.svg)
 
@@ -1046,7 +1046,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Complete first:** [S35](#s35), [S33](#s33)
 
-**Installs:** [ACT-001](BOM.md#act-001) Faceplate servos - Feetech STS3215 (serial bus), [ACT-005](BOM.md#act-005) Faceplate hinge set (shoulder bolts + 623ZZ bearings), [ACT-004](BOM.md#act-004) Faceplate manual release lever, [ARM-002](BOM.md#arm-002) Faceplate
+**Installs:** [ACT-001](BOM.md#act-001) Faceplate servos - Feetech STS3215 (serial bus), [ACT-005](BOM.md#act-005) Faceplate hinge set (shoulder bolts + 623ZZ bearings), [ACT-004](BOM.md#act-004) Faceplate manual release lever + open detent, [ARM-002](BOM.md#arm-002) Faceplate
 
 **Also uses:** [HLM-005](BOM.md#hlm-005), [SEN-007](BOM.md#sen-007), [CLG-002](BOM.md#clg-002)
 
@@ -1058,9 +1058,10 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 1. Press 623ZZ bearings into the hinge bosses, fit shoulder bolts, couple the servo horns via the dog clutch.
 2. Test the manual release (ACT-004): one pull, faceplate swings free, by hand, with the power off.
-3. Test on a mannequin head (not a person): open by voice/command, close only while HLM-005 is held, stop when released.
-4. Test auto-open triggers: fan unplugged, CO2 simulated high, bus lost, low battery -> faceplate opens.
-5. Record in test log T-FACE-1.
+3. Test the open detent: with the faceplate open, press the E-stop (servo power cut) - the faceplate must stay open.
+4. Test on a mannequin head (not a person): open by voice/command, close only while HLM-005 is held, stop when released.
+5. Test auto-open triggers: fan unplugged, CO2 simulated high, bus lost, low battery -> faceplate opens.
+6. Record in test log T-FACE-1.
 
 ![D-FACEPLATE](diagrams/faceplate.svg)
 
