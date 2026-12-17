@@ -154,6 +154,8 @@ Design target: measured closing force <= 15 N with the force gauge (S35), plus s
 
 **Open detent (ACT-004).** Gravity torque at 75 deg open: m g r cos(75) = 0.029 N*m. Detent holding torque must be >= 3x that (0.086 N*m) and <= half of what both servos deliver at the 20 % stall-detect load (0.310 N*m), so closing from the detent never trips stall detection. With the magnet at r = 22 mm this is a pull-off force of **3.9-14.1 N**. Set it with the printed gap in `detent_block` (cad/) and measure with the force gauge in S36.
 
+**Shoulder pod (DEC-001, ACT-003).** Solid PLA+ block 70 x 70 x 30 mm, 1.2 mm walls, 15 % infill, + 15 g lighting: m ~ **65 g** (estimate; weigh the print). Lifting torque at the 41 mm CG: 0.026 N*m; one servo at the pod torque limit of 12 % (firmware/src/chest.cpp, stall threshold 8 %) gives 0.186 N*m, safety factor 7.1x. Pinch force between pod and pauldron: **2.4 N** at the front edge (76 mm) but **7 N** 25 mm from the pivot, because force rises as the lever shortens. So the pauldron must enclose the zone within 25 mm of the pivot (no finger access there), and T-POD-1 measures the force at the edge; the pod needs only 2 % of stall torque to hold up, so the limit can go lower still if friction allows.
+
 ## 4. Helmet ventilation and CO2
 
 Fan flow: NF-A4x10 5V nominal free-air ~8.2 m3/h (commonly listed value; verify), derated x0.5 for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **8.2 m3/h = 137 L/min**. Helmet air volume ~4.0 L -> air exchanged every 1.8 s.

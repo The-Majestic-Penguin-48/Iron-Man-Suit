@@ -84,9 +84,9 @@ take the hip belt (STR-003).
 
 A **solid** block with closed relief rings on its face: no bores, no openings, no springs, nothing that
 can be launched (SAFETY.md §11). It pivots on the same M3 axle + 623ZZ hardware as the faceplate and is
-lifted ~35° by an STS3215 at 25 % torque through a faceplate-style `horn_adapter` on the pivot axis.
+lifted ~35° by an STS3215 at a 12 % torque limit (`firmware/src/chest.cpp`) through a faceplate-style `horn_adapter` on the pivot axis.
 The rear ears start 2 mm above the pod's underside so their corners clear the base when raised. The
-pod/pauldron gap is a pinch point like the faceplate: the same torque limit and stall detection apply,
+pod/pauldron gap is a pinch point like the faceplate: torque limit and stall detection apply (stall threshold 8 %, below the limit),
 and T-POD-1 checks it with the force gauge.
 
 ## Design issues found while modelling (actions)

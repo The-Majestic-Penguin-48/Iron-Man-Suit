@@ -17,8 +17,11 @@ const uint8_t node::SELF = CHEST;
 static const uint8_t POD_L = 3, POD_R = 4;
 static Calib cal("pods", POD_L, POD_R);      // "closed" = stowed down, "open" = up
 static LineReader console;
-static const uint16_t POD_TORQUE_PERMILLE = 250;
-static const int POD_STALL_PERMILLE = 200;
+// The pods need only ~2 % of stall torque to lift (docs/ENGINEERING_CALCS.md section 3, which reads these
+// two values from this file). 12 % keeps a >5x margin and halves the pinch force near the pivot;
+// the stall threshold must stay below the torque limit or load-based stall detection can never fire.
+static const uint16_t POD_TORQUE_PERMILLE = 120;
+static const int POD_STALL_PERMILLE = 80;
 static sts::Bus servos(Serial1);
 static uint8_t podState = 0;          // 0 down, 1 up, 2 moving, 3 stalled
 static uint8_t podTarget = 0;         // 0 down, 1 up

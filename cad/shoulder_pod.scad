@@ -4,7 +4,7 @@
 // closed face: there are no bores, no openings, no springs, no stored energy and nothing that can be
 // launched. The LED "tips" are a light ring behind a solid diffuser. Do not modify it to open the tubes.
 //
-// Motion: the STS3215 lifts the pod about 35 deg about a pivot at its rear edge, at 25 % torque limit
+// Motion: the STS3215 lifts the pod about 35 deg about a pivot at its rear edge, at a 12 % torque limit
 // (firmware). The pivot uses the same M3 axle + 623ZZ hardware as the faceplate hinge.
 include <lib/common.scad>
 

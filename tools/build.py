@@ -13,7 +13,7 @@ Single build for the whole engineering system.
 
 Run:  python3 tools/build.py          (exit code 1 if validation fails)
 """
-import csv, html, json, math, os, sys
+import csv, html, json, math, os, re, sys
 from collections import defaultdict, OrderedDict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -668,6 +668,31 @@ md.append(f"**Open detent (ACT-004).** Gravity torque at {OPEN_DEG} deg open: m 
           f"With the magnet at r = {DETENT_R*1000:.0f} mm this is a pull-off force of **{tau_det_min/DETENT_R:.1f}-{tau_det_max/DETENT_R:.1f} N**. "
           f"Set it with the printed gap in `detent_block` (cad/) and measure with the force gauge in S36.\n")
 calc["detent"] = dict(tau_g=tau_g75, lo=tau_det_min, hi=tau_det_max, f_lo=tau_det_min / DETENT_R, f_hi=tau_det_max / DETENT_R)
+# shoulder pod (DEC-001 / ACT-003, cad/shoulder_pod.scad): one servo per pod, same torque limit
+POD_DIM = (0.070, 0.070, 0.030)                    # m (CAD)
+POD_WALL, POD_INFILL, PLA_RHO = 0.0012, 0.15, 1240 # m, fraction, kg/m3 (PLA ~1.24 g/cm3)
+pod_vol = POD_DIM[0] * POD_DIM[1] * POD_DIM[2]
+pod_area = 2 * (POD_DIM[0] * POD_DIM[1] + POD_DIM[0] * POD_DIM[2] + POD_DIM[1] * POD_DIM[2])
+pod_mass = (pod_area * POD_WALL + (pod_vol - pod_area * POD_WALL) * POD_INFILL) * PLA_RHO + 0.015  # +15 g LEDs/diffuser
+POD_CG = 0.041                                     # m, pivot to CG (35 mm + 6 mm ear offset, CAD)
+pod_tau = pod_mass * 9.81 * POD_CG
+_chest = open(os.path.join(ROOT, "firmware", "src", "chest.cpp")).read()
+POD_LIMIT = int(re.search(r"POD_TORQUE_PERMILLE = (\d+)", _chest).group(1)) / 1000
+POD_STALL = int(re.search(r"POD_STALL_PERMILLE = (\d+)", _chest).group(1)) / 1000
+assert POD_STALL < POD_LIMIT, "pod stall threshold must be below the torque limit"
+pod_lim = stall_6 * POD_LIMIT * 0.0980665
+pod_sf = pod_lim / pod_tau
+pod_edge = pod_lim / 0.076                         # force at the pod's front edge (76 mm lever)
+pod_25 = pod_lim / 0.025                           # force 25 mm from the pivot
+calc["pod"] = dict(mass_g=pod_mass * 1000, tau=pod_tau, sf=pod_sf, f_edge=pod_edge, f_25=pod_25, limit=POD_LIMIT)
+md.append(f"**Shoulder pod (DEC-001, ACT-003).** Solid PLA+ block {POD_DIM[0]*1000:.0f} x {POD_DIM[1]*1000:.0f} x {POD_DIM[2]*1000:.0f} mm, "
+          f"{POD_WALL*1000:.1f} mm walls, {POD_INFILL*100:.0f} % infill, + 15 g lighting: m ~ **{pod_mass*1000:.0f} g** (estimate; weigh the print). "
+          f"Lifting torque at the {POD_CG*1000:.0f} mm CG: {pod_tau:.3f} N*m; one servo at the pod torque limit of {POD_LIMIT*100:.0f} % "
+          f"(firmware/src/chest.cpp, stall threshold {POD_STALL*100:.0f} %) gives {pod_lim:.3f} N*m, "
+          f"safety factor {pod_sf:.1f}x. Pinch force between pod and pauldron: **{pod_edge:.1f} N** at the front edge (76 mm) but "
+          f"**{pod_25:.0f} N** 25 mm from the pivot, because force rises as the lever shortens. So the pauldron must enclose the zone within 25 mm "
+          f"of the pivot (no finger access there), and T-POD-1 measures the force at the edge; "
+          f"the pod needs only {pod_tau/(stall_6*0.0980665)*100:.0f} % of stall torque to hold up, so the limit can go lower still if friction allows.\n")
 md.append("## 4. Helmet ventilation and CO2\n")
 md.append(f"Fan flow: NF-A4x10 5V nominal free-air ~{FAN_NOMINAL_M3H} m3/h (commonly listed value; verify), derated x{SYSTEM_DERATE} for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **{CO['Q_m3h']:.1f} m3/h = {CO['Q_lpm']:.0f} L/min**. Helmet air volume ~{CO['vol']} L -> air exchanged every {CO['exch_s']:.1f} s.\n")
 md.append("Steady-state CO2 rise with the faceplate closed and fans as the only exchange (well-mixed box model): dC = G / Q, where G is the wearer's CO2 production (typical physiology ranges, estimates).\n")

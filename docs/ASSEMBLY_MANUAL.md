@@ -1026,7 +1026,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Instructions:**
 
 1. Connect one servo at a time to the bus adapter (ACT-002) on the S6 rail; assign IDs: 1 = faceplate L, 2 = faceplate R, 3 = pod L, 4 = pod R.
-2. Write EEPROM limits: angle window matching the mechanism, max speed, torque limit (start at 25%).
+2. Write EEPROM limits: angle window matching the mechanism, max speed, torque limit (faceplate 25 %, pods 12 %; the node firmware also writes these at every move, so EEPROM is the fallback).
 3. Calibrate the end positions: open the helmet node's USB serial console (pio device monitor), type 'torque off', move the mechanism by hand to fully closed, 'cal closed', to fully open (75 deg), 'cal open', then 'torque on' and 'cal show'. Until both ends are stored the node keeps the servos limp and refuses to close.
 4. Measure the force at a 100 mm lever with the force gauge at the chosen torque limit; record it.
 5. Verify stall detection: block the horn by hand - firmware must stop and reverse within 200 ms.
@@ -1090,12 +1090,13 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Instructions:**
 
-1. Mount ACT-003 in each pauldron; attach DEC-001 on a printed arm.
-2. Calibrate on the chest node console the same way as S35: 'torque off', stow → 'cal closed', raise → 'cal open', 'torque on'. Uncalibrated pods never move.
-3. Set angle limits so the pod never swings toward the head.
-4. Test with the arm at all positions: the pod must not hit the helmet or pinch the shoulder.
+1. Print shoulder_pod and shoulder_pod_base (cad/shoulder_pod.scad). Fit the 623ZZ bearings in the pod ears, the M3 axle through the base, and drive the pod through a horn_adapter (cad/faceplate_hinge.scad) on the pivot axis; mount the base and ACT-003 in each pauldron.
+2. Shape the pauldron so it covers the zone within 25 mm of the pivot: pinch force there is ~3x the force at the pod edge (ENGINEERING_CALCS section 3).
+3. Calibrate on the chest node console the same way as S35: 'torque off', stow → 'cal closed', raise → 'cal open', 'torque on'. Uncalibrated pods never move.
+4. Set angle limits so the pod never swings toward the head.
+5. Test with the arm at all positions: the pod must not hit the helmet or pinch the shoulder.
 
-**Expected result:** Pods deploy in ~1 s; no clash at any arm position.
+**Expected result:** Pods deploy in ~1 s; no clash at any arm position; edge force <= 5 N (T-POD-1).
 
 **Safety checks:**
 - Pods are sealed dummies; confirm no openings before painting.

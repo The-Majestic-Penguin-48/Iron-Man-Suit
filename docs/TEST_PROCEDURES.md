@@ -74,6 +74,8 @@ Tester: ______ Witness: ______ Date: ______ **G4 (faceplate part) PASS / FAIL**
 | 2 | Block a pod by hand while raising | stops (`pod_stalled`), no pinch | | |
 | 3 | Bus silence while raised | pods stow | | |
 | 4 | Inspect pods | closed ends, no cavities that could hold anything, no springs | | |
+| 5 | Force gauge at the pod front edge while raising against it | ≤ 5 N (calc 2.4 N at the 12 % limit, ENGINEERING_CALCS §3) | ____ N | |
+| 6 | Try to put a finger between pod and pauldron within 25 mm of the pivot | not possible (pauldron covers it) | | |
 
 ---
 
