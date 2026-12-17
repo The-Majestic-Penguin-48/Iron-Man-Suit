@@ -29,7 +29,7 @@ PWR-001,Battery A - Anker 737 Power Bank (PowerCore 24K),POWER,1,109.99,109.99,l
 PWR-002,Battery B - Anker 737 Power Bank (PowerCore 24K),POWER,1,109.99,109.99,listing,2026-12-17,Anker,https://www.anker.com/products/a1289,planned,S42,"Back module, right cradle"
 PWR-003,USB-C PD trigger - Adafruit HUSB238 breakout,POWER,2,5.95,11.9,listing,2026-12-17,Adafruit (also DigiKey 1528-5807-ND),https://www.adafruit.com/product/5807,planned,S42,"Back module, at each battery"
 PWR-005,5 V 5.5 A buck regulator - Pololu D36V50F5,POWER,2,39.95,79.9,listing,2026-12-17,Pololu (also RobotShop),https://www.pololu.com/product/4091,planned,S19,"Back module, power board"
-PWR-006,6 V 5.5 A buck regulator - Pololu D36V50F6,POWER,1,40,40.0,estimate,,Pololu,https://www.pololu.com/product/4092,planned,S19,"Back module, power board"
+PWR-006,6 V 5.5 A buck regulator - Pololu D36V50F6,POWER,1,39.95,39.95,listing,2026-12-17,Pololu,https://www.pololu.com/product/4092,planned,S19,"Back module, power board"
 PWR-007,Fused distribution board (6-way blade fuse block),POWER,1,15,15.0,estimate,,Generic automotive/marine fuse block,,planned,S19,"Back module, centre"
 PWR-008,"Master power switch (latching, DC rated)",POWER,1,8,8.0,estimate,,Generic,,planned,S20,"Left hip, behind a guard"
 PWR-009,"Emergency stop (latching mushroom, NC contacts)",POWER,1,12,12.0,estimate,,Generic industrial controls,,planned,S20,Front left of belt - reachable by wearer and helper
@@ -46,7 +46,7 @@ HUD-001,XREAL One AR glasses,HUD,1,499,499.0,listing,2026-12-17,XREAL store / Mi
 HUD-002,DisplayPort-to-HDMI adapter (passive DP++),HUD,1,12,12.0,estimate,,Generic,,planned,S32,"Back module, Jetson DP port"
 HUD-003,Powered HDMI-to-USB-C (DP Alt) adapter for the glasses,HUD,1,49,49.0,estimate,2026-12-17,XREAL accessory or third-party listing that names the One series,https://tutorials.xreal.com/docs/glasses/one-series/first-use/connect-device,planned,S32,Back module
 HUD-004,HUD glasses mount & cable guide,HUD,1,0,0.0,fabricated,,Printed in-house,,planned,S10 S33,Inside helmet brow
-HLM-001,Front camera - Arducam IMX219 USB (UVC),HELMET,1,46,46.0,estimate,,Arducam,https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/,planned,S33,"Helmet forehead, behind a small window"
+HLM-001,Front camera - Arducam B0196 IMX219 USB (UVC),HELMET,1,31.56,31.56,listing,2026-12-17,Arducam,https://www.arducam.com/product/b0196arducam-8mp-1080p-usb-camera-module-1-4-cmos-imx219-mini-uvc-usb2-0-webcam-board-with-1-64ft-0-5m-usb-cable-for-windows-linux-android-and-mac-os/,planned,S33,"Helmet forehead, behind a small window"
 HLM-002,Thermal camera - Adafruit MLX90640 (55 deg),HELMET,1,74.95,74.95,listing,2026-12-17,Adafruit,https://www.adafruit.com/product/4407,planned,S33,"Helmet forehead, beside HLM-001"
 HLM-003,"Eye LEDs (SK6812 strip segments, outward-facing)",HELMET,2,0,0.0,owned,,Cut from LGT-002,,planned,S31,"Faceplate, around each eye lens"
 HLM-004,Helmet umbilical with break-away junction,HELMET,1,25,25.0,estimate,,Built from PWR-010/HDW-003 + magnetic pogo connectors,,planned,S34,"Back of helmet, through the neck ring, to the back module"
@@ -55,7 +55,7 @@ SEN-001,External environment sensor - Adafruit BME688,SENSORS,1,19.95,19.95,list
 SEN-002,Internal climate sensor - Adafruit BME688,SENSORS,1,19.95,19.95,listing,2026-12-17,Adafruit,https://www.adafruit.com/product/5046,planned,S26,"Inside chest plate, against the vest"
 SEN-003,9-DoF IMUs - Adafruit BNO085,SENSORS,3,24.95,74.85,listing,2026-12-17,Adafruit / Mouser,https://www.adafruit.com/product/4754,planned,S26 S33,"Helmet crown, left forearm, right forearm"
 SEN-004,Rear proximity sensor - Adafruit VL53L1X ToF,SENSORS,1,14.95,14.95,listing,2026-12-17,Adafruit / Mouser,https://www.adafruit.com/product/3967,planned,S26,"Back plate, lower centre"
-SEN-005,Rear camera - Arducam IMX219 USB (UVC),SENSORS,1,46,46.0,estimate,,Arducam,https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/,planned,S27,"Back plate, upper centre"
+SEN-005,Rear camera - Arducam B0196 IMX219 USB (UVC),SENSORS,1,31.56,31.56,listing,2026-12-17,Arducam,https://www.arducam.com/product/b0196arducam-8mp-1080p-usb-camera-module-1-4-cmos-imx219-mini-uvc-usb2-0-webcam-board-with-1-64ft-0-5m-usb-cable-for-windows-linux-android-and-mac-os/,planned,S27,"Back plate, upper centre"
 SEN-006,Palm pressure sensors - FSR 402,SENSORS,2,8,16.0,estimate,,Adafruit / Interlink distributors,https://www.adafruit.com/product/166,planned,S26,"Palms, under the repulsor bezel"
 SEN-007,Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout,SENSORS,1,49.95,49.95,listing,2026-12-17,Adafruit 5190 via Mouser / DigiKey / The Pi Hut / Core Electronics,https://www.mouser.com/ProductDetail/485-5190,planned,S26 S33,"Inside helmet, near the mouth"
 AUD-001,Mic array - Seeed ReSpeaker XMOS XVF3800 USB 4-Mic,AUDIO,1,49.99,49.99,listing,2026-12-17,Seeed Studio / The Pi Hut,https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/,planned,S28,"Inside helmet, chin"
@@ -87,7 +87,7 @@ HDW-004,JST-GH/PH connector kit + crimp contacts,HARDWARE,1,25,25.0,estimate,,Ge
 HDW-006,ATC blade fuse assortment (2-10 A),HARDWARE,1,8,8.0,estimate,,Generic,,planned,S19,PWR-007
 FAB-001,"PLA+ filament, 1 kg spools",FAB,12,20,240.0,estimate,,Bambu Lab / Polymaker / eSun etc.,,planned,,-
 FAB-002,"PETG (or ASA) filament, 1 kg spools",FAB,2,22,44.0,estimate,,Any major brand,,planned,,-
-FAB-003,Smooth-On XTC-3D print coating,FAB,2,30,60.0,estimate,,Smooth-On distributors,,planned,,-
+FAB-003,Smooth-On XTC-3D print coating,FAB,2,30.91,61.82,listing,2026-12-17,Smooth-On distributors,https://shop.smooth-on.com/xtc-3d,planned,,-
 FAB-004,Filler primer + body filler,FAB,1,60,60.0,estimate,,Automotive paint suppliers,,planned,,-
 FAB-005,"Paint system (metallic base, candy red, gold, 2K clear)",FAB,1,180,180.0,estimate,,Automotive / hobby paint suppliers,,planned,,-
 FAB-006,"Abrasives & adhesives (sandpaper, epoxy, CA, contact cement)",FAB,1,60,60.0,estimate,,Hardware store,,planned,,-

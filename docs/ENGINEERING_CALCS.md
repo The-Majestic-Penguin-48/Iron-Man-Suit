@@ -23,8 +23,8 @@ Capacity: 15.0 V x 3.0 A = 45 W -> peak utilisation 83%. Feeds the Jetson DC jac
 | Load | n | avg/unit W | peak/unit W | avg W | peak W |
 |---|---:|---:|---:|---:|---:|
 | CMP-003 Bus hub MCU - Espressif ESP32-S3-DevKitC-1-N8R8 | 1 | 0.40 | 0.80 | 0.40 | 0.80 |
-| HLM-001 Front camera - Arducam IMX219 USB (UVC) | 1 | 1.00 | 1.20 | 1.00 | 1.20 |
-| SEN-005 Rear camera - Arducam IMX219 USB (UVC) | 1 | 1.00 | 1.20 | 1.00 | 1.20 |
+| HLM-001 Front camera - Arducam B0196 IMX219 USB (UVC) | 1 | 1.00 | 1.20 | 1.00 | 1.20 |
+| SEN-005 Rear camera - Arducam B0196 IMX219 USB (UVC) | 1 | 1.00 | 1.20 | 1.00 | 1.20 |
 | AUD-001 Mic array - Seeed ReSpeaker XMOS XVF3800 USB 4-Mic | 1 | 1.00 | 2.50 | 1.00 | 2.50 |
 | **Total** | | | | **3.40** | **5.70** |
 
@@ -214,4 +214,4 @@ Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal 
 
 ## 9. Cost
 
-Total $4,154.75 (suit only $3,460.75); +8% shipping allowance $332.38. See [BOM](BOM.md).
+Total $4,127.64 (suit only $3,433.64); +8% shipping allowance $330.21. See [BOM](BOM.md).

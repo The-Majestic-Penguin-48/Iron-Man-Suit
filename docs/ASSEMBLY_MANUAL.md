@@ -773,7 +773,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Complete first:** [S22](#s22)
 
-**Installs:** [SEN-005](BOM.md#sen-005) Rear camera - Arducam IMX219 USB (UVC)
+**Installs:** [SEN-005](BOM.md#sen-005) Rear camera - Arducam B0196 IMX219 USB (UVC)
 
 **Also uses:** [HLM-001](BOM.md#hlm-001), [CMP-001](BOM.md#cmp-001)
 
@@ -948,7 +948,7 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Complete first:** [S31](#s31), [S26](#s26), [S28](#s28), [S15](#s15)
 
-**Installs:** [HLM-001](BOM.md#hlm-001) Front camera - Arducam IMX219 USB (UVC), [HLM-002](BOM.md#hlm-002) Thermal camera - Adafruit MLX90640 (55 deg), [CMP-004](BOM.md#cmp-004) Body node MCUs - ESP32-S3-DevKitC-1-N8R8, [SEN-003](BOM.md#sen-003) 9-DoF IMUs - Adafruit BNO085, [SEN-007](BOM.md#sen-007) Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout, [CLG-002](BOM.md#clg-002) Helmet fans - Noctua NF-A4x10 5V PWM, [HUD-004](BOM.md#hud-004) HUD glasses mount & cable guide, [HUD-001](BOM.md#hud-001) XREAL One AR glasses, [HLM-005](BOM.md#hlm-005) Faceplate hold-to-close button
+**Installs:** [HLM-001](BOM.md#hlm-001) Front camera - Arducam B0196 IMX219 USB (UVC), [HLM-002](BOM.md#hlm-002) Thermal camera - Adafruit MLX90640 (55 deg), [CMP-004](BOM.md#cmp-004) Body node MCUs - ESP32-S3-DevKitC-1-N8R8, [SEN-003](BOM.md#sen-003) 9-DoF IMUs - Adafruit BNO085, [SEN-007](BOM.md#sen-007) Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout, [CLG-002](BOM.md#clg-002) Helmet fans - Noctua NF-A4x10 5V PWM, [HUD-004](BOM.md#hud-004) HUD glasses mount & cable guide, [HUD-001](BOM.md#hud-001) XREAL One AR glasses, [HLM-005](BOM.md#hlm-005) Faceplate hold-to-close button
 
 **Also uses:** [AUD-001](BOM.md#aud-001), [AUD-002](BOM.md#aud-002), [ACT-002](BOM.md#act-002)
 

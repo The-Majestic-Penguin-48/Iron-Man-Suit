@@ -756,11 +756,23 @@ print(f"components: {len(comps)}  steps: {len(steps)}  total: {money(total)}  su
 print(f"mass: {M['total_g']/1000:.1f} kg  head: {M['head_g']/1000:.2f} kg  armor: {A['total_g']/1000:.2f} kg")
 print(f"A15 avg {P['rails']['A15']['avg']:.1f} W -> {P['run_a']:.1f} h | B20 avg {P['rails']['B20']['avg']:.1f} W -> {P['run_b']:.1f} h")
 print(f"faceplate pinch {SV['pinch']:.1f} N  CAN {CN['load']:.0f}%  helmet CO2 rest {CO['rows'][0][3]:.0f} ppm")
-# hand-written docs quote the budget: they must match the generated BOM
-for doc in ("docs/MASTER_PROJECT.md", "docs/PROGRESS.md"):
-    txt = open(os.path.join(ROOT, doc)).read()
-    if money(total) not in txt:
-        errors.append(f"{doc} does not quote the current BOM total {money(total)}: update it")
+# hand-written docs quote the budget: refresh the generated blocks inside them
+def fill(doc, tag, body):
+    path = os.path.join(ROOT, doc)
+    txt = open(path).read()
+    pat = re.compile(r"(<!-- generated:%s -->)(.*?)(<!-- /generated:%s -->)" % (tag, tag), re.S)
+    if not pat.search(txt):
+        errors.append(f"{doc}: missing <!-- generated:{tag} --> block")
+        return
+    new_txt = pat.sub(lambda m: m.group(1) + body + m.group(3), txt)
+    if new_txt != txt:
+        open(path, "w").write(new_txt)
+
+rows = ["| Subsystem | Cost |", "|---|---:|"] + [f"| {SUB[k]['name']} | {money(v)} |" for k, v in cost_by_sub.items()]
+rows += [f"| **Total** | **{money(total)}** |", f"| Suit only (no tools) | {money(total_suit)} |",
+         f"| With {SHIPPING_FRACTION*100:.0f} % shipping allowance | {money(total*(1+SHIPPING_FRACTION))} |"]
+fill("docs/MASTER_PROJECT.md", "cost", "\n" + "\n".join(rows) + "\n")
+fill("docs/PROGRESS.md", "total", f"{money(total)} total / {money(total_suit)} suit only (generated from BOM)")
 for w_ in warnings:
     print("WARN", w_)
 for e in errors:

@@ -9,25 +9,25 @@
 |---|---:|
 | Armor shells | $12.00 |
 | Structure & load bearing | $269.00 |
-| Power | $463.63 |
+| Power | $463.58 |
 | Computing & data bus | $461.85 |
 | Heads-up display | $560.00 |
-| Helmet electronics | $148.95 |
-| Sensors & cameras | $241.65 |
+| Helmet electronics | $134.51 |
+| Sensors & cameras | $227.21 |
 | Audio & voice | $66.99 |
 | Lighting & effects | $89.85 |
 | Actuators & mechanisms | $99.98 |
 | Cooling & ventilation | $309.85 |
 | Decorative (non-functional) weapon styling | $0.00 |
 | Hardware & wiring consumables | $93.00 |
-| Fabrication materials | $644.00 |
+| Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,154.75** |
-| Suit only (excluding workshop tools) | $3,460.75 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $332.38 |
-| **Planning budget incl. shipping** | **$4,487.13** |
+| **Total (parts + tools)** | **$4,127.64** |
+| Suit only (excluding workshop tools) | $3,433.64 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $330.21 |
+| **Planning budget incl. shipping** | **$4,457.85** |
 
-Of the total, $2,272.75 is backed by a real listing seen during research and $1,882.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,437.64 is backed by a real listing seen during research and $1,690.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -75,7 +75,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="pwr-002"></a>**PWR-002** | Battery B - Anker 737 Power Bank (PowerCore 24K) | 1 | $109.99 | $109.99 | listing | Anker - [link](https://www.anker.com/products/a1289) | planned | [S42](ASSEMBLY_MANUAL.md#s42) | [view](../index.html#c-PWR-002) |
 | <a id="pwr-003"></a>**PWR-003** | USB-C PD trigger - Adafruit HUSB238 breakout | 2 | $5.95 | $11.90 | listing | Adafruit (also DigiKey 1528-5807-ND) - [link](https://www.adafruit.com/product/5807) | planned | [S42](ASSEMBLY_MANUAL.md#s42) | [view](../index.html#c-PWR-003) |
 | <a id="pwr-005"></a>**PWR-005** | 5 V 5.5 A buck regulator - Pololu D36V50F5 | 2 | $39.95 | $79.90 | listing | Pololu (also RobotShop) - [link](https://www.pololu.com/product/4091) | planned | [S19](ASSEMBLY_MANUAL.md#s19) | [view](../index.html#c-PWR-005) |
-| <a id="pwr-006"></a>**PWR-006** | 6 V 5.5 A buck regulator - Pololu D36V50F6 | 1 | $40.00 | $40.00 | estimate | Pololu - [link](https://www.pololu.com/product/4092) | planned | [S19](ASSEMBLY_MANUAL.md#s19) | [view](../index.html#c-PWR-006) |
+| <a id="pwr-006"></a>**PWR-006** | 6 V 5.5 A buck regulator - Pololu D36V50F6 | 1 | $39.95 | $39.95 | listing | Pololu - [link](https://www.pololu.com/product/4092) | planned | [S19](ASSEMBLY_MANUAL.md#s19) | [view](../index.html#c-PWR-006) |
 | <a id="pwr-007"></a>**PWR-007** | Fused distribution board (6-way blade fuse block) | 1 | $15.00 | $15.00 | estimate | Generic automotive/marine fuse block - search: *6 way ATC blade fuse block with cover* | planned | [S19](ASSEMBLY_MANUAL.md#s19) | [view](../index.html#c-PWR-007) |
 | <a id="pwr-008"></a>**PWR-008** | Master power switch (latching, DC rated) | 1 | $8.00 | $8.00 | estimate | Generic - search: *panel mount toggle switch 10A 32V DC* | planned | [S20](ASSEMBLY_MANUAL.md#s20) | [view](../index.html#c-PWR-008) |
 | <a id="pwr-009"></a>**PWR-009** | Emergency stop (latching mushroom, NC contacts) | 1 | $12.00 | $12.00 | estimate | Generic industrial controls - search: *22mm emergency stop button NC latching* | planned | [S20](ASSEMBLY_MANUAL.md#s20) | [view](../index.html#c-PWR-009) |
@@ -107,7 +107,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 
 | ID | Component | Qty | Unit | Ext. | Basis | Source | Status | Install step | 3D |
 |---|---|---:|---:|---:|---|---|---|---|---|
-| <a id="hlm-001"></a>**HLM-001** | Front camera - Arducam IMX219 USB (UVC) | 1 | $46.00 | $46.00 | estimate | Arducam - [link](https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/) | planned | [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-HLM-001) |
+| <a id="hlm-001"></a>**HLM-001** | Front camera - Arducam B0196 IMX219 USB (UVC) | 1 | $31.56 | $31.56 | listing | Arducam - [link](https://www.arducam.com/product/b0196arducam-8mp-1080p-usb-camera-module-1-4-cmos-imx219-mini-uvc-usb2-0-webcam-board-with-1-64ft-0-5m-usb-cable-for-windows-linux-android-and-mac-os/) | planned | [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-HLM-001) |
 | <a id="hlm-002"></a>**HLM-002** | Thermal camera - Adafruit MLX90640 (55 deg) | 1 | $74.95 | $74.95 | listing | Adafruit - [link](https://www.adafruit.com/product/4407) | planned | [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-HLM-002) |
 | <a id="hlm-003"></a>**HLM-003** | Eye LEDs (SK6812 strip segments, outward-facing) | 2 | $0.00 | $0.00 | owned | Cut from LGT-002 - - | planned | [S31](ASSEMBLY_MANUAL.md#s31) | [view](../index.html#c-HLM-003) |
 | <a id="hlm-004"></a>**HLM-004** | Helmet umbilical with break-away junction | 1 | $25.00 | $25.00 | estimate | Built from PWR-010/HDW-003 + magnetic pogo connectors - search: *magnetic pogo pin connector 5 pin* | planned | [S34](ASSEMBLY_MANUAL.md#s34) | [view](../index.html#c-HLM-004) |
@@ -121,7 +121,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="sen-002"></a>**SEN-002** | Internal climate sensor - Adafruit BME688 | 1 | $19.95 | $19.95 | listing | Adafruit - [link](https://www.adafruit.com/product/5046) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-002) |
 | <a id="sen-003"></a>**SEN-003** | 9-DoF IMUs - Adafruit BNO085 | 3 | $24.95 | $74.85 | listing | Adafruit / Mouser - [link](https://www.adafruit.com/product/4754) | planned | [S26](ASSEMBLY_MANUAL.md#s26), [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-SEN-003) |
 | <a id="sen-004"></a>**SEN-004** | Rear proximity sensor - Adafruit VL53L1X ToF | 1 | $14.95 | $14.95 | listing | Adafruit / Mouser - [link](https://www.adafruit.com/product/3967) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-004) |
-| <a id="sen-005"></a>**SEN-005** | Rear camera - Arducam IMX219 USB (UVC) | 1 | $46.00 | $46.00 | estimate | Arducam - [link](https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/) | planned | [S27](ASSEMBLY_MANUAL.md#s27) | [view](../index.html#c-SEN-005) |
+| <a id="sen-005"></a>**SEN-005** | Rear camera - Arducam B0196 IMX219 USB (UVC) | 1 | $31.56 | $31.56 | listing | Arducam - [link](https://www.arducam.com/product/b0196arducam-8mp-1080p-usb-camera-module-1-4-cmos-imx219-mini-uvc-usb2-0-webcam-board-with-1-64ft-0-5m-usb-cable-for-windows-linux-android-and-mac-os/) | planned | [S27](ASSEMBLY_MANUAL.md#s27) | [view](../index.html#c-SEN-005) |
 | <a id="sen-006"></a>**SEN-006** | Palm pressure sensors - FSR 402 | 2 | $8.00 | $16.00 | estimate | Adafruit / Interlink distributors - [link](https://www.adafruit.com/product/166) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-006) |
 | <a id="sen-007"></a>**SEN-007** | Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout | 1 | $49.95 | $49.95 | listing | Adafruit 5190 via Mouser / DigiKey / The Pi Hut / Core Electronics - [link](https://www.mouser.com/ProductDetail/485-5190) | planned | [S26](ASSEMBLY_MANUAL.md#s26), [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-SEN-007) |
 
@@ -188,7 +188,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 |---|---|---:|---:|---:|---|---|---|---|---|
 | <a id="fab-001"></a>**FAB-001** | PLA+ filament, 1 kg spools | 12 | $20.00 | $240.00 | estimate | Bambu Lab / Polymaker / eSun etc. - search: *PLA+ 1kg filament* | planned | used in S02, S06, S07, S08, S09, S10 | - |
 | <a id="fab-002"></a>**FAB-002** | PETG (or ASA) filament, 1 kg spools | 2 | $22.00 | $44.00 | estimate | Any major brand - search: *PETG filament 1kg* | planned | used in S02, S10 | - |
-| <a id="fab-003"></a>**FAB-003** | Smooth-On XTC-3D print coating | 2 | $30.00 | $60.00 | estimate | Smooth-On distributors - search: *XTC-3D 24 oz* | planned | used in S11 | - |
+| <a id="fab-003"></a>**FAB-003** | Smooth-On XTC-3D print coating | 2 | $30.91 | $61.82 | listing | Smooth-On distributors - [link](https://shop.smooth-on.com/xtc-3d) | planned | used in S11 | - |
 | <a id="fab-004"></a>**FAB-004** | Filler primer + body filler | 1 | $60.00 | $60.00 | estimate | Automotive paint suppliers - - | planned | used in S11 | - |
 | <a id="fab-005"></a>**FAB-005** | Paint system (metallic base, candy red, gold, 2K clear) | 1 | $180.00 | $180.00 | estimate | Automotive / hobby paint suppliers - - | planned | used in S12 | - |
 | <a id="fab-006"></a>**FAB-006** | Abrasives & adhesives (sandpaper, epoxy, CA, contact cement) | 1 | $60.00 | $60.00 | estimate | Hardware store - - | planned | used in S06, S07, S11 | - |
@@ -508,7 +508,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** Buck converter; 6 V (rather than 7.4 V) deliberately reduces servo torque for pinch safety.
 - **Location:** Back module, power board
 - **Specifications:** Output: 6 V, 5.5 A
-- **Price source:** Same family as D36V50F5; price not confirmed (checked -)
+- **Price source:** Pololu product page (search snapshot; status "rationed") (checked 2026-12-17)
 - **Connects to:** [PWR-009](#pwr-009), [ACT-002](#act-002), [PWR-007](#pwr-007)
 
 ### PWR-007 - Fused distribution board (6-way blade fuse block)
@@ -665,14 +665,14 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Materials:** PETG + TPU
 - **Connects to:** [HUD-001](#hud-001), [ARM-001](#arm-001), [HLM-004](#hlm-004)
 
-### HLM-001 - Front camera - Arducam IMX219 USB (UVC)
+### HLM-001 - Front camera - Arducam B0196 IMX219 USB (UVC)
 
 - **Purpose:** Forward camera for object recognition and HUD picture-in-picture.
 - **How it works:** 8 MP IMX219 sensor with USB UVC bridge - appears as a standard webcam to Linux, so cable length is not limited like CSI ribbons.
 - **Location:** Helmet forehead, behind a small window
 - **Specifications:** Sensor: Sony IMX219 8 MP; Interface: USB 2.0 UVC
 - **Electrical:** rail USB, 1.0 W avg / 1.2 W peak per unit (estimate unless stated)
-- **Price source:** Arducam USB IMX219 modules listed ~$46-52 (variant not pinned) (checked -)
+- **Price source:** RobotShop US listing for Arducam B0196 (search snapshot; was out of stock) (checked 2026-12-17)
 - **Alternatives:** CSI IMX219 (Arducam B0179/B0180) (Cheaper but CSI ribbon to the back module is too long/fragile.)
 - **Connects to:** [CMP-001](#cmp-001), [HLM-004](#hlm-004), [ARM-001](#arm-001)
 - **Verify before buying:** Pick exact Arducam USB variant (FOV, autofocus) at purchase.
@@ -755,13 +755,14 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Price source:** Adafruit product page (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-003](#cmp-003), [ARM-011](#arm-011)
 
-### SEN-005 - Rear camera - Arducam IMX219 USB (UVC)
+### SEN-005 - Rear camera - Arducam B0196 IMX219 USB (UVC)
 
 - **Purpose:** Rear-view picture-in-picture in the HUD.
 - **How it works:** Same camera family as HLM-001, plugged straight into the Jetson.
 - **Location:** Back plate, upper centre
 - **Specifications:** Interface: USB 2.0 UVC
 - **Electrical:** rail USB, 1.0 W avg / 1.2 W peak per unit (estimate unless stated)
+- **Price source:** RobotShop US listing for Arducam B0196 (search snapshot; was out of stock) (checked 2026-12-17)
 - **Connects to:** [CMP-001](#cmp-001), [ARM-011](#arm-011)
 
 ### SEN-006 - Palm pressure sensors - FSR 402
@@ -1049,6 +1050,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** Self-levelling epoxy coat that hides layer lines.
 - **How it works:** Brushed on, sanded.
 - **Location:** -
+- **Price source:** Smooth-On shop, 24 oz unit (search snapshot) (checked 2026-12-17)
 
 ### FAB-004 - Filler primer + body filler
 

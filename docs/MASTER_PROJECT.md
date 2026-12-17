@@ -54,26 +54,28 @@ Details: power and data diagrams `docs/diagrams/D-POWER.svg`, `D-BUS.svg`, helme
 
 ### Subsystem cost (from the BOM, rev 0.1.0)
 
+<!-- generated:cost -->
 | Subsystem | Cost |
 |---|---:|
-| Armor shells (material in FAB) | $12.00 |
+| Armor shells | $12.00 |
 | Structure & load bearing | $269.00 |
-| Power | $463.63 |
+| Power | $463.58 |
 | Computing & data bus | $461.85 |
 | Heads-up display | $560.00 |
-| Helmet electronics | $148.95 |
-| Sensors & cameras | $241.65 |
+| Helmet electronics | $134.51 |
+| Sensors & cameras | $227.21 |
 | Audio & voice | $66.99 |
 | Lighting & effects | $89.85 |
 | Actuators & mechanisms | $99.98 |
 | Cooling & ventilation | $309.85 |
-| Decorative weapon styling | $0.00 |
-| Hardware & wiring | $93.00 |
-| Fabrication materials | $644.00 |
+| Decorative (non-functional) weapon styling | $0.00 |
+| Hardware & wiring consumables | $93.00 |
+| Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total** | **$4,154.75** |
-| Suit only (no tools) | $3,460.75 |
-| With 8 % shipping allowance | $4,487.13 |
+| **Total** | **$4,127.64** |
+| Suit only (no tools) | $3,433.64 |
+| With 8 % shipping allowance | $4,457.85 |
+<!-- /generated:cost -->
 
 $2,271.80 of the total is backed by listings seen during research (2026-12-17); $1,883.00 is estimate.
 Prices move: re-check before buying (BOM `price_checked` column).
