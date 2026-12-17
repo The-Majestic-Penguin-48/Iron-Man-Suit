@@ -92,7 +92,7 @@ Wearer **seated**, buddy present, faceplate closed by hold-to-run, room 20–24 
 | 5 | Fans at 30 % | all four > 500 rpm | rpm = | |
 | 6 | Back module closed, Jetson at full load 15 min | exhaust temperature rise ≤ 10 K (calc 6 K) | ΔT = | |
 
-Record room CO2 before starting: ______ ppm. Model comparison (ENGINEERING_CALCS §4, rest): 2249 ppm without mouth grille.
+Record room CO2 before starting: ______ ppm. Model comparison: see ENGINEERING_CALCS §4, rest row (2105 ppm at rev 0.1.0, without mouth grille).
 
 Tester: ______ Buddy: ______ Date: ______ **G5 PASS / FAIL**
 

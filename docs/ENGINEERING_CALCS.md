@@ -158,23 +158,23 @@ Design target: measured closing force <= 15 N with the force gauge (S35), plus s
 
 ## 4. Helmet ventilation and CO2
 
-Fan flow: NF-A4x10 5V nominal free-air ~8.2 m3/h (commonly listed value; verify), derated x0.5 for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **8.2 m3/h = 137 L/min**. Helmet air volume ~4.0 L -> air exchanged every 1.8 s.
+Fan flow: NF-A4x10 5V PWM maximum airflow 8.9 m3/h (Noctua specification; free-air value at 5000 rpm), derated x0.5 for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **8.9 m3/h = 148 L/min**. Helmet air volume ~4.0 L -> air exchanged every 1.6 s.
 
 Steady-state CO2 rise with the faceplate closed and fans as the only exchange (well-mixed box model): dC = G / Q, where G is the wearer's CO2 production (typical physiology ranges, estimates).
 
 | Activity | G (L/min CO2) | Rise (ppm) | Helmet CO2 (ppm, ambient 420) |
 |---|---:|---:|---:|
-| Rest (seated) | 0.25 | 1829 | 2249 |
-| Standing / light activity | 0.5 | 3659 | 4079 |
-| Walking (moderate) | 1.0 | 7317 | 7737 |
+| Rest (seated) | 0.25 | 1685 | 2105 |
+| Standing / light activity | 0.5 | 3371 | 3791 |
+| Walking (moderate) | 1.0 | 6742 | 7162 |
 
 **Finding:** with the faceplate closed, fan-only ventilation keeps CO2 below the 2500 ppm limit only at rest; standing and walking exceed it. Therefore: (1) a closed faceplate is allowed seated/resting, and for standing poses only while the measured CO2 stays below the limit (passive mouth grille required); (2) JARVIS warns at 1500 ppm and auto-opens at 2500 ppm (SEN-007); (3) a fan that stops (tach = 0) opens the faceplate; (4) a passive mouth grille adds exchange - real values must be measured in S38. Reference: occupational CO2 exposure limits are commonly 5000 ppm (8-h TWA); we stay well below.
 
 ## 5. Back module thermal
 
-Heat released inside the back module: Jetson ~12 W + carrier 2 W + regulator losses 1.4 W + misc 1 W = 16.4 W. Exhaust flow (2 x NF-A4x10 derated) = 8.2 m3/h.
+Heat released inside the back module: Jetson ~12 W + carrier 2 W + regulator losses 1.4 W + misc 1 W = 16.4 W. Exhaust flow (2 x NF-A4x10 derated) = 8.9 m3/h.
 
-Air temperature rise dT = P / (rho c_p Q) = 16.4 / (1.2 x 1005 x 0.00228) = **6.0 K**. Acceptable; PETG/ASA frame required near the Jetson heatsink (PLA softens ~55-60 C).
+Air temperature rise dT = P / (rho c_p Q) = 16.4 / (1.2 x 1005 x 0.00247) = **5.5 K**. Acceptable; PETG/ASA frame required near the Jetson heatsink (PLA softens ~55-60 C).
 
 ## 6. Human heat load (the real limit)
 

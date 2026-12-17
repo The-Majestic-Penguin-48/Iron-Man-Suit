@@ -91,7 +91,7 @@ fan thresholds. `config.load()` refuses to start if `faceplate_close_needs_butto
 ## 5. Faceplate and breathing rules
 
 - Closed faceplate only while **seated or standing still**, never while walking. The CO2 model
-  predicts ~7700 ppm when walking with fans only (ENGINEERING_CALCS §4).
+  predicts ~7200 ppm when walking with fans only (ENGINEERING_CALCS §4).
 - Measure real CO2 in S38 with the fans and mouth grille fitted. If resting CO2 with the faceplate
   closed exceeds 1500 ppm, the closed-faceplate feature stays disabled until ventilation improves.
 - Never sleep, lie down or exercise with the faceplate closed.

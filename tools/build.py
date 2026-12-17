@@ -234,7 +234,7 @@ calc["servo"] = dict(fp_mass_g=fp_mass_g, r=R_CG, tau_req=tau_req, tau_req_kgcm=
                      limit=TORQUE_LIMIT, tau_lim_each=tau_lim_each, lever=LEVER_EDGE, pinch=pinch, sf=sf)
 
 # ---- helmet ventilation and CO2
-FAN_NOMINAL_M3H = 8.2      # NF-A4x10 free-air (manufacturer value as commonly listed; verify)
+FAN_NOMINAL_M3H = 8.9      # NF-A4x10 5V PWM max airflow, Noctua spec page (the non-PWM 5V model is 8.2)
 SYSTEM_DERATE = 0.5        # operating point vs free air through grilles/helmet (estimate)
 n_pairs = 2                # 2 intake in parallel feeding 2 exhaust in parallel
 Q_m3h = FAN_NOMINAL_M3H * SYSTEM_DERATE * n_pairs
@@ -735,7 +735,7 @@ md.append(f"**Shoulder pod (DEC-001, ACT-003).** Solid PLA+ block {POD_DIM[0]*10
           f"of the pivot (no finger access there), and T-POD-1 measures the force at the edge; "
           f"the pod needs only {pod_tau/(stall_6*0.0980665)*100:.0f} % of stall torque to hold up, so the limit can go lower still if friction allows.\n")
 md.append("## 4. Helmet ventilation and CO2\n")
-md.append(f"Fan flow: NF-A4x10 5V nominal free-air ~{FAN_NOMINAL_M3H} m3/h (commonly listed value; verify), derated x{SYSTEM_DERATE} for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **{CO['Q_m3h']:.1f} m3/h = {CO['Q_lpm']:.0f} L/min**. Helmet air volume ~{CO['vol']} L -> air exchanged every {CO['exch_s']:.1f} s.\n")
+md.append(f"Fan flow: NF-A4x10 5V PWM maximum airflow {FAN_NOMINAL_M3H} m3/h (Noctua specification; free-air value at 5000 rpm), derated x{SYSTEM_DERATE} for grilles and the helmet path (estimate), 2 parallel pairs -> Q = **{CO['Q_m3h']:.1f} m3/h = {CO['Q_lpm']:.0f} L/min**. Helmet air volume ~{CO['vol']} L -> air exchanged every {CO['exch_s']:.1f} s.\n")
 md.append("Steady-state CO2 rise with the faceplate closed and fans as the only exchange (well-mixed box model): dC = G / Q, where G is the wearer's CO2 production (typical physiology ranges, estimates).\n")
 md.append("| Activity | G (L/min CO2) | Rise (ppm) | Helmet CO2 (ppm, ambient 420) |\n|---|---:|---:|---:|")
 for r in CO["rows"]:

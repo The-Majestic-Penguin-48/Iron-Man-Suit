@@ -43,7 +43,7 @@ Nothing here was bought or measured yet.
 | VL53L1X | $14.95 | Verified | [adafruit.com/product/3967](https://www.adafruit.com/product/3967) |
 | NeoPixel Ring 24 / 16 | $16.95 / $9.95 | Verified | [1586](https://www.adafruit.com/product/1586), [1463](https://www.adafruit.com/product/1463) |
 | NeoPixel Ring 12 | Adafruit 1643, price | Estimate (price) | [adafruit.com/product/1643](https://www.adafruit.com/product/1643) |
-| Noctua NF-A4x10 5V PWM | $16–36 retail; ~8.2 m³/h free air | Verified (listings); airflow is nominal free-air | [noctua.at](https://www.noctua.at/en/products/nf-a4x10-5v-pwm) |
+| Noctua NF-A4x10 5V PWM | $16–36 retail; 8.9 m³/h max airflow, 1.95 mm H₂O, 0–5000 rpm, 0.07 A / 0.35 W max, 5.5 V max (the non-PWM 5 V model is 8.2 m³/h, which the first calcs wrongly used) | Verified (Noctua specification page) | [noctua.at spec](https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications) |
 | Ergodyne Chill-Its 6260 PCM vest | $203.85 | Verified | [ergodyne.com](https://www.ergodyne.com/chill-its-6260-lightweight-phase-change-cooling-vest-rechargeable-ice-packs) |
 | Arducam USB IMX219 | ~$46–52 depending on variant | Verified (range) | [arducam.com](https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/) |
 | Bambu Lab P1S | $349 holiday sale (reported Dec 2026), 256³ mm | Reported | [bambulab.com](https://bambulab.com/) and 3D-printing press |

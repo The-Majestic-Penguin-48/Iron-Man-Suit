@@ -92,6 +92,9 @@ class SerialHubLink(HubLink):
         self.ser.close()
 
 
+FAN_FREE_AIR_M3H = 8.9   # Noctua NF-A4x10 5V PWM; must equal FAN_NOMINAL_M3H in tools/build.py (tested)
+
+
 class SimHub(HubLink):
     """Simulated hub + four nodes.
 
@@ -216,10 +219,10 @@ class SimHub(HubLink):
             self.fans[i] = int(target + self.rng.uniform(-40, 40)) if target else 0
 
         # helmet CO2 well-mixed box, same constants as docs/ENGINEERING_CALCS.md section 4:
-        # V = 4 L, Q = 8.2 m3/h free air x 0.5 derate x 2 fan pairs at the default 60 % level
+        # V = 4 L, Q = FAN_FREE_AIR_M3H x 0.5 derate x 2 fan pairs at the default 60 % level
         vol_l = 4.0
         working = sum(1 for i in range(4) if i not in self.fan_failed) / 4
-        q_lpm = 8.2 * 0.5 * 2 * 1000 / 60 * (self.fan_level / 0.6) * working
+        q_lpm = FAN_FREE_AIR_M3H * 0.5 * 2 * 1000 / 60 * (self.fan_level / 0.6) * working
         q_lpm += (self.face_pos / 75.0) * 1000.0           # open faceplate ~ free air
         q_lpm = max(q_lpm, 2.0)                             # leakage round the neck seal
         c_ss = 420 + 1e6 * self.co2_lpm / q_lpm

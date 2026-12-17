@@ -45,3 +45,11 @@ def test_allowed_targets_exist_in_firmware():
 def test_events_handled_by_assistant_exist():
     evts = set(arr("EVT_NAMES"))
     assert {"face_stalled", "face_manual_release", "estop", "fall"} <= evts
+
+
+def test_sim_fan_flow_matches_engineering_calcs():
+    import re
+    from pathlib import Path
+    from jarvis.hub import FAN_FREE_AIR_M3H
+    src = (Path(__file__).resolve().parents[2] / "tools" / "build.py").read_text()
+    assert float(re.search(r"FAN_NOMINAL_M3H = ([\d.]+)", src).group(1)) == FAN_FREE_AIR_M3H

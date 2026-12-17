@@ -950,12 +950,12 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** Forced ventilation of the helmet: removes exhaled CO2 and heat, stops the lenses fogging.
 - **How it works:** 40 mm 5 V PWM fans controlled and tach-monitored by the helmet node; a stopped fan with the faceplate closed triggers auto-open.
 - **Location:** Helmet cheeks/chin (2 intake, in parallel) and crown (2 exhaust, in parallel)
-- **Specifications:** Voltage: 5 V only (do not run at 12 V); Control: PWM + tach
+- **Specifications:** Voltage: 5 V only (start 4 V, max 5.5 V; damaged at 12 V); Control: PWM + tach, 0-5000 rpm; Airflow: 8.9 m3/h max (Noctua); Static pressure: 1.95 mm H2O max; Input: 0.07 A / 0.35 W max
 - **Dimensions (mm):** 40 x 40 x 10
 - **Electrical:** rail L5, 0.3 W avg / 0.5 W peak per unit (estimate unless stated)
 - **Price source:** Retailer listings $16-36 (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [SEN-007](#sen-007), [ARM-001](#arm-001), [CLG-004](#clg-004)
-- **Verify before buying:** Airflow figure used in calcs is a nominal free-air value; measure the real helmet flow in S38.
+- **Verify before buying:** 8.9 m3/h is free-air at full speed; the helmet path is derated x0.5 in the calcs (estimate) - measure CO2 decay in T-VENT-1 to confirm.
 
 ### CLG-003 - Back module fans - Noctua NF-A4x10 5V PWM
 
