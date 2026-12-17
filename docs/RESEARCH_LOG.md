@@ -29,6 +29,8 @@ Nothing here was bought or measured yet.
 | Adafruit MAX98357A (3006) | $5.95 (qty 1–9); 3.2 W into 4 Ω at 5 V | Verified (listing) | [adafruit.com/products/3006](https://www.adafruit.com/products/3006) |
 | Adafruit 166 round FSR | now the Alpha MF01A-N-221-A01 (replaces the Interlink 402), $3.95, ~0.3–10 N | Verified (listing) | [adafruit.com/product/166](https://www.adafruit.com/products/166) |
 | NeoPixel Ring 12 RGB (1643) | price not confirmed (search snippet ambiguous); RGBW versions 2852/2853 ~$9.50–9.95, 37 mm dia | Unverified (1643 price) | [adafruit.com/products/1643](https://www.adafruit.com/products/1643); [2852](https://www.adafruit.com/products/2852) |
+| Adafruit 74AHCT125 (1787) | $1.50 (qty 1–9) | Verified (listing) | [adafruit.com/products/1787](https://www.adafruit.com/products/1787) |
+| Waveshare SN65HVD230 CAN board | $4.99, 3.0–3.6 V supply | Verified (manufacturer store) | [waveshare.com](https://www.waveshare.com/product/iot-communication/wired-comm-converter/rs232-rs485-can-dali2/sn65hvd230-can-board.htm) |
 | INA260 | $9.95, integrated 2 mΩ shunt, I2C | Verified | [adafruit.com/product/4226](https://www.adafruit.com/product/4226) |
 | ESP32-S3-DevKitC-1-N8R8 | ~$20.57 | Verified (regional listing) | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) |
 | Feetech STS3215 | 19.5 kg·cm stall at 7.4 V, ~$20, serial bus, position/load feedback | Verified (datasheet values via Seeed/Waveshare) | [waveshare.com/st3215-servo.htm](https://www.waveshare.com/st3215-servo.htm) |

@@ -214,4 +214,4 @@ Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal 
 
 ## 9. Cost
 
-Total $4,119.49 (suit only $3,425.49); +8% shipping allowance $329.56. See [BOM](BOM.md).
+Total $4,104.44 (suit only $3,410.44); +8% shipping allowance $328.36. See [BOM](BOM.md).

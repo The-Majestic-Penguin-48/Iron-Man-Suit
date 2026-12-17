@@ -40,7 +40,7 @@ CMP-001,NVIDIA Jetson Orin Nano Super Developer Kit (8 GB),COMPUTE,1,249,249.0,l
 CMP-002,"NVMe SSD, M.2 2280, 500 GB",COMPUTE,1,50,50.0,estimate,,Any major SSD brand,,planned,S22,Underside of CMP-001
 CMP-003,Bus hub MCU - Espressif ESP32-S3-DevKitC-1-N8R8,COMPUTE,1,20.57,20.57,listing,2026-12-17,DigiKey / Mouser / Adafruit,https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894,planned,S23,"Back module, beside the Jetson"
 CMP-004,Body node MCUs - ESP32-S3-DevKitC-1-N8R8,COMPUTE,4,20.57,82.28,listing,2026-12-17,DigiKey / Mouser,https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894,planned,S33,"Helmet, chest, left forearm, right forearm"
-CMP-005,"CAN transceiver boards (SN65HVD230, 3.3 V)",COMPUTE,5,8,40.0,estimate,,Waveshare SN65HVD230 CAN Board or equivalent,,planned,S24,At the hub and each node
+CMP-005,"CAN transceiver boards (SN65HVD230, 3.3 V)",COMPUTE,5,4.99,24.95,listing,2026-12-17,"Waveshare (also LCSC, The Pi Hut, RobotShop)",https://www.waveshare.com/product/iot-communication/wired-comm-converter/rs232-rs485-can-dali2/sn65hvd230-can-board.htm,planned,S24,At the hub and each node
 CMP-006,Body harness (CAN twisted pair + 5 V trunk),COMPUTE,1,20,20.0,estimate,,Built from PWR-010 + HDW-003 + HDW-004,,planned,S24,"Spine to helmet, shoulders to forearms, chest"
 HUD-001,XREAL One AR glasses,HUD,1,499,499.0,listing,2026-12-17,XREAL store / Micro Center,https://us.shop.xreal.com/,planned,S33,Worn on the face inside the helmet
 HUD-002,DisplayPort-to-HDMI adapter (passive DP++),HUD,1,12,12.0,estimate,,Generic,,planned,S32,"Back module, Jetson DP port"
@@ -65,7 +65,7 @@ AUD-004,I2S class-D amplifier - Adafruit MAX98357A,AUDIO,1,5.95,5.95,listing,202
 LGT-001,Arc reactor - Adafruit NeoPixel Ring 24 + printed housing,LIGHTING,1,16.95,16.95,listing,2026-12-17,Adafruit / Pololu / DigiKey,https://www.adafruit.com/product/1586,planned,S29,Chest centre
 LGT-002,"Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m",LIGHTING,1,20,20.0,estimate,,Adafruit NeoPixel strip or generic,,planned,S30,"Accent seams (chest, forearms); eye and emitter segments are cut from it"
 LGT-003,Palm repulsor rings - Adafruit NeoPixel Ring 16,LIGHTING,2,9.95,19.9,listing,2026-12-17,Adafruit / Pololu,https://www.adafruit.com/product/1463,planned,S30,Palms
-LGT-004,Logic level shifter - 74AHCT125,LIGHTING,4,1.5,6.0,estimate,,Adafruit / DigiKey,https://www.adafruit.com/product/1787,planned,S29,At each node
+LGT-004,Logic level shifter - 74AHCT125,LIGHTING,4,1.5,6.0,listing,2026-12-17,Adafruit / DigiKey,https://www.adafruit.com/products/1787,planned,S29,At each node
 LGT-005,Light diffusers (opal acrylic / white PETG),LIGHTING,1,12,12.0,estimate,,Generic,,planned,S29,"Arc reactor, palms, boots, emitters"
 LGT-006,Boot thruster rings - Adafruit NeoPixel Ring 12,LIGHTING,2,7.5,15.0,estimate,,Adafruit,https://www.adafruit.com/product/1643,planned,S30,"Boot soles (heel housing), facing down"
 ACT-001,Faceplate servos - Feetech STS3215 (serial bus),ACTUATION,2,20,40.0,listing,2026-12-17,Waveshare / Seeed / DFRobot,https://www.waveshare.com/st3215-servo.htm,planned,S36,"Helmet temples, one per side"

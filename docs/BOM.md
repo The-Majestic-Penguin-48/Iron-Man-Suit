@@ -10,7 +10,7 @@
 | Armor shells | $12.00 |
 | Structure & load bearing | $269.00 |
 | Power | $463.58 |
-| Computing & data bus | $461.85 |
+| Computing & data bus | $446.80 |
 | Heads-up display | $560.00 |
 | Helmet electronics | $134.51 |
 | Sensors & cameras | $219.11 |
@@ -22,12 +22,12 @@
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,119.49** |
-| Suit only (excluding workshop tools) | $3,425.49 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $329.56 |
-| **Planning budget incl. shipping** | **$4,449.05** |
+| **Total (parts + tools)** | **$4,104.44** |
+| Suit only (excluding workshop tools) | $3,410.44 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $328.36 |
+| **Planning budget incl. shipping** | **$4,432.80** |
 
-Of the total, $2,451.49 is backed by a real listing seen during research and $1,668.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,482.44 is backed by a real listing seen during research and $1,622.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -91,7 +91,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="cmp-002"></a>**CMP-002** | NVMe SSD, M.2 2280, 500 GB | 1 | $50.00 | $50.00 | estimate | Any major SSD brand - search: *500GB M.2 2280 NVMe SSD* | planned | [S22](ASSEMBLY_MANUAL.md#s22) | [view](../index.html#c-CMP-002) |
 | <a id="cmp-003"></a>**CMP-003** | Bus hub MCU - Espressif ESP32-S3-DevKitC-1-N8R8 | 1 | $20.57 | $20.57 | listing | DigiKey / Mouser / Adafruit - [link](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) | planned | [S23](ASSEMBLY_MANUAL.md#s23) | [view](../index.html#c-CMP-003) |
 | <a id="cmp-004"></a>**CMP-004** | Body node MCUs - ESP32-S3-DevKitC-1-N8R8 | 4 | $20.57 | $82.28 | listing | DigiKey / Mouser - [link](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) | planned | [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-CMP-004) |
-| <a id="cmp-005"></a>**CMP-005** | CAN transceiver boards (SN65HVD230, 3.3 V) | 5 | $8.00 | $40.00 | estimate | Waveshare SN65HVD230 CAN Board or equivalent - search: *SN65HVD230 CAN transceiver module 3.3V* | planned | [S24](ASSEMBLY_MANUAL.md#s24) | [view](../index.html#c-CMP-005) |
+| <a id="cmp-005"></a>**CMP-005** | CAN transceiver boards (SN65HVD230, 3.3 V) | 5 | $4.99 | $24.95 | listing | Waveshare (also LCSC, The Pi Hut, RobotShop) - [link](https://www.waveshare.com/product/iot-communication/wired-comm-converter/rs232-rs485-can-dali2/sn65hvd230-can-board.htm) | planned | [S24](ASSEMBLY_MANUAL.md#s24) | [view](../index.html#c-CMP-005) |
 | <a id="cmp-006"></a>**CMP-006** | Body harness (CAN twisted pair + 5 V trunk) | 1 | $20.00 | $20.00 | estimate | Built from PWR-010 + HDW-003 + HDW-004 - search: *24 AWG twisted pair cable shielded* | planned | [S24](ASSEMBLY_MANUAL.md#s24) | [view](../index.html#c-CMP-006) |
 
 ## Heads-up display (HUD)
@@ -141,7 +141,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="lgt-001"></a>**LGT-001** | Arc reactor - Adafruit NeoPixel Ring 24 + printed housing | 1 | $16.95 | $16.95 | listing | Adafruit / Pololu / DigiKey - [link](https://www.adafruit.com/product/1586) | planned | [S29](ASSEMBLY_MANUAL.md#s29) | [view](../index.html#c-LGT-001) |
 | <a id="lgt-002"></a>**LGT-002** | Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m | 1 | $20.00 | $20.00 | estimate | Adafruit NeoPixel strip or generic - search: *WS2812B 60 LED/m 1m strip 5V* | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-002) |
 | <a id="lgt-003"></a>**LGT-003** | Palm repulsor rings - Adafruit NeoPixel Ring 16 | 2 | $9.95 | $19.90 | listing | Adafruit / Pololu - [link](https://www.adafruit.com/product/1463) | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-003) |
-| <a id="lgt-004"></a>**LGT-004** | Logic level shifter - 74AHCT125 | 4 | $1.50 | $6.00 | estimate | Adafruit / DigiKey - [link](https://www.adafruit.com/product/1787) | planned | [S29](ASSEMBLY_MANUAL.md#s29) | - |
+| <a id="lgt-004"></a>**LGT-004** | Logic level shifter - 74AHCT125 | 4 | $1.50 | $6.00 | listing | Adafruit / DigiKey - [link](https://www.adafruit.com/products/1787) | planned | [S29](ASSEMBLY_MANUAL.md#s29) | - |
 | <a id="lgt-005"></a>**LGT-005** | Light diffusers (opal acrylic / white PETG) | 1 | $12.00 | $12.00 | estimate | Generic - search: *opal white acrylic sheet 3mm* | planned | [S29](ASSEMBLY_MANUAL.md#s29) | - |
 | <a id="lgt-006"></a>**LGT-006** | Boot thruster rings - Adafruit NeoPixel Ring 12 | 2 | $7.50 | $15.00 | estimate | Adafruit - [link](https://www.adafruit.com/product/1643) | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-006) |
 
@@ -613,6 +613,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Location:** At the hub and each node
 - **Specifications:** Bitrate: 500 kbit/s planned; Supply: 3.3 V
 - **Electrical:** rail L5, 0.03 W avg / 0.1 W peak per unit (estimate unless stated)
+- **Price source:** Waveshare store (search snapshot); other retailers ~$4.50-8 (checked 2026-12-17)
 - **Alternatives:** Adafruit CAN Pal (TJA1051) (Check it accepts 3.3 V logic with your wiring.)
 - **Connects to:** [CMP-003](#cmp-003), [CMP-004](#cmp-004), [CMP-006](#cmp-006)
 
@@ -863,6 +864,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** Quad buffer powered from 5 V with TTL-level inputs.
 - **Location:** At each node
 - **Specifications:** Channels: 4 per chip
+- **Price source:** Adafruit 1787, qty 1-9 (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [LGT-001](#lgt-001), [LGT-002](#lgt-002), [LGT-003](#lgt-003), [HLM-003](#hlm-003)
 
 ### LGT-005 - Light diffusers (opal acrylic / white PETG)
