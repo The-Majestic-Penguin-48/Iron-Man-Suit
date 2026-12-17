@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p stl img
-exp() { openscad -q -D "$2" -o "stl/$3.stl" "$1"; echo "stl/$3.stl"; }
+OUT="${STL_DIR:-stl}"; mkdir -p "$OUT"
+exp() { openscad -q --hardwarnings -D "$2" -o "$OUT/$3.stl" "$1"; echo "$OUT/$3.stl"; }
 for p in hinge_boss arm_hub horn_adapter servo_cradle detent_block pull_tab; do exp faceplate_hinge.scad "part=\"$p\"" "face_$p"; done
 exp fan_mount_40.scad 'style="helmet"' fan_helmet
 exp fan_mount_40.scad 'style="back"' fan_back
@@ -13,6 +14,7 @@ for p in base lid; do exp umbilical_clamp.scad "part=\"$p\"" "umbilical_$p"; don
 for p in plate_lower plate_upper retention_bar splice; do exp back_frame.scad "part=\"$p\"" "back_$p"; done
 for p in hud_brow_bar hud_stalk hud_pad cable_clip eye_led_channel; do exp helmet_interior.scad "part=\"$p\"" "$p"; done
 for p in pod pod_base; do exp shoulder_pod.scad "part=\"$p\"" "shoulder_$p"; done
+[ "${NO_IMG:-0}" = 1 ] && exit 0   # CI: STLs only
 RUN=""; command -v xvfb-run >/dev/null && RUN="xvfb-run -a"
 img() { $RUN openscad -q $4 --imgsize=1400,1000 --colorscheme=Tomorrow --viewall --autocenter --camera=0,0,0,55,0,35,0 -D "$2" -o "img/$3.png" "$1" || echo "preview skipped: $3"; }
 img faceplate_hinge.scad 'part="assembly"' faceplate_hinge ""

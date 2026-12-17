@@ -28,3 +28,18 @@ jobs:
         run: g++ -std=c++17 -Wall -Wextra -I firmware/include firmware/test/host/test_face_logic.cpp -o face_test && ./face_test
       - run: pip install platformio
       - run: cd firmware && pio run
+  cad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y openscad
+      - name: Every OpenSCAD part renders without warnings
+        run: NO_IMG=1 STL_DIR=/tmp/stl bash cad/build.sh
+      - name: Every STL named in data/components.json exists in cad/stl
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          miss = [p for c in json.load(open("data/components.json")) for f in c.get("cad", []) for p in f["parts"]
+                  if not os.path.exists(f"cad/stl/{p}.stl")]
+          print("missing:", miss); sys.exit(1 if miss else 0)
+          PY
