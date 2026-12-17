@@ -35,11 +35,11 @@ Capacity: 5.0 V x 3.0 A = 15 W -> peak utilisation 38%. USB peripheral power is 
 | Load | n | avg/unit W | peak/unit W | avg W | peak W |
 |---|---:|---:|---:|---:|---:|
 | L5 5 V logic rail input (/0.9) | 1 | 7.52 | 15.68 | 7.52 | 15.68 |
-| LED5 5 V LED rail (via E-stop) input (/0.9) | 1 | 5.11 | 13.67 | 5.11 | 13.67 |
+| LED5 5 V LED rail (via E-stop) input (/0.9) | 1 | 5.11 | 21.11 | 5.11 | 21.11 |
 | S6 6 V servo rail (via E-stop) input (/0.9) | 1 | 0.67 | 26.67 | 0.67 | 26.67 |
-| **Total** | | | | **13.30** | **56.01** |
+| **Total** | | | | **13.30** | **63.46** |
 
-Capacity: 20.0 V x 5.0 A = 100 W -> peak utilisation 56%. Feeds the fused distribution board PWR-007 and the three buck regulators.
+Capacity: 20.0 V x 5.0 A = 100 W -> peak utilisation 63%. Feeds the fused distribution board PWR-007 and the three buck regulators.
 
 ### Rail L5 - 5 V logic rail
 
@@ -68,14 +68,14 @@ Capacity: 5.0 V x 5.5 A = 28 W -> peak utilisation 51%.
 
 | Load | n | avg/unit W | peak/unit W | avg W | peak W |
 |---|---:|---:|---:|---:|---:|
-| HLM-003 Eye LEDs (SK6812 strip segments, outward-facing) | 2 | 0.15 | 0.30 | 0.30 | 0.60 |
-| LGT-001 Arc reactor - Adafruit NeoPixel Ring 24 + printed housing | 1 | 1.50 | 2.50 | 1.50 | 2.50 |
-| LGT-002 Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m | 1 | 1.00 | 2.00 | 1.00 | 2.00 |
+| HLM-003 Eye LEDs (SK6812 strip segments, outward-facing) | 2 | 0.15 | 0.35 | 0.30 | 0.70 |
+| LGT-001 Arc reactor - Adafruit NeoPixel Ring 24 + printed housing | 1 | 1.50 | 3.50 | 1.50 | 3.50 |
+| LGT-002 Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m | 1 | 1.00 | 7.30 | 1.00 | 7.30 |
 | LGT-003 Palm repulsor rings - Adafruit NeoPixel Ring 16 | 2 | 0.50 | 2.40 | 1.00 | 4.80 |
-| LGT-006 Boot thruster rings - Adafruit NeoPixel Ring 12 | 2 | 0.40 | 1.20 | 0.80 | 2.40 |
-| **Total** | | | | **4.60** | **12.30** |
+| LGT-006 Boot thruster rings - Adafruit NeoPixel Ring 12 | 2 | 0.40 | 1.35 | 0.80 | 2.70 |
+| **Total** | | | | **4.60** | **19.00** |
 
-Capacity: 5.0 V x 5.5 A = 28 W -> peak utilisation 45%. 
+Capacity: 5.0 V x 5.5 A = 28 W -> peak utilisation 69%. 
 
 ### Rail S6 - 6 V servo rail (via E-stop)
 
@@ -95,6 +95,20 @@ E_usable = 86.4 Wh x 0.85 (bank conversion/usable fraction, assumption) = 73.4 W
 - Bank B (everything else): t = 73.4 Wh / 13.3 W = **5.5 h**
 
 **Conclusion:** battery endurance exceeds the human heat-stress limit (section 6) by a wide margin; the wearer, not the batteries, sets session length. Two banks isolate the computer from LED/servo transients and keep total energy under the 100 Wh-per-battery airline limit.
+
+### LED worst case (read from the firmware)
+
+Each zone at its brightness cap with every pixel lit in its configured colour. Per-pixel power = 5 V x 20 mA per channel (typical WS2812B/SK6812 figure; assumption, measure in S30) x (R+G+B)/255 x cap/255. Global cap 150/255 (`leds.h`). The build fails if a component's peak budget is below this.
+
+| Firmware file | Zone | Pixels (all nodes) | Cap /255 | Worst case W | Component |
+|---|---|---:|---:|---:|---|
+| `helmet.cpp` | eyes | 10 | 64 | 0.67 | HLM-003 |
+| `chest.cpp` | reactor | 24 | 150 | 3.46 | LGT-001 |
+| `chest.cpp` | accent | 30 | 150 | 4.33 | LGT-002 |
+| `chest.cpp` | boots | 24 | 150 | 2.63 | LGT-006 |
+| `arm.cpp` | palm | 32 | 150 | 4.84 | LGT-003 |
+| `arm.cpp` | accent | 20 | 150 | 2.88 | LGT-002 |
+| **Total** | | 140 | | **18.8** | |
 
 ## 2. Mass budget
 

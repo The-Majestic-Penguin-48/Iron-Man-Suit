@@ -186,6 +186,36 @@ head_cg_z = mz / mtot if mtot else 0
 neck_moment = (mtot / 1000) * 9.81 * (head_cg_z - (-0.005))  # relative to helmet centre / head CG approx
 calc["neck"] = dict(helmet_mass_g=mtot, cg_z_m=head_cg_z, moment_nm=neck_moment)
 
+# ---- LED peak power from the firmware's LED zones (pixel count, colour, brightness cap)
+LED_MA_PER_CH = 20.0      # mA per colour channel at full drive, typical WS2812B/SK6812 figure (assumption; measure in S30)
+fw_src = {f: open(os.path.join(ROOT, "firmware", "src", f)).read() for f in ("helmet.cpp", "chest.cpp", "arm.cpp")}
+_leds_h = open(os.path.join(ROOT, "firmware", "include", "leds.h")).read()
+LED_CAP = int(re.search(r"#define LED_MAX_BRIGHTNESS (\d+)", _leds_h).group(1))
+ZONE_OWNER = {("helmet.cpp", "eyes"): ("HLM-003", 2), ("chest.cpp", "reactor"): ("LGT-001", 1),
+              ("chest.cpp", "accent"): ("LGT-002", 1), ("chest.cpp", "boots"): ("LGT-006", 2),
+              ("arm.cpp", "palm"): ("LGT-003", 1), ("arm.cpp", "accent"): ("LGT-002", 1)}
+NODE_COUNT = {"helmet.cpp": 1, "chest.cpp": 1, "arm.cpp": 2}
+led_rows, led_by_comp = [], defaultdict(float)
+for f, txt in fw_src.items():
+    for m in re.finditer(r"static Zone (\w+)\(([^;]*)\);", txt):
+        args = [a.strip() for a in m.group(2).split(",")]
+        n, rgb = int(args[0]), [int(x) for x in args[2:5]]
+        cap = min(int(args[6]), LED_CAP) if len(args) > 6 else LED_CAP
+        w_px = 5.0 * LED_MA_PER_CH / 1000 * sum(rgb) / 255 * cap / 255
+        w = w_px * n * NODE_COUNT[f]
+        owner = ZONE_OWNER.get((f, m.group(1)))
+        if owner is None:
+            errors.append(f"LED zone {f}:{m.group(1)} has no owning component in tools/build.py ZONE_OWNER")
+            continue
+        led_rows.append((f, m.group(1), n * NODE_COUNT[f], cap, w, owner[0]))
+        led_by_comp[owner[0]] += w
+for cid, w in led_by_comp.items():
+    el = C[cid]["electrical"]
+    budget = el["peak_w"] * (C[cid]["qty"] if el.get("per_unit") else 1)
+    if budget + 0.05 < w:
+        errors.append(f"{cid}: peak_w budget {budget:.2f} W is below the firmware LED worst case {w:.2f} W (docs/ENGINEERING_CALCS.md LED table)")
+calc["leds"] = dict(rows=led_rows, by_comp=dict(led_by_comp), ma=LED_MA_PER_CH, cap=LED_CAP)
+
 # ---- power budget per rail
 rails = OrderedDict((r["id"], dict(r, loads=[], avg=0.0, peak=0.0)) for r in meta["rails"])
 CARRIER_OVERHEAD = (2.0, 3.0)   # W avg/peak for Jetson carrier board (estimate)
@@ -673,6 +703,15 @@ md.append(f"E_usable = {P['bank_wh']} Wh x {P['bank_eff']} (bank conversion/usab
 md.append(f"- Bank A (compute): t = {P['bank_wh']*P['bank_eff']:.1f} Wh / {P['rails']['A15']['avg']:.1f} W = **{P['run_a']:.1f} h**")
 md.append(f"- Bank B (everything else): t = {P['bank_wh']*P['bank_eff']:.1f} Wh / {P['rails']['B20']['avg']:.1f} W = **{P['run_b']:.1f} h**\n")
 md.append("**Conclusion:** battery endurance exceeds the human heat-stress limit (section 6) by a wide margin; the wearer, not the batteries, sets session length. Two banks isolate the computer from LED/servo transients and keep total energy under the 100 Wh-per-battery airline limit.\n")
+LD = calc["leds"]
+md.append("### LED worst case (read from the firmware)\n")
+md.append(f"Each zone at its brightness cap with every pixel lit in its configured colour. Per-pixel power = 5 V x {LD['ma']:.0f} mA per channel "
+          f"(typical WS2812B/SK6812 figure; assumption, measure in S30) x (R+G+B)/255 x cap/255. Global cap {LD['cap']}/255 (`leds.h`). "
+          "The build fails if a component's peak budget is below this.\n")
+md.append("| Firmware file | Zone | Pixels (all nodes) | Cap /255 | Worst case W | Component |\n|---|---|---:|---:|---:|---|")
+for f, z, n, cap, w, cid in LD["rows"]:
+    md.append(f"| `{f}` | {z} | {n} | {cap} | {w:.2f} | {cid} |")
+md.append(f"| **Total** | | {sum(r[2] for r in LD['rows'])} | | **{sum(r[4] for r in LD['rows']):.1f}** | |\n")
 md.append("## 2. Mass budget\n")
 md.append(f"Armor areal density: wall {WALL_CM*10:.1f} mm x {PLA_RHO} g/cm3 (PLA) x {STRUCT_FACTOR} (bosses/ribs, est.) + finish {FINISH_G_CM2} g/cm2 (est.) = **{A['areal']:.3f} g/cm2**. Surface areas are estimates from the 1.80 m layout; measure the S02 test panel to replace the density.\n")
 md.append("| ID | Armor part | qty | area cm2 (each) | mass g (each) | total g |\n|---|---|---:|---:|---:|---:|")

@@ -695,7 +695,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** 5-LED segments cut from LGT-002, mounted on the outer lens edge facing outward, behind a black baffle so no light enters the wearer's eyes. Brightness capped in firmware.
 - **Location:** Faceplate, around each eye lens
 - **Specifications:** LEDs: 5 per eye; Cap: 25% brightness
-- **Electrical:** rail LED5, 0.15 W avg / 0.3 W peak per unit (estimate unless stated)
+- **Electrical:** rail LED5, 0.15 W avg / 0.35 W peak per unit (estimate unless stated)
 - **Price source:** Cut from LGT-002 (checked -)
 - **Connects to:** [CMP-004](#cmp-004), [LGT-004](#lgt-004), [ARM-003](#arm-003), [ARM-002](#arm-002)
 
@@ -834,7 +834,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Location:** Chest centre
 - **Specifications:** LEDs: 24 x WS2812-class 5050 RGB; Max current: ~60 mA per LED at full white (1.44 A); capped in firmware
 - **Dimensions (mm):** 66 OD
-- **Electrical:** rail LED5, 1.5 W avg / 2.5 W peak per unit (estimate unless stated)
+- **Electrical:** rail LED5, 1.5 W avg / 3.5 W peak per unit (estimate unless stated)
 - **Price source:** Adafruit category listing (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [LGT-004](#lgt-004), [LGT-005](#lgt-005), [ARM-010](#arm-010)
 
@@ -844,7 +844,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** Cut-to-length addressable strip; each segment wired as a separate chain on its node.
 - **Location:** Accent seams (chest, forearms); eye and emitter segments are cut from it
 - **Specifications:** Density: 60 LED/m; Voltage: 5 V
-- **Electrical:** rail LED5, 1.0 W avg / 2.0 W peak per unit (estimate unless stated)
+- **Electrical:** rail LED5, 1.0 W avg / 7.3 W peak per unit (estimate unless stated)
 - **Connects to:** [CMP-004](#cmp-004), [LGT-004](#lgt-004), [ARM-023](#arm-023), [DEC-002](#dec-002)
 
 ### LGT-003 - Palm repulsor rings - Adafruit NeoPixel Ring 16
@@ -880,7 +880,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** 12-LED ring in the heel housing behind a diffuser, wired from the CHEST node via a leg harness with XT30/JST disconnects at the hip.
 - **Location:** Boot soles (heel housing), facing down
 - **Specifications:** LEDs: 12 RGB
-- **Electrical:** rail LED5, 0.4 W avg / 1.2 W peak per unit (estimate unless stated)
+- **Electrical:** rail LED5, 0.4 W avg / 1.35 W peak per unit (estimate unless stated)
 - **Connects to:** [CMP-004](#cmp-004), [ARM-033](#arm-033), [LGT-005](#lgt-005)
 - **Verify before buying:** Price not confirmed.
 
