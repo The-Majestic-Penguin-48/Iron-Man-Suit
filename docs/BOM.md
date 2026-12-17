@@ -15,19 +15,19 @@
 | Helmet electronics | $134.51 |
 | Sensors & cameras | $219.11 |
 | Audio & voice | $66.94 |
-| Lighting & effects | $89.85 |
+| Lighting & effects | $106.65 |
 | Actuators & mechanisms | $99.98 |
 | Cooling & ventilation | $309.85 |
 | Decorative (non-functional) weapon styling | $0.00 |
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,128.44** |
-| Suit only (excluding workshop tools) | $3,434.44 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $330.28 |
-| **Planning budget incl. shipping** | **$4,458.72** |
+| **Total (parts + tools)** | **$4,145.24** |
+| Suit only (excluding workshop tools) | $3,451.24 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $331.62 |
+| **Planning budget incl. shipping** | **$4,476.86** |
 
-Of the total, $2,482.44 is backed by a real listing seen during research and $1,646.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,534.24 is backed by a real listing seen during research and $1,611.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -140,11 +140,11 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | ID | Component | Qty | Unit | Ext. | Basis | Source | Status | Install step | 3D |
 |---|---|---:|---:|---:|---|---|---|---|---|
 | <a id="lgt-001"></a>**LGT-001** | Arc reactor - Adafruit NeoPixel Ring 24 + printed housing | 1 | $16.95 | $16.95 | listing | Adafruit / Pololu / DigiKey - [link](https://www.adafruit.com/product/1586) | planned | [S29](ASSEMBLY_MANUAL.md#s29) | [view](../index.html#c-LGT-001) |
-| <a id="lgt-002"></a>**LGT-002** | Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m | 1 | $20.00 | $20.00 | estimate | Adafruit NeoPixel strip or generic - search: *WS2812B 60 LED/m 1m strip 5V* | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-002) |
+| <a id="lgt-002"></a>**LGT-002** | Addressable LED strip, SK6812 RGB, 60 LED/m, 2 m - Pololu 2527 | 1 | $33.90 | $33.90 | listing | Pololu (or distributors listed on its page) - [link](https://www.pololu.com/product/2527) | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-002) |
 | <a id="lgt-003"></a>**LGT-003** | Palm repulsor rings - Adafruit NeoPixel Ring 16 | 2 | $9.95 | $19.90 | listing | Adafruit / Pololu - [link](https://www.adafruit.com/product/1463) | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-003) |
 | <a id="lgt-004"></a>**LGT-004** | Logic level shifter - 74AHCT125 | 4 | $1.50 | $6.00 | listing | Adafruit / DigiKey - [link](https://www.adafruit.com/products/1787) | planned | [S29](ASSEMBLY_MANUAL.md#s29) | - |
 | <a id="lgt-005"></a>**LGT-005** | Light diffusers (opal acrylic / white PETG) | 1 | $12.00 | $12.00 | estimate | Generic - search: *opal white acrylic sheet 3mm* | planned | [S29](ASSEMBLY_MANUAL.md#s29) | - |
-| <a id="lgt-006"></a>**LGT-006** | Boot thruster rings - Adafruit NeoPixel Ring 12 | 2 | $7.50 | $15.00 | estimate | Adafruit - [link](https://www.adafruit.com/product/1643) | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-006) |
+| <a id="lgt-006"></a>**LGT-006** | Boot thruster rings - Adafruit NeoPixel Ring 12 | 2 | $8.95 | $17.90 | listing | Adafruit - [link](https://www.adafruit.com/product/1643) | planned | [S30](ASSEMBLY_MANUAL.md#s30) | [view](../index.html#c-LGT-006) |
 
 ## Actuators & mechanisms (ACTUATION)
 
@@ -848,13 +848,15 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Price source:** Adafruit category listing (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [LGT-004](#lgt-004), [LGT-005](#lgt-005), [ARM-010](#arm-010)
 
-### LGT-002 - Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m
+### LGT-002 - Addressable LED strip, SK6812 RGB, 60 LED/m, 2 m - Pololu 2527
 
 - **Purpose:** Accent lighting lines and the source of the eye (HLM-003) and forearm emitter (DEC-002) segments.
-- **How it works:** Cut-to-length addressable strip; each segment wired as a separate chain on its node.
+- **How it works:** Cut-to-length addressable RGB strip; each segment wired as a separate chain on its node. All strip-cut zones use the same RGB type (firmware NEO_GRB); do not mix in RGBW strip.
 - **Location:** Accent seams (chest, forearms); eye and emitter segments are cut from it
-- **Specifications:** Density: 60 LED/m; Voltage: 5 V
+- **Specifications:** Density: 60 LED/m; Voltage: 5 V; Pixels needed: 60 (chest 30, arms 2 x 10, eyes 10) - 2 m gives 120 for spares and mistakes; Type: SK6812 RGB (GRB order), 5 V
 - **Electrical:** rail LED5, 1.0 W avg / 7.3 W peak per unit (estimate unless stated)
+- **Price source:** Pololu 2527 price table, qty 1 (search snapshot) (checked 2026-12-17)
+- **Alternatives:** Adafruit NeoPixel RGB strip, 60 LED/m (1138, sold per metre) (Same GRB order; buy 2 m.); Generic WS2812B 60 LED/m (Works with NEO_GRB; quality and colour consistency vary.)
 - **Connects to:** [CMP-004](#cmp-004), [LGT-004](#lgt-004), [ARM-023](#arm-023), [DEC-002](#dec-002)
 
 ### LGT-003 - Palm repulsor rings - Adafruit NeoPixel Ring 16
@@ -889,8 +891,9 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** Decorative 'thruster' glow (light only).
 - **How it works:** 12-LED ring in the heel housing behind a diffuser, wired from the CHEST node via a leg harness with XT30/JST disconnects at the hip.
 - **Location:** Boot soles (heel housing), facing down
-- **Specifications:** LEDs: 12 RGB
+- **Specifications:** LEDs: 12 RGB; Note: 1643 is the RGB ring (firmware NEO_GRB). The RGBW rings are 2852/2853 and need NEO_GRBW.
 - **Electrical:** rail LED5, 0.4 W avg / 1.35 W peak per unit (estimate unless stated)
+- **Price source:** Adafruit 1643 (RGB), qty 1-9 (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [ARM-033](#arm-033), [LGT-005](#lgt-005)
 - **Verify before buying:** Price not confirmed.
 

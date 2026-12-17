@@ -926,7 +926,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S29](#s29), [S26](#s26)
 
-**Installs:** [LGT-003](BOM.md#lgt-003) Palm repulsor rings - Adafruit NeoPixel Ring 16, [LGT-006](BOM.md#lgt-006) Boot thruster rings - Adafruit NeoPixel Ring 12, [LGT-002](BOM.md#lgt-002) Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m
+**Installs:** [LGT-003](BOM.md#lgt-003) Palm repulsor rings - Adafruit NeoPixel Ring 16, [LGT-006](BOM.md#lgt-006) Boot thruster rings - Adafruit NeoPixel Ring 12, [LGT-002](BOM.md#lgt-002) Addressable LED strip, SK6812 RGB, 60 LED/m, 2 m - Pololu 2527
 
 **Also uses:** [SEN-006](BOM.md#sen-006), [DEC-002](BOM.md#dec-002), [CMP-004](BOM.md#cmp-004)
 

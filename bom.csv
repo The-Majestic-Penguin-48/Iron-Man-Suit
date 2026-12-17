@@ -64,11 +64,11 @@ AUD-002,"In-helmet speaker (28-40 mm, 4 Ohm)",AUDIO,1,5,5.0,estimate,,Generic,,p
 AUD-003,"External speaker (40-50 mm, 4 Ohm, 3 W)",AUDIO,1,6,6.0,estimate,,Generic,,planned,S28,Chest plate grille
 AUD-004,I2S class-D amplifier - Adafruit MAX98357A,AUDIO,1,5.95,5.95,listing,2026-12-17,Adafruit,https://www.adafruit.com/product/3006,planned,S28,"Chest, behind AUD-003"
 LGT-001,Arc reactor - Adafruit NeoPixel Ring 24 + printed housing,LIGHTING,1,16.95,16.95,listing,2026-12-17,Adafruit / Pololu / DigiKey,https://www.adafruit.com/product/1586,planned,S29,Chest centre
-LGT-002,"Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m",LIGHTING,1,20,20.0,estimate,,Adafruit NeoPixel strip or generic,,planned,S30,"Accent seams (chest, forearms); eye and emitter segments are cut from it"
+LGT-002,"Addressable LED strip, SK6812 RGB, 60 LED/m, 2 m - Pololu 2527",LIGHTING,1,33.9,33.9,listing,2026-12-17,Pololu (or distributors listed on its page),https://www.pololu.com/product/2527,planned,S30,"Accent seams (chest, forearms); eye and emitter segments are cut from it"
 LGT-003,Palm repulsor rings - Adafruit NeoPixel Ring 16,LIGHTING,2,9.95,19.9,listing,2026-12-17,Adafruit / Pololu,https://www.adafruit.com/product/1463,planned,S30,Palms
 LGT-004,Logic level shifter - 74AHCT125,LIGHTING,4,1.5,6.0,listing,2026-12-17,Adafruit / DigiKey,https://www.adafruit.com/products/1787,planned,S29,At each node
 LGT-005,Light diffusers (opal acrylic / white PETG),LIGHTING,1,12,12.0,estimate,,Generic,,planned,S29,"Arc reactor, palms, boots, emitters"
-LGT-006,Boot thruster rings - Adafruit NeoPixel Ring 12,LIGHTING,2,7.5,15.0,estimate,,Adafruit,https://www.adafruit.com/product/1643,planned,S30,"Boot soles (heel housing), facing down"
+LGT-006,Boot thruster rings - Adafruit NeoPixel Ring 12,LIGHTING,2,8.95,17.9,listing,2026-12-17,Adafruit,https://www.adafruit.com/product/1643,planned,S30,"Boot soles (heel housing), facing down"
 ACT-001,Faceplate servos - Feetech ST3215-7.4V (STS3215) (serial bus),ACTUATION,2,20,40.0,listing,2026-12-17,Waveshare / Seeed / DFRobot,https://www.waveshare.com/st3215-servo.htm,planned,S36,"Helmet temples, one per side"
 ACT-002,Bus servo driver - Waveshare Bus Servo Adapter (A),ACTUATION,2,4.99,9.98,listing,2026-12-17,Waveshare,https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm,planned,S35,Helmet (faceplate bus) and chest (shoulder-pod bus)
 ACT-003,Shoulder pod servos - Feetech ST3215-7.4V (STS3215),ACTUATION,2,20,40.0,listing,2026-12-17,Waveshare / Seeed,https://www.waveshare.com/st3215-servo.htm,planned,S37,Inside each pauldron

@@ -116,7 +116,7 @@ under a 2 mm diffuser. The nose is solid plastic, so nothing points out of the f
 through the top window. The diffuser slides in from the rear end, which then sits against the gauntlet
 (ARM-023), so the gauntlet holds it in; a dot of glue is fine if yours rattles. Two M3 heat-set inserts in
 the floor bolt it to the gauntlet, and the strip's wires leave through the slot at the rear into the arm
-bay. The strip width (10.2 mm) and thickness (3 mm) are typical for 60 LED/m RGBW strip: measure yours and
+bay. The strip width (10.2 mm) and thickness (3 mm) are typical for 60 LED/m strip: measure yours and
 change `strip_w`/`strip_t` before printing. Brightness is capped in firmware like every other zone
 (SAFETY.md §4).
 

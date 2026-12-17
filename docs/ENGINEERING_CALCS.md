@@ -70,7 +70,7 @@ Capacity: 5.0 V x 5.5 A = 28 W -> peak utilisation 51%.
 |---|---:|---:|---:|---:|---:|
 | HLM-003 Eye LEDs (SK6812 strip segments, outward-facing) | 2 | 0.15 | 0.35 | 0.30 | 0.70 |
 | LGT-001 Arc reactor - Adafruit NeoPixel Ring 24 + printed housing | 1 | 1.50 | 3.50 | 1.50 | 3.50 |
-| LGT-002 Addressable LED strip, SK6812/WS2812B 60 LED/m, 1 m | 1 | 1.00 | 7.30 | 1.00 | 7.30 |
+| LGT-002 Addressable LED strip, SK6812 RGB, 60 LED/m, 2 m - Pololu 2527 | 1 | 1.00 | 7.30 | 1.00 | 7.30 |
 | LGT-003 Palm repulsor rings - Adafruit NeoPixel Ring 16 | 2 | 0.50 | 2.40 | 1.00 | 4.80 |
 | LGT-006 Boot thruster rings - Adafruit NeoPixel Ring 12 | 2 | 0.40 | 1.35 | 0.80 | 2.70 |
 | **Total** | | | | **4.60** | **19.00** |
@@ -241,4 +241,4 @@ Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal 
 
 ## 9. Cost
 
-Total $4,128.44 (suit only $3,434.44); +8% shipping allowance $330.28. See [BOM](BOM.md).
+Total $4,145.24 (suit only $3,451.24); +8% shipping allowance $331.62. See [BOM](BOM.md).

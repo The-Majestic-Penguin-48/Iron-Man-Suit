@@ -28,7 +28,8 @@ Nothing here was bought or measured yet.
 | Adafruit SCD-41 (5190) | $49.95 at Mouser; STEMMA QT cable not included | Verified (distributor listing) | [Mouser 485-5190](https://www.mouser.com/ProductDetail/485-5190) |
 | Adafruit MAX98357A (3006) | $5.95 (qty 1–9); 3.2 W into 4 Ω at 5 V | Verified (listing) | [adafruit.com/products/3006](https://www.adafruit.com/products/3006) |
 | Adafruit 166 round FSR | now the Alpha MF01A-N-221-A01 (replaces the Interlink 402), $3.95, ~0.3–10 N | Verified (listing) | [adafruit.com/product/166](https://www.adafruit.com/products/166) |
-| NeoPixel Ring 12 RGB (1643) | price not confirmed (search snippet ambiguous); RGBW versions 2852/2853 ~$9.50–9.95, 37 mm dia | Unverified (1643 price) | [adafruit.com/products/1643](https://www.adafruit.com/products/1643); [2852](https://www.adafruit.com/products/2852) |
+| NeoPixel Ring 12 RGB (1643) | $8.95 (qty 1–9); RGB, so firmware uses NEO_GRB. RGBW versions are 2852/2853 (~$9.50) and would need NEO_GRBW | Verified (listing) | [adafruit.com/products/1643](https://www.adafruit.com/products/1643); [2852](https://www.adafruit.com/products/2852) |
+| Pololu SK6812 RGB strip 60 LED/m | 2 m (2527) $33.90, 1 m (2529) $37.53 at qty 1 — the 2 m strip is cheaper; 60 px are needed so 1 m leaves no spares | Verified (listing) | [pololu.com/product/2527](https://www.pololu.com/product/2527); [2529](https://www.pololu.com/product/2529) |
 | Adafruit 74AHCT125 (1787) | $1.50 (qty 1–9) | Verified (listing) | [adafruit.com/products/1787](https://www.adafruit.com/products/1787) |
 | Waveshare SN65HVD230 CAN board | $4.99, 3.0–3.6 V supply | Verified (manufacturer store) | [waveshare.com](https://www.waveshare.com/product/iot-communication/wired-comm-converter/rs232-rs485-can-dali2/sn65hvd230-can-board.htm) |
 | INA260 | $9.95, integrated 2 mΩ shunt, I2C | Verified | [adafruit.com/product/4226](https://www.adafruit.com/product/4226) |
@@ -42,7 +43,6 @@ Nothing here was bought or measured yet.
 | BNO085 | $24.95 | Verified (Mouser listing) | [adafruit.com/product/4754](https://www.adafruit.com/product/4754) |
 | VL53L1X | $14.95 | Verified | [adafruit.com/product/3967](https://www.adafruit.com/product/3967) |
 | NeoPixel Ring 24 / 16 | $16.95 / $9.95 | Verified | [1586](https://www.adafruit.com/product/1586), [1463](https://www.adafruit.com/product/1463) |
-| NeoPixel Ring 12 | Adafruit 1643, price | Estimate (price) | [adafruit.com/product/1643](https://www.adafruit.com/product/1643) |
 | Noctua NF-A4x10 5V PWM | $16–36 retail; 8.9 m³/h max airflow, 1.95 mm H₂O, 0–5000 rpm, 0.07 A / 0.35 W max, 5.5 V max (the non-PWM 5 V model is 8.2 m³/h, which the first calcs wrongly used) | Verified (Noctua specification page) | [noctua.at spec](https://www.noctua.at/en/products/nf-a4x10-5v-pwm/specifications) |
 | Ergodyne Chill-Its 6260 PCM vest | $203.85 | Verified | [ergodyne.com](https://www.ergodyne.com/chill-its-6260-lightweight-phase-change-cooling-vest-rechargeable-ice-packs) |
 | Arducam USB IMX219 | ~$46–52 depending on variant | Verified (range) | [arducam.com](https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/) |

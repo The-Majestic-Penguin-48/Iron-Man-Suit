@@ -87,8 +87,9 @@ static void co2Poll() {          // non-blocking: ask "ready?", read when ready 
 // ---------------- other peripherals
 // HLM-003: 2 x 5 px cut from LGT-002, outward-facing behind a baffle. Capped at 25 % (64/255)
 // whatever level JARVIS asks for. Pixel type must match the strip bought for LGT-002:
-// NEO_GRBW for SK6812 RGBW, NEO_GRB for WS2812B.
-static Zone eyes(10, PIN_EYES, 200, 230, 255, NEO_GRBW + NEO_KHZ800, 64);
+// Cut from LGT-002 (SK6812 RGB, GRB order) like every other strip zone. Only use NEO_GRBW if you
+// deliberately buy RGBW strip for the eyes - a wrong type shows garbled colours.
+static Zone eyes(10, PIN_EYES, 200, 230, 255, NEO_GRB + NEO_KHZ800, 64);
 static Adafruit_BNO08x imu(-1);
 static sh2_SensorValue_t imuVal;
 static int16_t ypr[3];

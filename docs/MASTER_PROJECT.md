@@ -65,16 +65,16 @@ Details: power and data diagrams `docs/diagrams/D-POWER.svg`, `D-BUS.svg`, helme
 | Helmet electronics | $134.51 |
 | Sensors & cameras | $219.11 |
 | Audio & voice | $66.94 |
-| Lighting & effects | $89.85 |
+| Lighting & effects | $106.65 |
 | Actuators & mechanisms | $99.98 |
 | Cooling & ventilation | $309.85 |
 | Decorative (non-functional) weapon styling | $0.00 |
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total** | **$4,128.44** |
-| Suit only (no tools) | $3,434.44 |
-| With 8 % shipping allowance | $4,458.72 |
+| **Total** | **$4,145.24** |
+| Suit only (no tools) | $3,451.24 |
+| With 8 % shipping allowance | $4,476.86 |
 <!-- /generated:cost -->
 
 $2,271.80 of the total is backed by listings seen during research (2026-12-17); $1,883.00 is estimate.
