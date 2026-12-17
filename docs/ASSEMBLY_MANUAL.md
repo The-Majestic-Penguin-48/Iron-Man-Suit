@@ -558,9 +558,9 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 1. Charge both banks fully; record charge time.
 2. Configure one HUSB238 for 15 V and one for 20 V (jumper/resistor per Adafruit guide); label them A15 and B20.
-3. Measure open-circuit voltage, then load: A15 with ~2 A (7.5 Ohm 50 W or electronic load), B20 with ~1 A.
+3. Measure open-circuit voltage at the barrel plug of the finished A15 lead (centre pin must be positive), then load: A15 with 2.5 A for 10 minutes (the computed 37 W peak; 6 Ohm 50 W resistor or an electronic load), B20 with ~1 A. A passive USB-to-barrel cable without a PD trigger only gives 5 V and will not start the Jetson.
 4. Record the voltage under load; A15 must stay between 14.25 and 15.75 V.
-5. If a bank does not offer a 15 V PDO, use the 20 V contract + a buck/limiter verified below 19.5 V, or choose another bank (update PWR-001).
+5. Anker lists a 15 V 3 A PDO for the 737; if your unit does not hold it under load, use the 20 V contract + a buck verified below 19.5 V, or choose another bank (update PWR-001). The bank also offers 28 V, but the HUSB238 can only request up to 20 V, so a 28 V contract cannot be negotiated by this lead.
 
 ![D-POWER](diagrams/power.svg)
 
