@@ -15,9 +15,11 @@ struct Zone {
   proto::LedMode mode = proto::M_IDLE;
   uint8_t level = 90;          // 0..255 requested
   uint32_t modeStart = 0;
+  uint8_t cap;                 // hard brightness ceiling for this zone, 0..255 (never above LED_MAX_BRIGHTNESS)
 
-  Zone(uint16_t n, int pin, uint8_t r_, uint8_t g_, uint8_t b_, neoPixelType t = NEO_GRB + NEO_KHZ800)
-      : strip(n, pin, t), r(r_), g(g_), b(b_) {}
+  Zone(uint16_t n, int pin, uint8_t r_, uint8_t g_, uint8_t b_, neoPixelType t = NEO_GRB + NEO_KHZ800,
+       uint8_t cap_ = LED_MAX_BRIGHTNESS)
+      : strip(n, pin, t), r(r_), g(g_), b(b_), cap(cap_ < LED_MAX_BRIGHTNESS ? cap_ : LED_MAX_BRIGHTNESS) {}
 
   void begin() { strip.begin(); strip.clear(); strip.show(); }
 
@@ -39,7 +41,7 @@ struct Zone {
         break;
       case proto::M_ALERT: k = ((t / 700) % 2) ? 1.0f : 0.25f; break;      // slow blink, 0.7 Hz (no strobe)
     }
-    uint16_t bright = uint16_t(k * level * LED_MAX_BRIGHTNESS / 255);
+    uint16_t bright = uint16_t(k * level * cap / 255);
     uint8_t rr = r, gg = g, bb = b;
     if (mode == proto::M_ALERT) { rr = 255; gg = 120; bb = 0; }
     for (uint16_t i = 0; i < n; i++) {

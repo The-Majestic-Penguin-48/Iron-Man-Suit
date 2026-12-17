@@ -44,6 +44,10 @@ def test_safety_table_matches_code(cfg):
                                                      fw_const(("firmware", "include", "face_logic.h"), "STALL_MS")]
     assert nums(t["Shoulder-pod torque limit"])[0] * 10 == fw_const(("firmware", "src", "chest.cpp"), "POD_TORQUE_PERMILLE")
     assert nums(t["Shoulder-pod stall stop"])[0] * 10 == fw_const(("firmware", "src", "chest.cpp"), "POD_STALL_PERMILLE")
+    leds = read("firmware", "include", "leds.h")
+    assert nums(t["LED brightness cap (all zones)"])[0] == int(re.search(r"#define LED_MAX_BRIGHTNESS (\d+)", leds).group(1))
+    eyes = re.search(r"static Zone eyes\(([^;]*)\);", read("firmware", "src", "helmet.cpp")).group(1)
+    assert nums(t["Eye LED brightness cap (outward-facing, baffled)"])[0] == int(eyes.split(",")[-1])
 
 
 def test_min_fan_duty_matches_intents():

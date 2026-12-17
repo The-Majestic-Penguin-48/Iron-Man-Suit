@@ -87,6 +87,8 @@ rating, the helmet is not a crash or hard hat, and nothing in it protects agains
 | In-helmet volume | ≤ 0.6 of full scale | JARVIS |
 | HUD clear centre | 30° | JARVIS HUD |
 | Eye lens visible-light transmission | ≥ 50 % | lens purchase spec |
+| LED brightness cap (all zones) | 150 of 255 | node firmware (`leds.h`) |
+| Eye LED brightness cap (outward-facing, baffled) | 64 of 255 (25 %) | helmet firmware |
 
 `jarvis/tests/test_protocol_sync.py` fails if firmware and `config.yaml` disagree on the CO2 and
 fan thresholds, and `jarvis/tests/test_safety_doc.py` fails if this table disagrees with them. `config.load()` refuses to start if `faceplate_close_needs_button` is not `true`.
