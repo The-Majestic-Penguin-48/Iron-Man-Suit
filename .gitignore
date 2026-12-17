@@ -7,3 +7,5 @@ cad/scans/
 models/
 .pytest_cache/
 .DS_Store
+firmware/.pio/
+.pytest_cache/

@@ -158,6 +158,8 @@ class SimHub(HubLink):
             elif arg == "close":
                 if not self.btn_close:      # node firmware enforces hold-to-run too
                     return False, "button_not_held"
+                if self.co2 >= 1500 or "HELMET" in self.dead_nodes:
+                    return False, "unsafe"          # helmet node: CO2_CLOSE_BLOCK_PPM
                 self.face_target = 0.0
             elif arg == "stop":
                 self.face_target = self.face_pos

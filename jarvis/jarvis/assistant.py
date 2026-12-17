@@ -105,7 +105,15 @@ class Assistant:
         msgs = {"face_stalled": "The faceplate hit something and stopped. It is opening again.",
                 "face_manual_release": "Manual faceplate release used.",
                 "estop": "Emergency stop pressed.",
-                "fall": "That looked like a fall. Are you all right?"}
+                "fall": "That looked like a fall. Are you all right?",
+                "sensor_fail": "A sensor stopped responding. Check the self test.",
+                "pod_stalled": "A shoulder pod hit something and stopped."}
+        if e == "auto_open":
+            why = {"co2": "CO2 was high", "fan": "a fan stopped", "bus_silent": "the helmet lost the bus",
+                   "host_lost": "the hub lost contact with me", "sensor": "the CO2 sensor went quiet",
+                   "estop": "the emergency stop was pressed"}.get(m.get("why"), "a safety rule fired")
+            self.say(f"The helmet opened the faceplate on its own because {why}.", urgent=True)
+            return
         if e in msgs:
             self.say(msgs[e], urgent=e in ("face_stalled", "fall", "estop"))
 

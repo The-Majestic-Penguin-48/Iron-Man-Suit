@@ -23,7 +23,7 @@ jetson = [
   "ultralytics>=8.1",       # object detection (export to TensorRT on the Jetson)
 ]
 # Optional cloud fallback for open questions when online. Never used for suit control.
-cloud = ["anthropic>=1.0"]
+cloud = ["anthropic"]           # recent SDK with the beta fallbacks parameter
 dev = ["pytest>=7"]
 
 [project.scripts]
