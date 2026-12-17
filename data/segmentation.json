@@ -1,0 +1,1076 @@
+{
+ "ARM-001": {
+  "note": "Helmet split so every piece fits the 256 mm bed; seams follow the panel lines.",
+  "panels": [
+   [
+    "CRF",
+    "Crown front",
+    5,
+    {
+     "b": 4,
+     "k": 2
+    }
+   ],
+   [
+    "CRR",
+    "Crown rear",
+    5,
+    {
+     "b": 4,
+     "k": 2
+    }
+   ],
+   [
+    "CHL",
+    "Cheek left",
+    3,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "CHR",
+    "Cheek right",
+    3,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "JAW",
+    "Jaw / chin",
+    3,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "NGD",
+    "Rear neck guard",
+    2,
+    {
+     "b": 3
+    }
+   ],
+   [
+    "EAL",
+    "Ear disc left",
+    0.5,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "EAR",
+    "Ear disc right",
+    0.5,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "BRW",
+    "Brow ridge",
+    1,
+    {
+     "b": 2,
+     "g": 1
+    }
+   ],
+   [
+    "MOH",
+    "Crown centre ridge",
+    0.8,
+    {
+     "b": 3
+    }
+   ],
+   [
+    "ILF",
+    "Inner liner frame (padding + headband mount)",
+    1.2,
+    {
+     "b": 6
+    }
+   ]
+  ]
+ },
+ "ARM-002": {
+  "note": "Faceplate: outer shell in two pieces glued and bolted to an inner frame that carries the hinge arms.",
+  "panels": [
+   [
+    "UPR",
+    "Faceplate upper (eyes, forehead)",
+    3,
+    {
+     "b": 2,
+     "g": 1
+    }
+   ],
+   [
+    "LWR",
+    "Faceplate lower (mouth)",
+    2,
+    {
+     "b": 2,
+     "g": 1
+    }
+   ],
+   [
+    "IFR",
+    "Inner frame (hinge arm mounts)",
+    1.5,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "EYL",
+    "Eye frame left (holds ARM-003 + mesh)",
+    0.3,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "EYR",
+    "Eye frame right",
+    0.3,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "MGR",
+    "Mouth grille insert (air path)",
+    0.4,
+    {
+     "b": 2
+    }
+   ]
+  ]
+ },
+ "ARM-010": {
+  "note": "Chest is 420 mm wide, so it is split at the reactor surround and the pec lines.",
+  "panels": [
+   [
+    "RSU",
+    "Reactor surround (holds LGT-001 housing)",
+    3,
+    {
+     "b": 6
+    }
+   ],
+   [
+    "PUL",
+    "Upper pec left",
+    3,
+    {
+     "b": 4,
+     "k": 2
+    }
+   ],
+   [
+    "PUR",
+    "Upper pec right",
+    3,
+    {
+     "b": 4,
+     "k": 2
+    }
+   ],
+   [
+    "PLL",
+    "Lower pec left",
+    2,
+    {
+     "b": 4,
+     "k": 1
+    }
+   ],
+   [
+    "PLR",
+    "Lower pec right",
+    2,
+    {
+     "b": 4,
+     "k": 1
+    }
+   ],
+   [
+    "RBL",
+    "Side rib panel left",
+    1.5,
+    {
+     "b": 3,
+     "m": 2
+    }
+   ],
+   [
+    "RBR",
+    "Side rib panel right",
+    1.5,
+    {
+     "b": 3,
+     "m": 2
+    }
+   ],
+   [
+    "CTL",
+    "Collar trim left",
+    0.7,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "CTR",
+    "Collar trim right",
+    0.7,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "SAL",
+    "Accent-light channel left (LGT-002)",
+    0.4,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "SAR",
+    "Accent-light channel right",
+    0.4,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "IMF",
+    "Inner mounting frame to vest (STR-002)",
+    1.5,
+    {
+     "b": 6,
+     "s": 4
+    }
+   ]
+  ]
+ },
+ "ARM-011": {
+  "note": "Back plate covers the back module; the access hatch opens without tools.",
+  "panels": [
+   [
+    "UPL",
+    "Upper back left",
+    3,
+    {
+     "b": 4,
+     "k": 2
+    }
+   ],
+   [
+    "UPR",
+    "Upper back right",
+    3,
+    {
+     "b": 4,
+     "k": 2
+    }
+   ],
+   [
+    "LOL",
+    "Lower back left",
+    3,
+    {
+     "b": 4,
+     "k": 1
+    }
+   ],
+   [
+    "LOR",
+    "Lower back right",
+    3,
+    {
+     "b": 4,
+     "k": 1
+    }
+   ],
+   [
+    "SPN",
+    "Spine panel",
+    2,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "VTL",
+    "Fan vent grille left (PETG)",
+    0.5,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "VTR",
+    "Fan vent grille right (PETG)",
+    0.5,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "HAT",
+    "Access hatch (magnetic, opens by hand)",
+    1.5,
+    {
+     "m": 6
+    }
+   ],
+   [
+    "FMT",
+    "Flap mount pads (DEC-004)",
+    0.3,
+    {
+     "b": 4
+    }
+   ]
+  ]
+ },
+ "ARM-012": {
+  "note": "Three articulated bands, each in three pieces, riveted to elastic so the wearer can bend and sit.",
+  "panels": [
+   [
+    "B1L",
+    "Abdomen band 1 left",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B1C",
+    "Abdomen band 1 centre",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B1R",
+    "Abdomen band 1 right",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B2L",
+    "Abdomen band 2 left",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B2C",
+    "Abdomen band 2 centre",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B2R",
+    "Abdomen band 2 right",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B3L",
+    "Abdomen band 3 left",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B3C",
+    "Abdomen band 3 centre",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ],
+   [
+    "B3R",
+    "Abdomen band 3 right",
+    1,
+    {
+     "r": 2,
+     "e": 12
+    }
+   ]
+  ]
+ },
+ "ARM-013": {
+  "note": "Pelvis hangs from the hip belt (STR-003); hip and butt plates pivot on Chicago screws so sitting stays possible.",
+  "panels": [
+   [
+    "BFL",
+    "Belt front left",
+    1.5,
+    {
+     "b": 2,
+     "s": 2
+    }
+   ],
+   [
+    "BFR",
+    "Belt front right",
+    1.5,
+    {
+     "b": 2,
+     "s": 2
+    }
+   ],
+   [
+    "BRL",
+    "Belt rear left",
+    1.5,
+    {
+     "b": 2,
+     "s": 2
+    }
+   ],
+   [
+    "BRR",
+    "Belt rear right",
+    1.5,
+    {
+     "b": 2,
+     "s": 2
+    }
+   ],
+   [
+    "BKC",
+    "Belt buckle cover",
+    0.5,
+    {
+     "m": 2
+    }
+   ],
+   [
+    "COD",
+    "Codpiece",
+    1.5,
+    {
+     "r": 2,
+     "e": 20
+    }
+   ],
+   [
+    "HPL",
+    "Hip plate left",
+    1.2,
+    {
+     "r": 2
+    }
+   ],
+   [
+    "HPR",
+    "Hip plate right",
+    1.2,
+    {
+     "r": 2
+    }
+   ],
+   [
+    "BTL",
+    "Butt plate left",
+    1.3,
+    {
+     "r": 2,
+     "e": 15
+    }
+   ],
+   [
+    "BTR",
+    "Butt plate right",
+    1.3,
+    {
+     "r": 2,
+     "e": 15
+    }
+   ]
+  ]
+ },
+ "ARM-014": {
+  "note": "Collar in four segments on elastic so it moves with the head.",
+  "panels": [
+   [
+    "FRT",
+    "Collar front",
+    1,
+    {
+     "r": 2,
+     "e": 10
+    }
+   ],
+   [
+    "REA",
+    "Collar rear",
+    1,
+    {
+     "r": 2,
+     "e": 10
+    }
+   ],
+   [
+    "SDL",
+    "Collar side left",
+    0.8,
+    {
+     "r": 2
+    }
+   ],
+   [
+    "SDR",
+    "Collar side right",
+    0.8,
+    {
+     "r": 2
+    }
+   ]
+  ]
+ },
+ "ARM-020": {
+  "note": "Per side: cap plus three overlapping bands on elastic (lamellar) so the arm can rise.",
+  "panels": [
+   [
+    "CAP",
+    "Pauldron cap",
+    3,
+    {
+     "b": 2,
+     "s": 2
+    }
+   ],
+   [
+    "LB1",
+    "Lamellar band 1",
+    1.2,
+    {
+     "r": 2,
+     "e": 10
+    }
+   ],
+   [
+    "LB2",
+    "Lamellar band 2",
+    1.1,
+    {
+     "r": 2,
+     "e": 10
+    }
+   ],
+   [
+    "LB3",
+    "Lamellar band 3",
+    1.0,
+    {
+     "r": 2,
+     "e": 10
+    }
+   ],
+   [
+    "PMT",
+    "Pod mount plate (DEC-001 base)",
+    0.6,
+    {
+     "b": 4
+    }
+   ]
+  ]
+ },
+ "ARM-021": {
+  "note": "Clam-shell per arm, closed with magnets; hung from the pauldron, not strapped tight.",
+  "panels": [
+   [
+    "FRH",
+    "Upper arm front half",
+    2,
+    {
+     "m": 3,
+     "h": 20
+    }
+   ],
+   [
+    "RRH",
+    "Upper arm rear half",
+    2,
+    {
+     "m": 3
+    }
+   ],
+   [
+    "BTR",
+    "Bicep trim ring",
+    0.6,
+    {
+     "g": 1
+    }
+   ]
+  ]
+ },
+ "ARM-022": {
+  "note": "Floating elbow cop on elastic.",
+  "panels": [
+   [
+    "COP",
+    "Elbow cop",
+    1,
+    {
+     "e": 30,
+     "r": 2
+    }
+   ],
+   [
+    "INR",
+    "Inner elbow guard (TPU)",
+    0.4,
+    {
+     "e": 20
+    }
+   ]
+  ]
+ },
+ "ARM-023": {
+  "note": "Gauntlet: two halves, a wrist ring and a removable cover over the node bay.",
+  "panels": [
+   [
+    "OUT",
+    "Gauntlet outer half (dorsal, node bay)",
+    2.5,
+    {
+     "b": 4,
+     "m": 3
+    }
+   ],
+   [
+    "INN",
+    "Gauntlet inner half",
+    2,
+    {
+     "m": 3
+    }
+   ],
+   [
+    "WRR",
+    "Wrist ring",
+    0.6,
+    {
+     "b": 2
+    }
+   ],
+   [
+    "BAY",
+    "Node bay cover",
+    0.6,
+    {
+     "b": 4
+    }
+   ]
+  ]
+ },
+ "ARM-024": {
+  "note": "Per hand: plates glued to the glove; each finger plate is separate so the fingers still bend.",
+  "panels": [
+   [
+    "IP",
+    "Index proximal plate",
+    0.35,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "IM",
+    "Index middle plate",
+    0.25,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "ID",
+    "Index distal plate",
+    0.2,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "MP",
+    "Middle proximal plate",
+    0.35,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "MM",
+    "Middle middle plate",
+    0.25,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "MD",
+    "Middle distal plate",
+    0.2,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "RP",
+    "Ring proximal plate",
+    0.35,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "RM",
+    "Ring middle plate",
+    0.25,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "RD",
+    "Ring distal plate",
+    0.2,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "PP",
+    "Little proximal plate",
+    0.35,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "PM",
+    "Little middle plate",
+    0.25,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "PD",
+    "Little distal plate",
+    0.2,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "TP",
+    "Thumb proximal plate",
+    0.35,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "TD",
+    "Thumb distal plate",
+    0.25,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "TM",
+    "Thumb metacarpal plate",
+    0.4,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "KI",
+    "Knuckle plate index",
+    0.3,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "KM",
+    "Knuckle plate middle",
+    0.3,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "KR",
+    "Knuckle plate ring",
+    0.3,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "KP",
+    "Knuckle plate little",
+    0.3,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "BHU",
+    "Back-of-hand plate upper",
+    1.2,
+    {
+     "g": 1,
+     "h": 6
+    }
+   ],
+   [
+    "BHL",
+    "Back-of-hand plate lower",
+    1.0,
+    {
+     "g": 1
+    }
+   ],
+   [
+    "PLM",
+    "Palm plate (carries the LGT-003 bezel)",
+    1.0,
+    {
+     "g": 1,
+     "b": 2
+    }
+   ],
+   [
+    "WCA",
+    "Wrist cuff half A",
+    0.5,
+    {
+     "m": 1
+    }
+   ],
+   [
+    "WCB",
+    "Wrist cuff half B",
+    0.5,
+    {
+     "m": 1
+    }
+   ]
+  ]
+ },
+ "ARM-030": {
+  "note": "Thigh is 300 mm long, so each side is split top/bottom and front/rear, plus an outer strip.",
+  "panels": [
+   [
+    "FUP",
+    "Thigh front upper",
+    2,
+    {
+     "k": 1,
+     "b": 2
+    }
+   ],
+   [
+    "FLO",
+    "Thigh front lower",
+    2,
+    {
+     "k": 1
+    }
+   ],
+   [
+    "RUP",
+    "Thigh rear upper",
+    2,
+    {
+     "k": 1,
+     "m": 2
+    }
+   ],
+   [
+    "RLO",
+    "Thigh rear lower",
+    2,
+    {
+     "k": 1,
+     "m": 2
+    }
+   ],
+   [
+    "OST",
+    "Outer strip (hanger to hip belt)",
+    0.8,
+    {
+     "b": 2,
+     "s": 2
+    }
+   ]
+  ]
+ },
+ "ARM-031": {
+  "note": "Knee cop with upper and lower flares on elastic.",
+  "panels": [
+   [
+    "COP",
+    "Knee cop",
+    1.2,
+    {
+     "e": 35,
+     "r": 2
+    }
+   ],
+   [
+    "UFL",
+    "Upper flare",
+    0.5,
+    {
+     "r": 2
+    }
+   ],
+   [
+    "LFL",
+    "Lower flare",
+    0.5,
+    {
+     "r": 2
+    }
+   ]
+  ]
+ },
+ "ARM-032": {
+  "note": "Shin clam-shell, split top/bottom for the bed.",
+  "panels": [
+   [
+    "FUP",
+    "Shin front upper",
+    2,
+    {
+     "k": 1,
+     "m": 2
+    }
+   ],
+   [
+    "FLO",
+    "Shin front lower",
+    2,
+    {
+     "k": 1,
+     "m": 2
+    }
+   ],
+   [
+    "CUP",
+    "Calf upper",
+    1.8,
+    {
+     "k": 1
+    }
+   ],
+   [
+    "CLO",
+    "Calf lower",
+    1.8,
+    {
+     "k": 1
+    }
+   ]
+  ]
+ },
+ "ARM-033": {
+  "note": "Boot cover built over a real shoe; the shoe sole stays on the ground.",
+  "panels": [
+   [
+    "TOE",
+    "Toe cap",
+    2,
+    {
+     "h": 10
+    }
+   ],
+   [
+    "INS",
+    "Instep plate",
+    1.5,
+    {
+     "r": 2
+    }
+   ],
+   [
+    "HEL",
+    "Heel housing (LGT-006 ring + diffuser)",
+    1.5,
+    {
+     "b": 4
+    }
+   ],
+   [
+    "ACF",
+    "Ankle cuff front",
+    0.8,
+    {
+     "m": 2
+    }
+   ],
+   [
+    "ACR",
+    "Ankle cuff rear",
+    0.8,
+    {
+     "m": 2
+    }
+   ],
+   [
+    "SDL",
+    "Side plate inner",
+    0.8,
+    {
+     "h": 8
+    }
+   ],
+   [
+    "SDR",
+    "Side plate outer",
+    0.8,
+    {
+     "h": 8
+    }
+   ]
+  ]
+ }
+}

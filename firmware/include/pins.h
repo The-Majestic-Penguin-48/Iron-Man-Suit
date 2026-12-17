@@ -10,7 +10,7 @@
 #define PIN_SCL 9
 
 #if defined(ROLE_HUB)
-#define PIN_ESTOP_SENSE 1   // PWR-009 2nd NC contact to GND. LOW = released (normal); HIGH = pressed OR wire broken
+#define PIN_ESTOP_SENSE 1   // PWR-009 3rd NC contact to GND (contacts 1+2 cut LED5/S6 VIN). LOW = released (normal); HIGH = pressed OR wire broken
 #define PIN_BACKFAN_PWM_A 10  // CLG-003 x2, 25 kHz PWM
 #define PIN_BACKFAN_PWM_B 11
 #define PIN_BACKFAN_TACH_A 12 // open collector, 10k pull-up to 3V3
