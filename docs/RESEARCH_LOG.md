@@ -1,0 +1,79 @@
+# Research log — rev 0.1.0 (research done 2026-12-17)
+
+How to read this: **Verified** = seen on a manufacturer/retailer page or datasheet during research
+(as a search-result snapshot; prices change). **Reported** = from a review, forum or article, not the
+manufacturer. **Estimate** = engineering assumption, to be replaced by a measurement at the step listed.
+Nothing here was bought or measured yet.
+
+## 1. Facts used in the design
+
+| Topic | Fact used | Status | Source |
+|---|---|---|---|
+| Jetson Orin Nano Super Dev Kit | $249 | Verified (price) | NVIDIA announcement / [SparkFun listing](https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html) |
+| Jetson power input | DC barrel jack 9–20 V; USB-C port is data only (cannot power the kit) | Reported (NVIDIA developer forum answers) | NVIDIA developer forums |
+| Jetson display out | DisplayPort on the dev kit, no USB-C video | Verified (dev kit spec) | NVIDIA dev kit page |
+| Jetson mass ~174 g | used in the mass budget | Reported (forum; may be module-only) | weigh on arrival (S22) |
+| XREAL One | $499 US, ~84 g, USB-C DP-alt input | Reported (reviews) | TechRadar / Tom's Hardware reviews; [XREAL store](https://us.shop.xreal.com/) |
+| XREAL Adapter (HDMI → glasses) | ~$49, needed because the Jetson has no USB-C video | Reported (older article) — **must verify availability and One compatibility** | XREAL store; bench test S32 |
+| Anker 737 Power Bank (PowerCore 24K) | 86.4 Wh, $109.99, USB-C PD up to 140 W | Verified (listing) | [anker.com A1289](https://www.anker.com/products/a1289) |
+| 15 V fixed PDO on the Anker 737 | needed for Bank A | **Unverified** — bench test S18 | — |
+| Adafruit HUSB238 PD trigger | $5.95, selectable 5–20 V | Verified | [adafruit.com/product/5807](https://www.adafruit.com/product/5807) |
+| Pololu D36V50F5 | $39.95, 5 V 5.5 A buck, EN pin | Verified | [pololu.com/product/4091](https://www.pololu.com/product/4091) |
+| Pololu D36V50F6 | 6 V version, price assumed same family | Estimate (price) | [pololu.com/product/4092](https://www.pololu.com/product/4092) |
+| INA260 | $9.95, integrated 2 mΩ shunt, I2C | Verified | [adafruit.com/product/4226](https://www.adafruit.com/product/4226) |
+| ESP32-S3-DevKitC-1-N8R8 | ~$20.57 | Verified (regional listing) | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) |
+| Feetech STS3215 | 19.5 kg·cm stall at 7.4 V, ~$20, serial bus, position/load feedback | Verified (datasheet values via Seeed/Waveshare) | [waveshare.com/st3215-servo.htm](https://www.waveshare.com/st3215-servo.htm) |
+| Waveshare Bus Servo Adapter (A) | $4.99 | Verified | [waveshare.com](https://www.waveshare.com/product/modules/bus-servo-adapter-a.htm) |
+| STS register map (torque limit 48, position 56, load 60 …) | used in `firmware/include/stservo.h` | Reported (Feetech SCServo library headers) — verify in S35 | Feetech/Waveshare SCServo library |
+| ReSpeaker XVF3800 USB 4-mic | $49.99 launch price, on-board AEC/beamforming | Verified (Seeed) / price varies | [Seeed wiki](https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/) |
+| MLX90640 55° | Adafruit 4407, $74.95 (4469 is the 110° version) | Verified | [adafruit.com/product/4407](https://www.adafruit.com/product/4407) |
+| BME688 | $19.95 | Verified | [adafruit.com/product/5046](https://www.adafruit.com/product/5046) |
+| BNO085 | $24.95 | Verified (Mouser listing) | [adafruit.com/product/4754](https://www.adafruit.com/product/4754) |
+| VL53L1X | $14.95 | Verified | [adafruit.com/product/3967](https://www.adafruit.com/product/3967) |
+| NeoPixel Ring 24 / 16 | $16.95 / $9.95 | Verified | [1586](https://www.adafruit.com/product/1586), [1463](https://www.adafruit.com/product/1463) |
+| NeoPixel Ring 12 | Adafruit 1643, price | Estimate (price) | [adafruit.com/product/1643](https://www.adafruit.com/product/1643) |
+| Noctua NF-A4x10 5V PWM | $16–36 retail; ~8.2 m³/h free air | Verified (listings); airflow is nominal free-air | [noctua.at](https://www.noctua.at/en/products/nf-a4x10-5v-pwm) |
+| Ergodyne Chill-Its 6260 PCM vest | $203.85 | Verified | [ergodyne.com](https://www.ergodyne.com/chill-its-6260-lightweight-phase-change-cooling-vest-rechargeable-ice-packs) |
+| Arducam USB IMX219 | ~$46–52 depending on variant | Verified (range) | [arducam.com](https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/) |
+| Bambu Lab P1S | $349 holiday sale (reported Dec 2026), 256³ mm | Reported | [bambulab.com](https://bambulab.com/) and 3D-printing press |
+| SCD41 CO2 | 400–5000 ppm range, I2C 0x62, 5 s periodic mode; commands 0x21B1 / 0xE4B8 / 0xEC05, CRC-8 poly 0x31 init 0xFF | Datasheet values from memory of the Sensirion datasheet — **verify against the current datasheet** in S26 | Sensirion SCD4x datasheet |
+| CO2 exposure | 5000 ppm commonly used as 8-h occupational limit | Widely published (OSHA/HSE) | — |
+| Heat index | NOAA Rothfusz regression | Published formula | NOAA/NWS |
+
+## 2. Engineering estimates (replace with measurements)
+
+| Estimate | Value | Replace at |
+|---|---|---|
+| Armor areal density | 0.273 g/cm² (1.6–2 mm PLA/PETG walls) | weigh printed parts (S06–S09) |
+| Buck efficiency | 90 % | S21 |
+| Jetson average power | 12 W | S22 / S47 logging |
+| Bank usable fraction | 85 % | S18 discharge test |
+| Fan system derate | 0.5 of free-air | S38 flow/CO2 test |
+| Helmet air volume | 4 L | S38 |
+| Wearer CO2 output | 0.25 / 0.5 / 1.0 L/min (rest/standing/walking) | literature ranges; S38 measures result |
+| PCM vest capacity | ~200 kJ | S47 |
+| STS3215 torque at 6 V | scales with voltage (15.8 kg·cm) | S35 force gauge |
+| LLM/STT/vision memory and latency | JARVIS_ARCHITECTURE §5 | S39–S41 |
+
+## 3. Alternatives considered
+
+| Need | Chosen | Alternatives and why not (yet) |
+|---|---|---|
+| Main computer | Jetson Orin Nano Super | Raspberry Pi 5 + AI HAT (cheaper, but no room for local LLM + STT + vision together); mini PC (heavier, hotter, more power) |
+| HUD | XREAL One + adapter | Viture / Rokid glasses (same USB-C DP issue); helmet-mounted micro display + optics (custom optics work); phone in helmet (weight, blocks view) |
+| Power | 2 × Anker 737 | DIY 4S Li-ion + BMS (needs professional review); V-mount camera batteries (heavy, 14.8 V, more expensive) |
+| Body bus | CAN + ESP32-S3 nodes | RS-485 (similar; CAN has arbitration and hardware CRC built in); I2C extenders (fragile) |
+| Faceplate actuator | STS3215 bus servos | PWM servos (no load feedback for stall detection); linear actuators (bulk) |
+| Cooling | PCM vest + helmet fans | liquid-cooled shirt with pump (more effective, more weight and failure modes — candidate for MK2) |
+| Speech | faster-whisper + Piper + openWakeWord | Vosk (lighter, less accurate); cloud STT (needs network) |
+| Local LLM | Llama 3.2 3B via Ollama | Qwen/Phi small models (similar class; swap freely in config) |
+
+## 4. Open questions
+
+1. Does the XREAL Adapter still ship, and does it drive the XREAL One from a DP→HDMI source? (S32)
+2. Does the Anker 737 offer a fixed 15 V PDO under 20–25 W load without renegotiation glitches? (S18)
+3. Real helmet CO2 with fans + mouth grille, at rest and standing. (S38)
+4. Speech recognition accuracy inside the helmet with fans at 60 %. (S40)
+5. Actual Jetson + peripherals power draw in the chosen power mode. (S22, S47)
+6. Whether the Waveshare adapter echoes TX on RX (`STS_ECHO`). (S35)
+7. Exact SCD41 breakout choice (Adafruit / SparkFun) and price. (purchase)
