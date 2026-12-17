@@ -952,7 +952,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Location:** Helmet cheeks/chin (2 intake, in parallel) and crown (2 exhaust, in parallel)
 - **Specifications:** Voltage: 5 V only (start 4 V, max 5.5 V; damaged at 12 V); Control: PWM + tach, 0-5000 rpm; Airflow: 8.9 m3/h max (Noctua); Static pressure: 1.95 mm H2O max; Input: 0.07 A / 0.35 W max
 - **Dimensions (mm):** 40 x 40 x 10
-- **Electrical:** rail L5, 0.3 W avg / 0.5 W peak per unit (estimate unless stated)
+- **Electrical:** rail L5, 0.2 W avg / 0.35 W peak per unit (estimate unless stated)
 - **Price source:** Retailer listings $16-36 (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [SEN-007](#sen-007), [ARM-001](#arm-001), [CLG-004](#clg-004)
 - **Verify before buying:** 8.9 m3/h is free-air at full speed; the helmet path is derated x0.5 in the calcs (estimate) - measure CO2 decay in T-VENT-1 to confirm.
@@ -963,7 +963,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** Ducted exhaust fans pulling air across the Jetson heatsink and out of ARM-011.
 - **Location:** Back plate vents
 - **Specifications:** Voltage: 5 V
-- **Electrical:** rail L5, 0.3 W avg / 0.5 W peak per unit (estimate unless stated)
+- **Electrical:** rail L5, 0.2 W avg / 0.35 W peak per unit (estimate unless stated)
 - **Price source:** Retailer listings (checked 2026-12-17)
 - **Connects to:** [CMP-003](#cmp-003), [ARM-011](#arm-011), [STR-004](#str-004), [CLG-004](#clg-004)
 

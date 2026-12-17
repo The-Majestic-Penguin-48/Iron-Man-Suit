@@ -34,12 +34,12 @@ Capacity: 5.0 V x 3.0 A = 15 W -> peak utilisation 38%. USB peripheral power is 
 
 | Load | n | avg/unit W | peak/unit W | avg W | peak W |
 |---|---:|---:|---:|---:|---:|
-| L5 5 V logic rail input (/0.9) | 1 | 8.19 | 16.68 | 8.19 | 16.68 |
+| L5 5 V logic rail input (/0.9) | 1 | 7.52 | 15.68 | 7.52 | 15.68 |
 | LED5 5 V LED rail (via E-stop) input (/0.9) | 1 | 5.11 | 13.67 | 5.11 | 13.67 |
 | S6 6 V servo rail (via E-stop) input (/0.9) | 1 | 0.67 | 26.67 | 0.67 | 26.67 |
-| **Total** | | | | **13.97** | **57.01** |
+| **Total** | | | | **13.30** | **56.01** |
 
-Capacity: 20.0 V x 5.0 A = 100 W -> peak utilisation 57%. Feeds the fused distribution board PWR-007 and the three buck regulators.
+Capacity: 20.0 V x 5.0 A = 100 W -> peak utilisation 56%. Feeds the fused distribution board PWR-007 and the three buck regulators.
 
 ### Rail L5 - 5 V logic rail
 
@@ -58,11 +58,11 @@ Capacity: 20.0 V x 5.0 A = 100 W -> peak utilisation 57%. Feeds the fused distri
 | SEN-006 Palm pressure sensors - round FSR (Adafruit 166, Alpha MF01A) | 2 | 0.00 | 0.00 | 0.00 | 0.00 |
 | SEN-007 Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout | 1 | 0.02 | 0.20 | 0.02 | 0.20 |
 | AUD-004 I2S class-D amplifier - Adafruit MAX98357A | 1 | 0.60 | 3.00 | 0.60 | 3.00 |
-| CLG-002 Helmet fans - Noctua NF-A4x10 5V PWM | 4 | 0.30 | 0.50 | 1.20 | 2.00 |
-| CLG-003 Back module fans - Noctua NF-A4x10 5V PWM | 2 | 0.30 | 0.50 | 0.60 | 1.00 |
-| **Total** | | | | **7.37** | **15.01** |
+| CLG-002 Helmet fans - Noctua NF-A4x10 5V PWM | 4 | 0.20 | 0.35 | 0.80 | 1.40 |
+| CLG-003 Back module fans - Noctua NF-A4x10 5V PWM | 2 | 0.20 | 0.35 | 0.40 | 0.70 |
+| **Total** | | | | **6.77** | **14.11** |
 
-Capacity: 5.0 V x 5.5 A = 28 W -> peak utilisation 55%. 
+Capacity: 5.0 V x 5.5 A = 28 W -> peak utilisation 51%. 
 
 ### Rail LED5 - 5 V LED rail (via E-stop)
 
@@ -92,7 +92,7 @@ Capacity: 6.0 V x 5.5 A = 33 W -> peak utilisation 73%.
 E_usable = 86.4 Wh x 0.85 (bank conversion/usable fraction, assumption) = 73.4 Wh per bank.
 
 - Bank A (compute): t = 73.4 Wh / 18.8 W = **3.9 h**
-- Bank B (everything else): t = 73.4 Wh / 14.0 W = **5.3 h**
+- Bank B (everything else): t = 73.4 Wh / 13.3 W = **5.5 h**
 
 **Conclusion:** battery endurance exceeds the human heat-stress limit (section 6) by a wide margin; the wearer, not the batteries, sets session length. Two banks isolate the computer from LED/servo transients and keep total energy under the 100 Wh-per-battery airline limit.
 
@@ -172,9 +172,9 @@ Steady-state CO2 rise with the faceplate closed and fans as the only exchange (w
 
 ## 5. Back module thermal
 
-Heat released inside the back module: Jetson ~12 W + carrier 2 W + regulator losses 1.4 W + misc 1 W = 16.4 W. Exhaust flow (2 x NF-A4x10 derated) = 8.9 m3/h.
+Heat released inside the back module: Jetson ~12 W + carrier 2 W + regulator losses 1.3 W + misc 1 W = 16.3 W. Exhaust flow (2 x NF-A4x10 derated) = 8.9 m3/h.
 
-Air temperature rise dT = P / (rho c_p Q) = 16.4 / (1.2 x 1005 x 0.00247) = **5.5 K**. Acceptable; PETG/ASA frame required near the Jetson heatsink (PLA softens ~55-60 C).
+Air temperature rise dT = P / (rho c_p Q) = 16.3 / (1.2 x 1005 x 0.00247) = **5.5 K**. Acceptable; PETG/ASA frame required near the Jetson heatsink (PLA softens ~55-60 C).
 
 ## 6. Human heat load (the real limit)
 
