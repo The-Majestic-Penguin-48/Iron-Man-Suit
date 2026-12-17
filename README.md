@@ -50,7 +50,7 @@ Weapon-styled parts (shoulder pods, forearm emitters) are sealed decorative prop
 ## Try it without hardware
 
 ```bash
-cd jarvis && pip install -e .[dev] && python -m pytest -q      # 69 tests
+cd jarvis && pip install -e .[dev] && python -m pytest -q      # 71 tests
 python -m jarvis --sim --text --no-llm                         # type: status, preflight, open faceplate ...
 python -m jarvis.selftest --sim
 ```
