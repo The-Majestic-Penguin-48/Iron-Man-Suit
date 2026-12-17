@@ -6,20 +6,26 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 ## Phases
 
-- **P0 Workshop & safety setup** - steps [S01](#s01), [S02](#s02)
-- **P1 Body capture & digital fitting** - steps [S03](#s03), [S04](#s04), [S05](#s05)
-- **P2 Armor fabrication & finishing** - steps [S06](#s06), [S07](#s07), [S08](#s08), [S09](#s09), [S10](#s10), [S11](#s11), [S12](#s12)
-- **P3 Structure, strapping & unpowered fit** - steps [S13](#s13), [S14](#s14), [S15](#s15), [S16](#s16), [S17](#s17)
-- **P4 Power system (bench)** - steps [S18](#s18), [S19](#s19), [S20](#s20), [S21](#s21)
-- **P5 Compute & data bus (bench)** - steps [S22](#s22), [S23](#s23), [S24](#s24), [S25](#s25)
-- **P6 Sensors & audio** - steps [S26](#s26), [S27](#s27), [S28](#s28)
-- **P7 Lighting & effects** - steps [S29](#s29), [S30](#s30), [S31](#s31)
-- **P8 Helmet electronics & HUD** - steps [S32](#s32), [S33](#s33), [S34](#s34)
-- **P9 Actuators & mechanisms** - steps [S35](#s35), [S36](#s36), [S37](#s37)
-- **P10 Cooling & ventilation** - steps [S38](#s38)
-- **P11 Software (JARVIS) install** - steps [S39](#s39), [S40](#s40), [S41](#s41)
-- **P12 System integration** - steps [S42](#s42), [S43](#s43), [S44](#s44)
-- **P13 Testing, qualification & maintenance** - steps [S45](#s45), [S46](#s46), [S47](#s47), [S48](#s48)
+- **P0 Workshop & safety setup** - steps [S01](#s01), [S02](#s02) - ~14 h hands-on, ~12 h printing
+- **P1 Body capture & digital fitting** - steps [S03](#s03), [S04](#s04), [S05](#s05) - ~50 h hands-on
+- **P2 Armor fabrication & finishing** - steps [S06](#s06), [S07](#s07), [S08](#s08), [S09](#s09), [S10](#s10), [S11](#s11), [S12](#s12) - ~91 h hands-on, ~210 h printing
+- **P3 Structure, strapping & unpowered fit** - steps [S13](#s13), [S14](#s14), [S15](#s15), [S16](#s16), [S17](#s17) - ~26 h hands-on
+- **P4 Power system (bench)** - steps [S18](#s18), [S19](#s19), [S20](#s20), [S21](#s21) - ~19 h hands-on
+- **P5 Compute & data bus (bench)** - steps [S22](#s22), [S23](#s23), [S24](#s24), [S25](#s25) - ~21 h hands-on
+- **P6 Sensors & audio** - steps [S26](#s26), [S27](#s27), [S28](#s28) - ~14 h hands-on
+- **P7 Lighting & effects** - steps [S29](#s29), [S30](#s30), [S31](#s31) - ~14 h hands-on, ~10 h printing
+- **P8 Helmet electronics & HUD** - steps [S32](#s32), [S33](#s33), [S34](#s34) - ~19 h hands-on
+- **P9 Actuators & mechanisms** - steps [S35](#s35), [S36](#s36), [S37](#s37) - ~17 h hands-on, ~5 h printing
+- **P10 Cooling & ventilation** - steps [S38](#s38) - ~6 h hands-on
+- **P11 Software (JARVIS) install** - steps [S39](#s39), [S40](#s40), [S41](#s41) - ~11 h hands-on
+- **P12 System integration** - steps [S42](#s42), [S43](#s43), [S44](#s44) - ~22 h hands-on
+- **P13 Testing, qualification & maintenance** - steps [S45](#s45), [S46](#s46), [S47](#s47), [S48](#s48) - ~12 h hands-on
+
+## Time estimate
+
+All times are **estimates** for a first build by one careful maker; replace them with your own as you go. Hands-on total: **~336 h** (about **34 weeks at 10 h/week**). Printer time: **~237 h**, from the armor mass at 45 g/h + 15 % reprints, plus the functional parts; it overlaps with hands-on work because P4-P6 bench electronics need no printed parts. Longest dependency chain (hands-on + printing in series): **~249 h**: [S01](#s01) -> [S02](#s02) -> [S04](#s04) -> [S09](#s09) -> [S11](#s11) -> [S12](#s12) -> [S29](#s29) -> [S30](#s30) -> [S31](#s31) -> [S33](#s33) -> [S36](#s36) -> [S44](#s44) -> [S45](#s45) -> [S46](#s46) -> [S47](#s47) -> [S48](#s48).
+
+Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed printer, no sleeping in the room while printing ABS/ASA).
 
 ## P0 - Workshop & safety setup
 
@@ -33,6 +39,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-006 Half-face respirator + organic-vapour/particulate cartridges, TLS-007 Force gauge (0-50 N) + ABC fire extinguisher + LiPo-safe bag
 
 **Materials:** Shelving, ESD mat, extraction fan
+
+**Time (estimate):** ~8 h hands-on
 
 **Instructions:**
 
@@ -63,6 +71,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** FAB-001, FAB-002
 
+**Time (estimate):** ~6 h hands-on + ~12 h printer
+
 **Instructions:**
 
 1. Assemble and calibrate TLS-001 per Bambu Lab instructions (flow, pressure advance, bed level).
@@ -91,6 +101,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Phone with a 3D-scan app or a borrowed scanner; tape measure
 
+**Time (estimate):** ~4 h hands-on
+
 **Instructions:**
 
 1. Wear the base layer (STR-001) and the cooling vest (CLG-001) and load vest (STR-002) if already owned - armor must fit over these, not over skin.
@@ -115,6 +127,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [ARM-001](BOM.md#arm-001), [ARM-002](BOM.md#arm-002), [ARM-003](BOM.md#arm-003), [ARM-010](BOM.md#arm-010), [ARM-011](BOM.md#arm-011), [ARM-012](BOM.md#arm-012), [ARM-013](BOM.md#arm-013), [ARM-014](BOM.md#arm-014), [ARM-020](BOM.md#arm-020), [ARM-021](BOM.md#arm-021), [ARM-022](BOM.md#arm-022), [ARM-023](BOM.md#arm-023), [ARM-024](BOM.md#arm-024), [ARM-030](BOM.md#arm-030), [ARM-031](BOM.md#arm-031), [ARM-032](BOM.md#arm-032), [ARM-033](BOM.md#arm-033), [DEC-001](BOM.md#dec-001), [DEC-002](BOM.md#dec-002), [DEC-004](BOM.md#dec-004)
 
 **Materials:** Blender / Fusion / similar; armor base meshes
+
+**Time (estimate):** ~40 h hands-on
 
 **Instructions:**
 
@@ -144,6 +158,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [STR-004](BOM.md#str-004), [CMP-001](BOM.md#cmp-001), [PWR-001](BOM.md#pwr-001), [PWR-002](BOM.md#pwr-002), [HUD-001](BOM.md#hud-001), [ACT-001](BOM.md#act-001)
 
 **Materials:** This 3D model (internal view)
+
+**Time (estimate):** ~6 h hands-on
 
 **Instructions:**
 
@@ -178,6 +194,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** FAB-001, FAB-006
 
+**Time (estimate):** ~6 h hands-on + ~14 h printer
+
 **Instructions:**
 
 1. Print ARM-001 sections and ARM-002 with the S02 settings; orient for minimal supports on the outer surface.
@@ -209,6 +227,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** FAB-001
 
+**Time (estimate):** ~6 h hands-on + ~49 h printer
+
 **Instructions:**
 
 1. Print and bond ARM-010 and ARM-011 tiles; cut the arc-reactor, speaker, vent and fan openings to the CAD.
@@ -235,6 +255,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** FAB-001
 
+**Time (estimate):** ~5 h hands-on + ~36 h printer
+
 **Instructions:**
 
 1. Print left and right parts (mirror in the slicer if the CAD is single-sided).
@@ -259,6 +281,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-001 3D printer - Bambu Lab P1S
 
 **Materials:** FAB-001
+
+**Time (estimate):** ~5 h hands-on + ~52 h printer
 
 **Instructions:**
 
@@ -287,6 +311,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-001 3D printer - Bambu Lab P1S, TLS-002 Temperature-controlled soldering iron + heat-set tip
 
 **Materials:** FAB-002 (PETG/ASA) for frame, brackets and mounts
+
+**Time (estimate):** ~4 h hands-on + ~59 h printer
 
 **Instructions:**
 
@@ -317,6 +343,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** FAB-003, FAB-004, FAB-006
 
+**Time (estimate):** ~40 h hands-on
+
 **Instructions:**
 
 1. Sand 120 -> 220 grit, brush on XTC-3D (FAB-003), let cure.
@@ -342,6 +370,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-006 Half-face respirator + organic-vapour/particulate cartridges
 
 **Materials:** FAB-005
+
+**Time (estimate):** ~25 h hands-on
 
 **Instructions:**
 
@@ -370,6 +400,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [STR-005](BOM.md#str-005)
 
 **Materials:** STR-005, STR-006, needle/thread or sewing machine
+
+**Time (estimate):** ~6 h hands-on
 
 **Instructions:**
 
@@ -402,6 +434,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** STR-005, STR-007, STR-009
 
+**Time (estimate):** ~12 h hands-on
+
 **Instructions:**
 
 1. Epoxy magnets (STR-009) into clam-shell pockets - check polarity with a marked reference magnet.
@@ -431,6 +465,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** STR-008, HDW-001
 
+**Time (estimate):** ~3 h hands-on
+
 **Instructions:**
 
 1. Screw the ratchet suspension to the helmet bosses.
@@ -453,6 +489,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [ARM-010](BOM.md#arm-010), [ARM-011](BOM.md#arm-011), [ARM-012](BOM.md#arm-012), [ARM-013](BOM.md#arm-013), [ARM-020](BOM.md#arm-020), [ARM-021](BOM.md#arm-021), [ARM-022](BOM.md#arm-022), [ARM-023](BOM.md#arm-023), [ARM-030](BOM.md#arm-030), [ARM-031](BOM.md#arm-031), [ARM-032](BOM.md#arm-032), [ARM-033](BOM.md#arm-033), [ARM-001](BOM.md#arm-001), [ARM-002](BOM.md#arm-002)
 
 **Materials:** Ballast bags for the back module (~3 kg)
+
+**Time (estimate):** ~3 h hands-on
 
 **Instructions:**
 
@@ -480,6 +518,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [STR-002](BOM.md#str-002), [STR-003](BOM.md#str-003), [STR-005](BOM.md#str-005), [ARM-001](BOM.md#arm-001)
 
 **Materials:** Stopwatch
+
+**Time (estimate):** ~2 h hands-on
 
 **Instructions:**
 
@@ -511,6 +551,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-004 Digital multimeter
 
 **Materials:** USB-C e-marked 5 A cable, dummy load or 10-20 Ohm power resistors
+
+**Time (estimate):** ~3 h hands-on
 
 **Instructions:**
 
@@ -544,6 +586,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** PWR-010, PWR-011, HDW-006, perfboard or small PCB
 
+**Time (estimate):** ~8 h hands-on
+
 **Instructions:**
 
 1. Mount the fuse block (PWR-007): main 7.5 A after the B20 trigger; branch fuses 5 A to each buck, 2 A to HUD adapter feed.
@@ -576,6 +620,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** PWR-010
 
+**Time (estimate):** ~4 h hands-on
+
 **Instructions:**
 
 1. Master switch PWR-008 in series with the B20 main feed (after the main fuse).
@@ -606,6 +652,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-004 Digital multimeter, TLS-007 Force gauge (0-50 N) + ABC fire extinguisher + LiPo-safe bag
 
 **Materials:** Dummy loads
+
+**Time (estimate):** ~4 h hands-on
 
 **Instructions:**
 
@@ -638,6 +686,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Host PC with NVIDIA SDK Manager or the official SD-card image
 
+**Time (estimate):** ~4 h hands-on
+
 **Instructions:**
 
 1. Install the NVMe SSD (CMP-002) in the M.2 M-key slot.
@@ -666,6 +716,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [CMP-004](BOM.md#cmp-004)
 
 **Materials:** USB-C cable; PlatformIO (pip install platformio)
+
+**Time (estimate):** ~3 h hands-on
 
 **Instructions:**
 
@@ -696,6 +748,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** PWR-010 (twisted pair + 18 AWG), HDW-003, HDW-004
 
+**Time (estimate):** ~10 h hands-on
+
 **Instructions:**
 
 1. Solder a transceiver (CMP-005) to each ESP32 (TX/RX pins defined in firmware/common/protocol.h).
@@ -721,6 +775,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-004 Digital multimeter
 
 **Materials:** -
+
+**Time (estimate):** ~4 h hands-on
 
 **Instructions:**
 
@@ -752,6 +808,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** STEMMA QT/Qwiic cables
 
+**Time (estimate):** ~8 h hands-on
+
 **Instructions:**
 
 1. CHEST node: SEN-001 (address 0x77) and SEN-002 (0x76 - set the address jumper).
@@ -782,6 +840,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** -
 
+**Time (estimate):** ~2 h hands-on
+
 **Instructions:**
 
 1. Plug both cameras into the Jetson; check `v4l2-ctl --list-devices`.
@@ -808,6 +868,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-002 Temperature-controlled soldering iron + heat-set tip
 
 **Materials:** -
+
+**Time (estimate):** ~4 h hands-on
 
 **Instructions:**
 
@@ -843,6 +905,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** LGT-005 diffuser, printed housing
 
+**Time (estimate):** ~5 h hands-on + ~6 h printer
+
 **Instructions:**
 
 1. Solder data (through a 74AHCT125 channel), 5 V (LED5) and GND to the ring with a 470 Ohm series resistor and 1000 uF capacitor at the ring.
@@ -869,6 +933,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-002 Temperature-controlled soldering iron + heat-set tip
 
 **Materials:** -
+
+**Time (estimate):** ~6 h hands-on + ~4 h printer
 
 **Instructions:**
 
@@ -901,6 +967,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Black baffle material
 
+**Time (estimate):** ~3 h hands-on
+
 **Instructions:**
 
 1. Fit the eye lenses (ARM-003) into the faceplate.
@@ -931,6 +999,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** -
 
+**Time (estimate):** ~3 h hands-on
+
 **Instructions:**
 
 1. Connect HUD-002 to the Jetson DP port, HDMI into HUD-003, power HUD-003 from a USB-C 5 V supply, glasses into HUD-003.
@@ -958,6 +1028,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-002 Temperature-controlled soldering iron + heat-set tip
 
 **Materials:** HDW-001, HDW-003
+
+**Time (estimate):** ~10 h hands-on
 
 **Instructions:**
 
@@ -990,6 +1062,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-005 Crimp tools (JST-GH/PH, ferrule) + wire strippers, TLS-007 Force gauge (0-50 N) + ABC fire extinguisher + LiPo-safe bag
 
 **Materials:** Magnetic pogo connector, sleeving
+
+**Time (estimate):** ~6 h hands-on
 
 **Instructions:**
 
@@ -1026,6 +1100,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** -
 
+**Time (estimate):** ~4 h hands-on
+
 **Instructions:**
 
 1. Connect one servo at a time to the bus adapter (ACT-002) on the S6 rail; assign IDs: 1 = faceplate L, 2 = faceplate R, 3 = pod L, 4 = pod R.
@@ -1059,6 +1135,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** HDW-001, bearings
 
+**Time (estimate):** ~8 h hands-on + ~3 h printer
+
 **Instructions:**
 
 1. Press 623ZZ bearings into the hinge bosses, fit shoulder bolts, couple the servo horns via the dog clutch.
@@ -1091,6 +1169,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** -
 
+**Time (estimate):** ~5 h hands-on + ~2 h printer
+
 **Instructions:**
 
 1. Print shoulder_pod and shoulder_pod_base (cad/shoulder_pod.scad). Fit the 623ZZ bearings in the pod ears, the M3 axle through the base, and drive the pod through a horn_adapter (cad/faceplate_hinge.scad) on the pivot axis; mount the base and ACT-003 in each pauldron.
@@ -1121,6 +1201,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Anemometer or bag-inflation test
 
+**Time (estimate):** ~6 h hands-on
+
 **Instructions:**
 
 1. Fit back module fans (CLG-003) and vent mesh (CLG-004).
@@ -1150,6 +1232,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Internet for the initial download only
 
+**Time (estimate):** ~4 h hands-on
+
 **Instructions:**
 
 1. Clone this repository on the Jetson and run bash deploy/jetson/setup.sh (installs packages, the udev rule for /dev/suit-hub, a Python venv, Ollama + llama3.2:3b, the Piper voice, the TensorRT detector and the systemd unit). Install NVIDIA's PyTorch wheel for your JetPack first if you want vision.
@@ -1178,6 +1262,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** -
 
+**Time (estimate):** ~3 h hands-on
+
 **Instructions:**
 
 1. Install the detector (YOLO-family, exported to TensorRT on the Jetson).
@@ -1201,6 +1287,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [HUD-001](BOM.md#hud-001), [CMP-001](BOM.md#cmp-001)
 
 **Materials:** -
+
+**Time (estimate):** ~4 h hands-on
 
 **Instructions:**
 
@@ -1231,6 +1319,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-002 Temperature-controlled soldering iron + heat-set tip
 
 **Materials:** HDW-001
+
+**Time (estimate):** ~8 h hands-on
 
 **Instructions:**
 
@@ -1263,6 +1353,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Cable clips, sleeving
 
+**Time (estimate):** ~10 h hands-on
+
 **Instructions:**
 
 1. Route arm branches along the vest shoulder straps to the forearm bays with service loops at shoulders and elbows.
@@ -1291,6 +1383,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-004 Digital multimeter
 
 **Materials:** Mannequin or stand
+
+**Time (estimate):** ~4 h hands-on
 
 **Instructions:**
 
@@ -1323,6 +1417,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Stopwatch, test log
 
+**Time (estimate):** ~3 h hands-on
+
 **Instructions:**
 
 1. Actuators disabled in config (servo torque off) - faceplate fixed open.
@@ -1349,6 +1445,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Also uses:** [ACT-001](BOM.md#act-001), [HLM-005](BOM.md#hlm-005), [ACT-004](BOM.md#act-004), [SEN-007](BOM.md#sen-007)
 
 **Materials:** -
+
+**Time (estimate):** ~3 h hands-on
 
 **Instructions:**
 
@@ -1377,6 +1475,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 
 **Materials:** Water, shade
 
+**Time (estimate):** ~4 h hands-on
+
 **Instructions:**
 
 1. Indoors at a known room temperature, wear for up to 90 min with 10-min breaks every 30 min.
@@ -1402,6 +1502,8 @@ Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a train
 **Tools:** TLS-004 Digital multimeter, TLS-007 Force gauge (0-50 N) + ABC fire extinguisher + LiPo-safe bag
 
 **Materials:** -
+
+**Time (estimate):** ~2 h hands-on
 
 **Instructions:**
 

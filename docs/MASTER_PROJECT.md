@@ -131,6 +131,23 @@ L/I = likelihood / impact (L low, M medium, H high).
 | M7 Software + integration | P11–P12 (S39–S44) | gate G6 | — |
 | M8 Qualified MK1 | P13 (S45–S48) | gates G7, G8 | — |
 
+Time per milestone (estimates from `data/steps.json`; the manual has per-step times):
+
+<!-- generated:schedule -->
+| Milestone | Hands-on h | Printer h | Weeks at 10 h/week |
+|---|---:|---:|---:|
+| M0 | 14 | 12 | 1.4 |
+| M1 | 50 | 0 | 5.0 |
+| M2 | 91 | 210 | 9.1 |
+| M3 | 26 | 0 | 2.6 |
+| M4 | 40 | 0 | 4.0 |
+| M5 | 47 | 10 | 4.7 |
+| M6 | 23 | 5 | 2.3 |
+| M7 | 33 | 0 | 3.3 |
+| M8 | 12 | 0 | 1.2 |
+| **Total** | **336** | **237** | **34** |
+<!-- /generated:schedule -->
+
 Buying order: tools and printer first; then power and compute bench parts; **HUD only after S32
 passes on a borrowed or returnable unit**; mechanisms after the helmet prints fit.
 

@@ -241,6 +241,7 @@ function buildManual() {
   $('#steps').innerHTML = '<h1>Assembly manual</h1><p class="hint">48 steps from bare components to a tested suit. Every component ID links to the 3D model; “Highlight in 3D” lights up exactly the parts a step installs. Read SAFETY.md before any powered or worn test.</p>'
     + D.meta.phases.map(p => `<div class="phase"><h2>${p.id} · ${esc(p.name)}</h2></div>` + D.steps.filter(s => s.phase === p.id).map(s => `
     <article class="step" id="st-${s.id}"><h3><span class="no">Step ${s.n}</span> · ${esc(s.title)}</h3><p><b>Objective:</b> ${esc(s.objective)}</p>
+    <p class="hint">Time (estimate): ~${s.hands_h} h hands-on${s.print_h ? ` + ~${s.print_h} h printer` : ''}</p>
     <div class="cols"><div><b>Complete first</b><br>${s.requires.length ? s.requires.map(r => `<a href="#step-${r}">Step ${S.get(r).n}</a>`).join(', ') : 'Nothing'}</div>
     <div><b>Installs</b><div class="chips">${s.installs.map(chip).join('') || '<span class="hint">–</span>'}</div></div>
     <div><b>Uses / tests</b><div class="chips">${s.uses.map(chip).join('') || '<span class="hint">–</span>'}</div></div>

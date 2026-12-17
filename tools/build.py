@@ -290,6 +290,37 @@ fps = sum(a * b for _, a, b in traffic)
 bus_kbps = fps * BITS / 1000
 calc["can"] = dict(rows=traffic, fps=fps, kbps=bus_kbps, load=bus_kbps / 500 * 100)
 
+# ---- build schedule (estimates): hands-on hours per step + printer hours
+PRINT_G_PER_H = 45       # g/h of armor shell, 0.4 mm nozzle, 0.2-0.28 mm layers (estimate - time your S02 prints)
+PRINT_RETRY = 0.15       # +15 % for failed/reprinted sections (estimate)
+HANDS_H_PER_WEEK = 10    # planning assumption: evenings + one weekend day
+step_by_id = {s["id"]: s for s in steps}
+for s in steps:
+    if "hands_h" not in s:
+        errors.append(f"{s['id']}: missing hands_h")
+    armor_g = sum(C[i].get("mass_g_est", 0) * C[i]["qty"] for i in s.get("installs", []) if "area_cm2" in C[i])
+    s["print_h"] = round(armor_g / PRINT_G_PER_H * (1 + PRINT_RETRY) + s.get("print_h_extra", 0))
+ef = {}
+def _ef(sid):
+    if sid not in ef:
+        st = step_by_id[sid]
+        ef[sid] = max([_ef(r) for r in st.get("requires", [])], default=0) + st.get("hands_h", 0) + st["print_h"]
+    return ef[sid]
+for s in steps:
+    _ef(s["id"])
+end = max(ef, key=ef.get)
+path, cur = [end], end
+while step_by_id[cur].get("requires"):
+    cur = max(step_by_id[cur]["requires"], key=lambda r: ef[r])
+    path.append(cur)
+path.reverse()
+hands_total = sum(s.get("hands_h", 0) for s in steps)
+print_total = sum(s["print_h"] for s in steps)
+calc["schedule"] = dict(hands=hands_total, printer=print_total, path=path, path_h=ef[end],
+                        weeks=hands_total / HANDS_H_PER_WEEK, rate=PRINT_G_PER_H, retry=PRINT_RETRY, hpw=HANDS_H_PER_WEEK,
+                        by_phase=OrderedDict((p["id"], (sum(s.get("hands_h", 0) for s in steps if s["phase"] == p["id"]),
+                                                       sum(s["print_h"] for s in steps if s["phase"] == p["id"]))) for p in meta["phases"]))
+
 # --------------------------------------------------------------------------- diagrams (SVG)
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -581,10 +612,19 @@ with open(D("bom.csv"), "w", newline="", encoding="utf-8") as f:
 man = [f"# Assembly manual - {meta['project']} rev {meta['revision']}\n",
        f"> Generated from `data/steps.json` + `data/components.json`. Every component ID links to the [BOM](BOM.md) and to the [3D model]({VIEWER_URL}).\n",
        "Read [SAFETY.md](SAFETY.md) first. Steps marked with a worn test require a trained helper present.\n", "## Phases\n"]
+SC = calc["schedule"]
 for p in PH.values():
     ss = [s for s in steps if s["phase"] == p["id"]]
-    man.append(f"- **{p['id']} {p['name']}** - steps " + ", ".join(f"[{s['id']}](#{s['id'].lower()})" for s in ss))
+    hh, ph = SC["by_phase"][p["id"]]
+    man.append(f"- **{p['id']} {p['name']}** - steps " + ", ".join(f"[{s['id']}](#{s['id'].lower()})" for s in ss) + f" - ~{hh} h hands-on" + (f", ~{ph} h printing" if ph else ""))
 man.append("")
+man.append("## Time estimate\n")
+man.append(f"All times are **estimates** for a first build by one careful maker; replace them with your own as you go. "
+           f"Hands-on total: **~{SC['hands']} h** (about **{SC['weeks']:.0f} weeks at {SC['hpw']} h/week**). "
+           f"Printer time: **~{SC['printer']} h**, from the armor mass at {SC['rate']} g/h + {SC['retry']*100:.0f} % reprints, plus the functional parts; "
+           f"it overlaps with hands-on work because P4-P6 bench electronics need no printed parts. "
+           f"Longest dependency chain (hands-on + printing in series): **~{SC['path_h']} h**: " + " -> ".join(f"[{x}](#{x.lower()})" for x in SC["path"]) + ".\n")
+man.append("Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed printer, no sleeping in the room while printing ABS/ASA).\n")
 for p in PH.values():
     man.append(f"## {p['id']} - {p['name']}\n")
     for s in [s for s in steps if s["phase"] == p["id"]]:
@@ -599,6 +639,7 @@ for p in PH.values():
         if s.get("tools"):
             man.append("**Tools:** " + ", ".join(f"{r} {C[r]['name']}" for r in s["tools"]) + "\n")
         man.append(f"**Materials:** {s.get('materials','-')}\n")
+        man.append(f"**Time (estimate):** ~{s.get('hands_h', '?')} h hands-on" + (f" + ~{s['print_h']} h printer" if s["print_h"] else "") + "\n")
         man.append("**Instructions:**\n")
         for i, t in enumerate(s["instructions"], 1):
             man.append(f"{i}. {t}")
@@ -755,6 +796,7 @@ with open(D("index.html"), "w", encoding="utf-8") as f:
 print(f"components: {len(comps)}  steps: {len(steps)}  total: {money(total)}  suit: {money(total_suit)}")
 print(f"mass: {M['total_g']/1000:.1f} kg  head: {M['head_g']/1000:.2f} kg  armor: {A['total_g']/1000:.2f} kg")
 print(f"A15 avg {P['rails']['A15']['avg']:.1f} W -> {P['run_a']:.1f} h | B20 avg {P['rails']['B20']['avg']:.1f} W -> {P['run_b']:.1f} h")
+print(f"schedule: {calc['schedule']['hands']} h hands-on, {calc['schedule']['printer']} h printer, critical chain {calc['schedule']['path_h']} h")
 print(f"faceplate pinch {SV['pinch']:.1f} N  CAN {CN['load']:.0f}%  helmet CO2 rest {CO['rows'][0][3]:.0f} ppm")
 # hand-written docs quote the budget: refresh the generated blocks inside them
 def fill(doc, tag, body):
@@ -772,6 +814,15 @@ rows = ["| Subsystem | Cost |", "|---|---:|"] + [f"| {SUB[k]['name']} | {money(v
 rows += [f"| **Total** | **{money(total)}** |", f"| Suit only (no tools) | {money(total_suit)} |",
          f"| With {SHIPPING_FRACTION*100:.0f} % shipping allowance | {money(total*(1+SHIPPING_FRACTION))} |"]
 fill("docs/MASTER_PROJECT.md", "cost", "\n" + "\n".join(rows) + "\n")
+MILESTONES = [("M0", ["P0"]), ("M1", ["P1"]), ("M2", ["P2"]), ("M3", ["P3"]), ("M4", ["P4", "P5"]),
+              ("M5", ["P6", "P7", "P8"]), ("M6", ["P9", "P10"]), ("M7", ["P11", "P12"]), ("M8", ["P13"])]
+SCH = calc["schedule"]
+srows = ["| Milestone | Hands-on h | Printer h | Weeks at %d h/week |" % SCH["hpw"], "|---|---:|---:|---:|"]
+for m, phs in MILESTONES:
+    hh = sum(SCH["by_phase"][x][0] for x in phs); ph = sum(SCH["by_phase"][x][1] for x in phs)
+    srows.append(f"| {m} | {hh} | {ph} | {hh / SCH['hpw']:.1f} |")
+srows.append(f"| **Total** | **{SCH['hands']}** | **{SCH['printer']}** | **{SCH['weeks']:.0f}** |")
+fill("docs/MASTER_PROJECT.md", "schedule", "\n" + "\n".join(srows) + "\n")
 fill("docs/PROGRESS.md", "total", f"{money(total)} total / {money(total_suit)} suit only (generated from BOM)")
 for w_ in warnings:
     print("WARN", w_)
