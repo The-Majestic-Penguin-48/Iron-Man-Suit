@@ -14,6 +14,7 @@ for p in base lid; do exp umbilical_clamp.scad "part=\"$p\"" "umbilical_$p"; don
 for p in plate_lower plate_upper retention_bar splice; do exp back_frame.scad "part=\"$p\"" "back_$p"; done
 for p in hud_brow_bar hud_stalk hud_pad cable_clip eye_led_channel; do exp helmet_interior.scad "part=\"$p\"" "$p"; done
 for p in pod pod_base; do exp shoulder_pod.scad "part=\"$p\"" "shoulder_$p"; done
+for p in body diffuser; do exp forearm_emitter.scad "part=\"$p\"" "emitter_$p"; done
 [ "${NO_IMG:-0}" = 1 ] && exit 0   # CI: STLs only
 RUN=""; command -v xvfb-run >/dev/null && RUN="xvfb-run -a"
 img() { $RUN openscad -q $4 --imgsize=1400,1000 --colorscheme=Tomorrow --viewall --autocenter --camera=0,0,0,55,0,35,0 -D "$2" -o "img/$3.png" "$1" || echo "preview skipped: $3"; }
@@ -25,3 +26,4 @@ img umbilical_clamp.scad 'part="assembly"' umbilical_clamp ""
 img back_frame.scad 'part="assembly"' back_frame ""
 img helmet_interior.scad 'part="assembly"' helmet_interior ""
 img shoulder_pod.scad 'part="assembly"' shoulder_pod ""
+img forearm_emitter.scad 'part="assembly"' forearm_emitter ""

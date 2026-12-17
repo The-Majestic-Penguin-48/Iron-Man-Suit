@@ -17,6 +17,7 @@ one test piece of each fit (bearing pocket, insert hole, ring seat) and tune `cl
 | [`umbilical_clamp.scad`](umbilical_clamp.scad) | `umbilical_base`, `umbilical_lid` | HLM-004 | PETG |
 | [`helmet_interior.scad`](helmet_interior.scad) | `hud_brow_bar`, `hud_stalk`, `hud_pad` (TPU 95A), `cable_clip` (×4), `eye_led_channel` (×2, **black**) | HUD-004, HLM-003 | PETG; pad TPU |
 | [`shoulder_pod.scad`](shoulder_pod.scad) | `shoulder_pod`, `shoulder_pod_base` (×2, mirror for the right side) | DEC-001, ACT-003 | pod PLA+ (decorative), base PETG |
+| [`forearm_emitter.scad`](forearm_emitter.scad) | `emitter_body`, `emitter_diffuser` (×2 each) | DEC-002 (holds a 6-LED cut of LGT-002) | body PLA+; diffuser white/opal PETG, or 2 mm opal acrylic cut to 106 × 21 mm |
 | [`back_frame.scad`](back_frame.scad) | `back_plate_lower`, `back_plate_upper`, `back_retention_bar` (×4), `back_splice` (×3) | STR-004 (holds PWR-001/002, CMP-001, PWR-005/006/007/012, CMP-003, CLG-003) | PETG or ASA — **not PLA** |
 
 ![Faceplate hinge assembly](img/faceplate_hinge.png)
@@ -95,8 +96,20 @@ and T-POD-1 checks it with the force gauge.
 2. **Axle hardware.** 623ZZ bearings have a 3 mm bore; ISO shoulder screws with M3 threads have a 4 mm shoulder. The design therefore uses a plain M3 socket screw as the axle (inner races clamped), and the BOM entry ACT-005 is updated accordingly.
 3. **Servo mounting.** The servo cannot be held by the helmet's inner surface alone (that side faces the head). The cradle stands on three posts bonded to the shell; the fourth corner is left out because it would sit in the arm's swept volume.
 
+## Forearm emitter (decorative light bar)
+
+![Forearm emitter](img/forearm_emitter.png)
+
+DEC-002 is a **light bar, not an emitter**: a 6-LED piece cut from the LGT-002 strip lies on a 6 mm floor
+under a 2 mm diffuser. The nose is solid plastic, so nothing points out of the front; light leaves only
+through the top window. The diffuser slides in from the rear end, which then sits against the gauntlet
+(ARM-023), so the gauntlet holds it in; a dot of glue is fine if yours rattles. Two M3 heat-set inserts in
+the floor bolt it to the gauntlet, and the strip's wires leave through the slot at the rear into the arm
+bay. The strip width (10.2 mm) and thickness (3 mm) are typical for 60 LED/m RGBW strip: measure yours and
+change `strip_w`/`strip_t` before printing. Brightness is capped in firmware like every other zone
+(SAFETY.md §4).
+
 ## Not yet modelled
 
-The armor shells themselves (fitted to the wearer's scan in S04), the forearm emitter housings
-(DEC-002) and the back flaps (DEC-004). Everything with a mechanical or safety function now has a
+The armor shells themselves (fitted to the wearer's scan in S04) and the back flaps (DEC-004). Everything with a mechanical or safety function now has a
 parametric source here; every part still needs its bought-part dimensions measured before printing.

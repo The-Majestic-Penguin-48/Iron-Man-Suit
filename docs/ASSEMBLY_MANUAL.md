@@ -940,8 +940,9 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 1. Palm rings (LGT-003) in printed bezels on ARM-024, data to ARM node.
 2. Cut 6-LED segments from LGT-002 for the DEC-002 emitter housings and the chest accent lines.
-3. Boot rings (LGT-006) into heel housings; route the leg harness to the CHEST node with a disconnect at the hip.
-4. Test: press palm FSR -> charge sound + flash, limited to 50% brightness and 1 s.
+3. Emitter (cad/forearm_emitter.scad): measure the strip width first; stick the segment to the 6 mm floor, feed the wires out of the rear slot, slide the diffuser in from the rear, then bolt the housing to ARM-023 with two M3 screws into the inserts so the gauntlet closes the rear end.
+4. Boot rings (LGT-006) into heel housings; route the leg harness to the CHEST node with a disconnect at the hip.
+5. Test: press palm FSR -> charge sound + flash, limited to 50% brightness and 1 s.
 
 ![D-BUS](diagrams/bus.svg)
 
