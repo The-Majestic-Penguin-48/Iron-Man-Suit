@@ -11,6 +11,8 @@ for p in body diffuser retainer; do exp arc_reactor.scad "part=\"$p\"" "reactor_
 for p in bezel cap; do exp palm_repulsor.scad "part=\"$p\"" "palm_$p"; done
 for p in base lid; do exp umbilical_clamp.scad "part=\"$p\"" "umbilical_$p"; done
 for p in plate_lower plate_upper retention_bar splice; do exp back_frame.scad "part=\"$p\"" "back_$p"; done
+for p in hud_brow_bar hud_stalk hud_pad cable_clip eye_led_channel; do exp helmet_interior.scad "part=\"$p\"" "$p"; done
+for p in pod pod_base; do exp shoulder_pod.scad "part=\"$p\"" "shoulder_$p"; done
 RUN=""; command -v xvfb-run >/dev/null && RUN="xvfb-run -a"
 img() { $RUN openscad -q $4 --imgsize=1400,1000 --colorscheme=Tomorrow --viewall --autocenter --camera=0,0,0,55,0,35,0 -D "$2" -o "img/$3.png" "$1" || echo "preview skipped: $3"; }
 img faceplate_hinge.scad 'part="assembly"' faceplate_hinge ""
@@ -19,3 +21,5 @@ img arc_reactor.scad 'part="assembly"' arc_reactor ""
 img palm_repulsor.scad 'part="assembly"' palm_repulsor ""
 img umbilical_clamp.scad 'part="assembly"' umbilical_clamp ""
 img back_frame.scad 'part="assembly"' back_frame ""
+img helmet_interior.scad 'part="assembly"' helmet_interior ""
+img shoulder_pod.scad 'part="assembly"' shoulder_pod ""

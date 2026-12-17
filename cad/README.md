@@ -15,6 +15,8 @@ one test piece of each fit (bearing pocket, insert hole, ring seat) and tune `cl
 | [`arc_reactor.scad`](arc_reactor.scad) | `reactor_body`, `reactor_diffuser`, `reactor_retainer` | LGT-001, LGT-005 | body PETG/ASA, diffuser white PETG 1 mm |
 | [`palm_repulsor.scad`](palm_repulsor.scad) | `palm_bezel`, `palm_cap` (×2) | LGT-003, SEN-006 | PETG |
 | [`umbilical_clamp.scad`](umbilical_clamp.scad) | `umbilical_base`, `umbilical_lid` | HLM-004 | PETG |
+| [`helmet_interior.scad`](helmet_interior.scad) | `hud_brow_bar`, `hud_stalk`, `hud_pad` (TPU 95A), `cable_clip` (×4), `eye_led_channel` (×2, **black**) | HUD-004, HLM-003 | PETG; pad TPU |
+| [`shoulder_pod.scad`](shoulder_pod.scad) | `shoulder_pod`, `shoulder_pod_base` (×2, mirror for the right side) | DEC-001, ACT-003 | pod PLA+ (decorative), base PETG |
 | [`back_frame.scad`](back_frame.scad) | `back_plate_lower`, `back_plate_upper`, `back_retention_bar` (×4), `back_splice` (×3) | STR-004 (holds PWR-001/002, CMP-001, PWR-005/006/007/012, CMP-003, CLG-003) | PETG or ASA — **not PLA** |
 
 ![Faceplate hinge assembly](img/faceplate_hinge.png)
@@ -63,6 +65,29 @@ take the hip belt (STR-003).
 * **Heat.** Use PETG or ASA. The vent slots under the Jetson and the fan openings line up with the
   vents in the back plate armor (ARM-011); check in T-SYS-1 that the Jetson does not throttle with
   the armor closed.
+
+## HUD limiter and eye LEDs
+
+![Helmet interior parts](img/helmet_interior.png)
+
+* The XREAL glasses are worn normally; the **HUD limiter** (brow bar + slotted stalk + TPU pad) only
+  stops them creeping forward/up inside the helmet. It must never clamp them to the shell: when the
+  helmet is lifted off, the glasses stay on the face. Set `stalk_l` and `hud_gap` (2 mm free play) with
+  the wearer in S33. Cable clips route the glasses cable to the umbilical clamp.
+* **Eye LED channels** hold a 5-LED segment (60 LED/m, 16.7 mm pitch) on the outer edge of each eye
+  lens, facing outward, with an 8 mm opaque baffle on the wearer side. Print in black; check in a dark
+  room that no LED is visible from the eye position (T-FACE-1).
+
+## Shoulder pod (decorative)
+
+![Shoulder pod raised](img/shoulder_pod.png)
+
+A **solid** block with closed relief rings on its face: no bores, no openings, no springs, nothing that
+can be launched (SAFETY.md §11). It pivots on the same M3 axle + 623ZZ hardware as the faceplate and is
+lifted ~35° by an STS3215 at 25 % torque through a faceplate-style `horn_adapter` on the pivot axis.
+The rear ears start 2 mm above the pod's underside so their corners clear the base when raised. The
+pod/pauldron gap is a pinch point like the faceplate: the same torque limit and stall detection apply,
+and T-POD-1 checks it with the force gauge.
 
 ## Design issues found while modelling (actions)
 
