@@ -263,4 +263,4 @@ Painted outer area (ARM-*, DEC-*) = **2.23 m2** (red 2.08, gold 0.15). Coverage 
 
 ## 9. Cost
 
-Total $4,541.24 (suit only $3,847.24); +8% shipping allowance $363.30. See [BOM](BOM.md).
+Total $4,571.24 (suit only $3,877.24); +8% shipping allowance $365.70. See [BOM](BOM.md).

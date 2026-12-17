@@ -11,9 +11,12 @@ import parts  # noqa: E402
 
 def comps():
     C = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "data", "components.json")))}
-    for c in C.values():                 # same areal mass rule as build.py is not needed for these checks
+    src = open(os.path.join(ROOT, "tools", "build.py")).read()
+    const = {k: float(re.search(rf"^{k} = ([0-9.]+)", src, re.M).group(1)) for k in ("PLA_RHO", "WALL_CM", "STRUCT_FACTOR", "FINISH_G_CM2")}
+    areal = const["WALL_CM"] * const["PLA_RHO"] * const["STRUCT_FACTOR"] + const["FINISH_G_CM2"]   # same rule as build.py
+    for c in C.values():
         if "area_cm2" in c:
-            c["mass_g_est"] = c["area_cm2"] * 0.4
+            c["mass_g_est"] = c["area_cm2"] * areal
     return C
 
 

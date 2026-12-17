@@ -70,11 +70,11 @@ Details: power and data diagrams `docs/diagrams/D-POWER.svg`, `D-BUS.svg`, helme
 | Cooling & ventilation | $309.85 |
 | Decorative (non-functional) weapon styling | $0.00 |
 | Hardware & wiring consumables | $128.00 |
-| Fabrication materials | $923.82 |
+| Fabrication materials | $953.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total** | **$4,541.24** |
-| Suit only (no tools) | $3,847.24 |
-| With 8 % shipping allowance | $4,904.54 |
+| **Total** | **$4,571.24** |
+| Suit only (no tools) | $3,877.24 |
+| With 8 % shipping allowance | $4,936.94 |
 <!-- /generated:cost -->
 
 $2,271.80 of the total is backed by listings seen during research (2026-12-17); $1,883.00 is estimate.

@@ -1,21 +1,21 @@
 id,parent,name,kind,qty,unit,material,bought_in,mass_g_each,print_h_each,attach
-ARM-001.CRF,ARM-001,Crown front,printed,1,pcs,PLA+ or PETG,,81.4,1.81,b4 k2
-ARM-001.CRR,ARM-001,Crown rear,printed,1,pcs,PLA+ or PETG,,81.4,1.81,b4 k2
-ARM-001.CHL,ARM-001,Cheek left,printed,1,pcs,PLA+ or PETG,,48.8,1.09,b4
-ARM-001.CHR,ARM-001,Cheek right,printed,1,pcs,PLA+ or PETG,,48.8,1.09,b4
-ARM-001.JAW,ARM-001,Jaw / chin,printed,1,pcs,PLA+ or PETG,,48.8,1.09,b4
-ARM-001.NGD,ARM-001,Rear neck guard,printed,1,pcs,PLA+ or PETG,,32.6,0.72,b3
-ARM-001.EAL,ARM-001,Ear disc left,printed,1,pcs,PLA+ or PETG,,8.1,0.18,b2
-ARM-001.EAR,ARM-001,Ear disc right,printed,1,pcs,PLA+ or PETG,,8.1,0.18,b2
-ARM-001.BRW,ARM-001,Brow ridge,printed,1,pcs,PLA+ or PETG,,16.3,0.36,b2 g1
-ARM-001.MOH,ARM-001,Crown centre ridge,printed,1,pcs,PLA+ or PETG,,13.0,0.29,b3
-ARM-001.ILF,ARM-001,Inner liner frame (padding + headband mount),printed,1,pcs,PLA+ or PETG,,19.5,0.43,b6
-ARM-002.UPR,ARM-002,"Faceplate upper (eyes, forehead)",printed,1,pcs,PLA+ / PETG,,49.2,1.09,b2 g1
-ARM-002.LWR,ARM-002,Faceplate lower (mouth),printed,1,pcs,PLA+ / PETG,,32.8,0.73,b2 g1
-ARM-002.IFR,ARM-002,Inner frame (hinge arm mounts),printed,1,pcs,PLA+ / PETG,,24.6,0.55,b4
-ARM-002.EYL,ARM-002,Eye frame left (holds ARM-003 + mesh),printed,1,pcs,PLA+ / PETG,,4.9,0.11,b2
-ARM-002.EYR,ARM-002,Eye frame right,printed,1,pcs,PLA+ / PETG,,4.9,0.11,b2
-ARM-002.MGR,ARM-002,Mouth grille insert (air path),printed,1,pcs,PLA+ / PETG,,6.6,0.15,b2
+ARM-001.CRF,ARM-001,Crown front,printed,1,pcs,PLA+,,81.4,1.81,b4 k2
+ARM-001.CRR,ARM-001,Crown rear,printed,1,pcs,PLA+,,81.4,1.81,b4 k2
+ARM-001.CHL,ARM-001,Cheek left,printed,1,pcs,PLA+,,48.8,1.09,b4
+ARM-001.CHR,ARM-001,Cheek right,printed,1,pcs,PLA+,,48.8,1.09,b4
+ARM-001.JAW,ARM-001,Jaw / chin,printed,1,pcs,PLA+,,48.8,1.09,b4
+ARM-001.NGD,ARM-001,Rear neck guard,printed,1,pcs,PLA+,,32.6,0.72,b3
+ARM-001.EAL,ARM-001,Ear disc left,printed,1,pcs,PLA+,,8.1,0.18,b2
+ARM-001.EAR,ARM-001,Ear disc right,printed,1,pcs,PLA+,,8.1,0.18,b2
+ARM-001.BRW,ARM-001,Brow ridge,printed,1,pcs,PLA+,,16.3,0.36,b2 g1
+ARM-001.MOH,ARM-001,Crown centre ridge,printed,1,pcs,PLA+,,13.0,0.29,b3
+ARM-001.ILF,ARM-001,Inner liner frame (padding + headband mount),printed,1,pcs,PLA+,,19.5,0.43,b6
+ARM-002.UPR,ARM-002,"Faceplate upper (eyes, forehead)",printed,1,pcs,PLA+,,49.2,1.09,b2 g1
+ARM-002.LWR,ARM-002,Faceplate lower (mouth),printed,1,pcs,PLA+,,32.8,0.73,b2 g1
+ARM-002.IFR,ARM-002,Inner frame (hinge arm mounts),printed,1,pcs,PLA+,,24.6,0.55,b4
+ARM-002.EYL,ARM-002,Eye frame left (holds ARM-003 + mesh),printed,1,pcs,PLA+,,4.9,0.11,b2
+ARM-002.EYR,ARM-002,Eye frame right,printed,1,pcs,PLA+,,4.9,0.11,b2
+ARM-002.MGR,ARM-002,Mouth grille insert (air path),printed,1,pcs,PLA+,,6.6,0.15,b2
 ARM-010.RSU,ARM-010,Reactor surround (holds LGT-001 housing),printed,1,pcs,PLA+,,77.4,1.72,b6
 ARM-010.PUL,ARM-010,Upper pec left,printed,1,pcs,PLA+,,77.4,1.72,b4 k2
 ARM-010.PUR,ARM-010,Upper pec right,printed,1,pcs,PLA+,,77.4,1.72,b4 k2
@@ -28,15 +28,15 @@ ARM-010.CTR,ARM-010,Collar trim right,printed,1,pcs,PLA+,,18.1,0.4,b2
 ARM-010.SAL,ARM-010,Accent-light channel left (LGT-002),printed,1,pcs,PLA+,,10.3,0.23,b2
 ARM-010.SAR,ARM-010,Accent-light channel right,printed,1,pcs,PLA+,,10.3,0.23,b2
 ARM-010.IMF,ARM-010,Inner mounting frame to vest (STR-002),printed,1,pcs,PLA+,,38.7,0.86,b6 s4
-ARM-011.UPL,ARM-011,Upper back left,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k2
-ARM-011.UPR,ARM-011,Upper back right,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k2
-ARM-011.LOL,ARM-011,Lower back left,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k1
-ARM-011.LOR,ARM-011,Lower back right,printed,1,pcs,PLA+ (PETG around the vents),,92.7,2.06,b4 k1
-ARM-011.SPN,ARM-011,Spine panel,printed,1,pcs,PLA+ (PETG around the vents),,61.8,1.37,b4
-ARM-011.VTL,ARM-011,Fan vent grille left (PETG),printed,1,pcs,PLA+ (PETG around the vents),,15.4,0.34,b4
-ARM-011.VTR,ARM-011,Fan vent grille right (PETG),printed,1,pcs,PLA+ (PETG around the vents),,15.4,0.34,b4
-ARM-011.HAT,ARM-011,"Access hatch (magnetic, opens by hand)",printed,1,pcs,PLA+ (PETG around the vents),,46.3,1.03,m6
-ARM-011.FMT,ARM-011,Flap mount pads (DEC-004),printed,1,pcs,PLA+ (PETG around the vents),,9.3,0.21,b4
+ARM-011.UPL,ARM-011,Upper back left,printed,1,pcs,PLA+,,92.7,2.06,b4 k2
+ARM-011.UPR,ARM-011,Upper back right,printed,1,pcs,PLA+,,92.7,2.06,b4 k2
+ARM-011.LOL,ARM-011,Lower back left,printed,1,pcs,PLA+,,92.7,2.06,b4 k1
+ARM-011.LOR,ARM-011,Lower back right,printed,1,pcs,PLA+,,92.7,2.06,b4 k1
+ARM-011.SPN,ARM-011,Spine panel,printed,1,pcs,PLA+,,61.8,1.37,b4
+ARM-011.VTL,ARM-011,Fan vent grille left (PETG),printed,1,pcs,PETG,,15.4,0.34,b4
+ARM-011.VTR,ARM-011,Fan vent grille right (PETG),printed,1,pcs,PETG,,15.4,0.34,b4
+ARM-011.HAT,ARM-011,"Access hatch (magnetic, opens by hand)",printed,1,pcs,PLA+,,46.3,1.03,m6
+ARM-011.FMT,ARM-011,Flap mount pads (DEC-004),printed,1,pcs,PLA+,,9.3,0.21,b4
 ARM-012.B1L,ARM-012,Abdomen band 1 left,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
 ARM-012.B1C,ARM-012,Abdomen band 1 centre,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
 ARM-012.B1R,ARM-012,Abdomen band 1 right,printed,1,pcs,PLA+,,36.4,0.81,r2 e12
@@ -69,35 +69,35 @@ ARM-021.FRH,ARM-021,Upper arm front half,printed,2,pcs,PLA+,,83.0,1.85,m3 h20
 ARM-021.RRH,ARM-021,Upper arm rear half,printed,2,pcs,PLA+,,83.0,1.85,m3
 ARM-021.BTR,ARM-021,Bicep trim ring,printed,2,pcs,PLA+,,24.9,0.55,g1
 ARM-022.COP,ARM-022,Elbow cop,printed,2,pcs,PLA+,,39.3,0.87,e30 r2
-ARM-022.INR,ARM-022,Inner elbow guard (TPU),printed,2,pcs,PLA+,,15.7,0.35,e20
+ARM-022.INR,ARM-022,Inner elbow guard (TPU),printed,2,pcs,TPU,,15.7,0.35,e20
 ARM-023.OUT,ARM-023,"Gauntlet outer half (dorsal, node bay)",printed,2,pcs,PLA+,,78.9,1.75,b4 m3
 ARM-023.INN,ARM-023,Gauntlet inner half,printed,2,pcs,PLA+,,63.2,1.4,m3
 ARM-023.WRR,ARM-023,Wrist ring,printed,2,pcs,PLA+,,18.9,0.42,b2
 ARM-023.BAY,ARM-023,Node bay cover,printed,2,pcs,PLA+,,18.9,0.42,b4
-ARM-024.IP,ARM-024,Index proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
-ARM-024.IM,ARM-024,Index middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
-ARM-024.ID,ARM-024,Index distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
-ARM-024.MP,ARM-024,Middle proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
-ARM-024.MM,ARM-024,Middle middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
-ARM-024.MD,ARM-024,Middle distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
-ARM-024.RP,ARM-024,Ring proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
-ARM-024.RM,ARM-024,Ring middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
-ARM-024.RD,ARM-024,Ring distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
-ARM-024.PP,ARM-024,Little proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
-ARM-024.PM,ARM-024,Little middle plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
-ARM-024.PD,ARM-024,Little distal plate,printed,2,pcs,PLA+/TPU,,2.0,0.04,g1
-ARM-024.TP,ARM-024,Thumb proximal plate,printed,2,pcs,PLA+/TPU,,3.5,0.08,g1
-ARM-024.TD,ARM-024,Thumb distal plate,printed,2,pcs,PLA+/TPU,,2.5,0.06,g1
-ARM-024.TM,ARM-024,Thumb metacarpal plate,printed,2,pcs,PLA+/TPU,,4.0,0.09,g1
-ARM-024.KI,ARM-024,Knuckle plate index,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
-ARM-024.KM,ARM-024,Knuckle plate middle,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
-ARM-024.KR,ARM-024,Knuckle plate ring,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
-ARM-024.KP,ARM-024,Knuckle plate little,printed,2,pcs,PLA+/TPU,,3.0,0.07,g1
-ARM-024.BHU,ARM-024,Back-of-hand plate upper,printed,2,pcs,PLA+/TPU,,12.0,0.27,g1 h6
-ARM-024.BHL,ARM-024,Back-of-hand plate lower,printed,2,pcs,PLA+/TPU,,10.0,0.22,g1
-ARM-024.PLM,ARM-024,Palm plate (carries the LGT-003 bezel),printed,2,pcs,PLA+/TPU,,10.0,0.22,g1 b2
-ARM-024.WCA,ARM-024,Wrist cuff half A,printed,2,pcs,PLA+/TPU,,5.0,0.11,m1
-ARM-024.WCB,ARM-024,Wrist cuff half B,printed,2,pcs,PLA+/TPU,,5.0,0.11,m1
+ARM-024.IP,ARM-024,Index proximal plate,printed,2,pcs,PLA+,,3.5,0.08,g1
+ARM-024.IM,ARM-024,Index middle plate,printed,2,pcs,PLA+,,2.5,0.06,g1
+ARM-024.ID,ARM-024,Index distal plate,printed,2,pcs,PLA+,,2.0,0.04,g1
+ARM-024.MP,ARM-024,Middle proximal plate,printed,2,pcs,PLA+,,3.5,0.08,g1
+ARM-024.MM,ARM-024,Middle middle plate,printed,2,pcs,PLA+,,2.5,0.06,g1
+ARM-024.MD,ARM-024,Middle distal plate,printed,2,pcs,PLA+,,2.0,0.04,g1
+ARM-024.RP,ARM-024,Ring proximal plate,printed,2,pcs,PLA+,,3.5,0.08,g1
+ARM-024.RM,ARM-024,Ring middle plate,printed,2,pcs,PLA+,,2.5,0.06,g1
+ARM-024.RD,ARM-024,Ring distal plate,printed,2,pcs,PLA+,,2.0,0.04,g1
+ARM-024.PP,ARM-024,Little proximal plate,printed,2,pcs,PLA+,,3.5,0.08,g1
+ARM-024.PM,ARM-024,Little middle plate,printed,2,pcs,PLA+,,2.5,0.06,g1
+ARM-024.PD,ARM-024,Little distal plate,printed,2,pcs,PLA+,,2.0,0.04,g1
+ARM-024.TP,ARM-024,Thumb proximal plate,printed,2,pcs,PLA+,,3.5,0.08,g1
+ARM-024.TD,ARM-024,Thumb distal plate,printed,2,pcs,PLA+,,2.5,0.06,g1
+ARM-024.TM,ARM-024,Thumb metacarpal plate,printed,2,pcs,PLA+,,4.0,0.09,g1
+ARM-024.KI,ARM-024,Knuckle plate index,printed,2,pcs,PLA+,,3.0,0.07,g1
+ARM-024.KM,ARM-024,Knuckle plate middle,printed,2,pcs,PLA+,,3.0,0.07,g1
+ARM-024.KR,ARM-024,Knuckle plate ring,printed,2,pcs,PLA+,,3.0,0.07,g1
+ARM-024.KP,ARM-024,Knuckle plate little,printed,2,pcs,PLA+,,3.0,0.07,g1
+ARM-024.BHU,ARM-024,Back-of-hand plate upper,printed,2,pcs,PLA+,,12.0,0.27,g1 h6
+ARM-024.BHL,ARM-024,Back-of-hand plate lower,printed,2,pcs,PLA+,,10.0,0.22,g1
+ARM-024.PLM,ARM-024,Palm plate (carries the LGT-003 bezel),printed,2,pcs,PLA+,,10.0,0.22,g1 b2
+ARM-024.WCA,ARM-024,Wrist cuff half A,printed,2,pcs,PLA+,,5.0,0.11,m1
+ARM-024.WCB,ARM-024,Wrist cuff half B,printed,2,pcs,PLA+,,5.0,0.11,m1
 ARM-030.FUP,ARM-030,Thigh front upper,printed,2,pcs,PLA+,,88.9,1.97,k1 b2
 ARM-030.FLO,ARM-030,Thigh front lower,printed,2,pcs,PLA+,,88.9,1.97,k1
 ARM-030.RUP,ARM-030,Thigh rear upper,printed,2,pcs,PLA+,,88.9,1.97,k1 m2
@@ -110,13 +110,13 @@ ARM-032.FUP,ARM-032,Shin front upper,printed,2,pcs,PLA+,,80.5,1.79,k1 m2
 ARM-032.FLO,ARM-032,Shin front lower,printed,2,pcs,PLA+,,80.5,1.79,k1 m2
 ARM-032.CUP,ARM-032,Calf upper,printed,2,pcs,PLA+,,72.5,1.61,k1
 ARM-032.CLO,ARM-032,Calf lower,printed,2,pcs,PLA+,,72.5,1.61,k1
-ARM-033.TOE,ARM-033,Toe cap,printed,2,pcs,PLA+/TPU over shoes,,60.0,1.33,h10
-ARM-033.INS,ARM-033,Instep plate,printed,2,pcs,PLA+/TPU over shoes,,45.0,1.0,r2
-ARM-033.HEL,ARM-033,Heel housing (LGT-006 ring + diffuser),printed,2,pcs,PLA+/TPU over shoes,,45.0,1.0,b4
-ARM-033.ACF,ARM-033,Ankle cuff front,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,m2
-ARM-033.ACR,ARM-033,Ankle cuff rear,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,m2
-ARM-033.SDL,ARM-033,Side plate inner,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,h8
-ARM-033.SDR,ARM-033,Side plate outer,printed,2,pcs,PLA+/TPU over shoes,,24.0,0.53,h8
+ARM-033.TOE,ARM-033,Toe cap,printed,2,pcs,PLA+,,60.0,1.33,h10
+ARM-033.INS,ARM-033,Instep plate,printed,2,pcs,PLA+,,45.0,1.0,r2
+ARM-033.HEL,ARM-033,Heel housing (LGT-006 ring + diffuser),printed,2,pcs,PLA+,,45.0,1.0,b4
+ARM-033.ACF,ARM-033,Ankle cuff front,printed,2,pcs,PLA+,,24.0,0.53,m2
+ARM-033.ACR,ARM-033,Ankle cuff rear,printed,2,pcs,PLA+,,24.0,0.53,m2
+ARM-033.SDL,ARM-033,Side plate inner,printed,2,pcs,PLA+,,24.0,0.53,h8
+ARM-033.SDR,ARM-033,Side plate outer,printed,2,pcs,PLA+,,24.0,0.53,h8
 ARM-001.HW-insert,ARM-001,M3 brass heat-set insert,fastener,38,pcs,,HDW-002,,,
 ARM-001.HW-shcs8,ARM-001,M3 x 8 socket-head screw (stainless),fastener,38,pcs,,HDW-001,,,
 ARM-001.HW-key,ARM-001,Printed splice key (glued across a seam),fastener,4,pcs,,FAB-001,,,
@@ -179,8 +179,8 @@ ACT-004.CAD-face_detent_block,ACT-004,face_detent_block (cad/stl/face_detent_blo
 ACT-004.CAD-face_pull_tab,ACT-004,face_pull_tab (cad/stl/face_pull_tab.stl),printed,2,pcs,PETG,,0.9,0.02,
 CLG-002.CAD-fan_helmet,CLG-002,fan_helmet (cad/stl/fan_helmet.stl),printed,4,pcs,PETG,,10.5,0.23,
 CLG-003.CAD-fan_back,CLG-003,fan_back (cad/stl/fan_back.stl),printed,2,pcs,PETG,,6.6,0.15,
-LGT-001.CAD-reactor_body,LGT-001,reactor_body (cad/stl/reactor_body.stl),printed,1,pcs,PETG/ASA,,17.4,0.39,
-LGT-001.CAD-reactor_diffuser,LGT-001,reactor_diffuser (cad/stl/reactor_diffuser.stl),printed,1,pcs,white PETG,,3.1,0.07,
+LGT-001.CAD-reactor_body,LGT-001,reactor_body (cad/stl/reactor_body.stl),printed,1,pcs,PETG,,17.4,0.39,
+LGT-001.CAD-reactor_diffuser,LGT-001,reactor_diffuser (cad/stl/reactor_diffuser.stl),printed,1,pcs,PETG,,3.1,0.07,
 LGT-001.CAD-reactor_retainer,LGT-001,reactor_retainer (cad/stl/reactor_retainer.stl),printed,1,pcs,PETG,,3.3,0.07,
 LGT-003.CAD-palm_bezel,LGT-003,palm_bezel (cad/stl/palm_bezel.stl),printed,2,pcs,PETG,,3.9,0.09,
 LGT-003.CAD-palm_cap,LGT-003,palm_cap (cad/stl/palm_cap.stl),printed,2,pcs,PETG,,1.7,0.04,
@@ -188,18 +188,18 @@ HLM-004.CAD-umbilical_base,HLM-004,umbilical_base (cad/stl/umbilical_base.stl),p
 HLM-004.CAD-umbilical_lid,HLM-004,umbilical_lid (cad/stl/umbilical_lid.stl),printed,1,pcs,PETG,,2.5,0.06,
 HUD-004.CAD-hud_brow_bar,HUD-004,hud_brow_bar (cad/stl/hud_brow_bar.stl),printed,1,pcs,PETG,,2.9,0.06,
 HUD-004.CAD-hud_stalk,HUD-004,hud_stalk (cad/stl/hud_stalk.stl),printed,1,pcs,PETG,,3.1,0.07,
-HUD-004.CAD-hud_pad,HUD-004,hud_pad (cad/stl/hud_pad.stl),printed,1,pcs,TPU 95A,,0.7,0.01,
+HUD-004.CAD-hud_pad,HUD-004,hud_pad (cad/stl/hud_pad.stl),printed,1,pcs,TPU,,0.7,0.01,
 HUD-004.CAD-cable_clip,HUD-004,cable_clip (cad/stl/cable_clip.stl),printed,4,pcs,PETG,,0.3,0.01,
-HLM-003.CAD-eye_led_channel,HLM-003,eye_led_channel (cad/stl/eye_led_channel.stl),printed,2,pcs,black PETG,,2.0,0.04,
+HLM-003.CAD-eye_led_channel,HLM-003,eye_led_channel (cad/stl/eye_led_channel.stl),printed,2,pcs,PETG,,2.0,0.04,
 DEC-001.CAD-shoulder_pod,DEC-001,shoulder_pod (cad/stl/shoulder_pod.stl),printed,2,pcs,PLA+,,76.7,1.7,
 ACT-003.CAD-shoulder_pod_base,ACT-003,shoulder_pod_base (cad/stl/shoulder_pod_base.stl),printed,2,pcs,PETG,,6.3,0.14,
 DEC-002.CAD-emitter_body,DEC-002,emitter_body (cad/stl/emitter_body.stl),printed,2,pcs,PLA+,,22.5,0.5,
-DEC-002.CAD-emitter_diffuser,DEC-002,emitter_diffuser (cad/stl/emitter_diffuser.stl),printed,2,pcs,white PETG,,2.4,0.05,
+DEC-002.CAD-emitter_diffuser,DEC-002,emitter_diffuser (cad/stl/emitter_diffuser.stl),printed,2,pcs,PETG,,2.4,0.05,
 DEC-004.CAD-back_flap,DEC-004,back_flap (cad/stl/back_flap.stl),printed,2,pcs,PLA+,,19.2,0.43,
-STR-004.CAD-back_plate_lower,STR-004,back_plate_lower (cad/stl/back_plate_lower.stl),printed,1,pcs,PETG/ASA,,146.7,3.26,
-STR-004.CAD-back_plate_upper,STR-004,back_plate_upper (cad/stl/back_plate_upper.stl),printed,1,pcs,PETG/ASA,,97.3,2.16,
-STR-004.CAD-back_retention_bar,STR-004,back_retention_bar (cad/stl/back_retention_bar.stl),printed,4,pcs,PETG/ASA,,2.6,0.06,
-STR-004.CAD-back_splice,STR-004,back_splice (cad/stl/back_splice.stl),printed,3,pcs,PETG/ASA,,1.1,0.02,
+STR-004.CAD-back_plate_lower,STR-004,back_plate_lower (cad/stl/back_plate_lower.stl),printed,1,pcs,PETG,,146.7,3.26,
+STR-004.CAD-back_plate_upper,STR-004,back_plate_upper (cad/stl/back_plate_upper.stl),printed,1,pcs,PETG,,97.3,2.16,
+STR-004.CAD-back_retention_bar,STR-004,back_retention_bar (cad/stl/back_retention_bar.stl),printed,4,pcs,PETG,,2.6,0.06,
+STR-004.CAD-back_splice,STR-004,back_splice (cad/stl/back_splice.stl),printed,3,pcs,PETG,,1.1,0.02,
 CMP-006.W01-c01,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'CAN-H in' 26 AWG (twisted pair A),wire,1.55,m,,CMP-006,,,
 CMP-006.W01-c02,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'CAN-L in' 26 AWG (twisted pair A),wire,1.55,m,,CMP-006,,,
 CMP-006.W01-c03,CMP-006,Arm L branch (bus out and back + LED5 + L5): wire 'CAN-H out' 26 AWG (twisted pair B),wire,1.55,m,,CMP-006,,,

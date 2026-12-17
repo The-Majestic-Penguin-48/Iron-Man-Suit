@@ -9,7 +9,7 @@ Per-component purchase/install status: `data/status.json` (edit from the 3D mode
 |---|---|---|
 | Research & specification | ✅ rev 0.1.0 | 100 components, prices for 2026-12-17; see RESEARCH_LOG |
 | 3D engineering model | ✅ | `index.html`, all components clickable, linked to BOM and manual; private hosted copy on claude.ai (owner's account) |
-| BOM | ✅ | <!-- generated:total -->$4,541.24 total / $3,847.24 suit only (generated from BOM)<!-- /generated:total --> |
+| BOM | ✅ | <!-- generated:total -->$4,571.24 total / $3,877.24 suit only (generated from BOM)<!-- /generated:total --> |
 | Assembly manual | ✅ | 48 steps, 14 phases, 5 diagrams |
 | Engineering calculations | ✅ | power, mass, torque, CO2, thermal, voltage drop, CAN load |
 | Safety requirements | ✅ | SAFETY.md with thresholds and test gates G0–G8 |

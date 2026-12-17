@@ -65,7 +65,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S01](#s01)
 
-**Also uses:** [TLS-001](BOM.md#tls-001), [FAB-001](BOM.md#fab-001), [FAB-002](BOM.md#fab-002), [HDW-002](BOM.md#hdw-002)
+**Also uses:** [TLS-001](BOM.md#tls-001), [FAB-001](BOM.md#fab-001), [FAB-002](BOM.md#fab-002), [HDW-002](BOM.md#hdw-002), [FAB-007](BOM.md#fab-007)
 
 **Tools:** TLS-001 3D printer - Bambu Lab P1S, TLS-002 Temperature-controlled soldering iron + heat-set tip
 
@@ -306,7 +306,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Installs:** [STR-004](BOM.md#str-004) Back module frame, [HUD-004](BOM.md#hud-004) HUD glasses mount & cable guide, [DEC-001](BOM.md#dec-001) Shoulder 'micro-missile' pods (decorative, sealed), [DEC-002](BOM.md#dec-002) Forearm 'laser' emitter housings (LED light-bar only), [DEC-004](BOM.md#dec-004) Back flaps (static 'flight' flaps), [ACT-004](BOM.md#act-004) Faceplate manual release lever + open detent
 
-**Also uses:** [FAB-002](BOM.md#fab-002), [FAB-001](BOM.md#fab-001), [HDW-002](BOM.md#hdw-002)
+**Also uses:** [FAB-002](BOM.md#fab-002), [FAB-001](BOM.md#fab-001), [HDW-002](BOM.md#hdw-002), [FAB-007](BOM.md#fab-007)
 
 **Tools:** TLS-001 3D printer - Bambu Lab P1S, TLS-002 Temperature-controlled soldering iron + heat-set tip
 

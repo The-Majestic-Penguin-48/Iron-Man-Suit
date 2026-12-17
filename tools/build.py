@@ -880,9 +880,11 @@ pm = ["# Part-level BOM\n",
       f"- Harness: {PSUM['runs']} wire runs; wire by gauge (incl. {round((parts_mod.WIRE_SPARE - 1) * 100)} % spare): "
       + ", ".join(f"{k} AWG {v} m" for k, v in PSUM['wire_m'].items())
       + "; crimp contacts: " + ", ".join(f"{v} x {k}" for k, v in PSUM['crimps'].items()) + f"; about {PSUM['heatshrink']} heat-shrink sleeves",
+      "- Filament in finished parts by material: " + ", ".join(f"{k} {v} kg" for k, v in sorted(PSUM['filament_kg'].items()))
+      + f" (x{parts_mod.FILAMENT_ALLOWANCE} allowance checked against FAB-001 / FAB-002 / FAB-007)",
       "",
-      "BOM coverage is checked at build time: the magnets, inserts and Chicago screws needed here must not exceed what the "
-      "BOM buys (STR-009, HDW-002, HDW-007).\n",
+      "BOM coverage is checked at build time: the magnets, inserts, Chicago screws and filament needed here must not exceed what the "
+      "BOM buys (STR-009, HDW-002, HDW-007, FAB-001/002/007).\n",
       "Where a number comes from a rule (fill fraction, wire spare, one insert per bolted joint) the rule is named at the top "
       "of `tools/parts.py`. Armor panel splits are a design proposal to be re-checked against the scan-fitted CAD in S04.\n"]
 by_parent = defaultdict(list)

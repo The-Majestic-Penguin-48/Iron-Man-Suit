@@ -51,6 +51,22 @@ ATTACH = {
 LENGTH_ATTACH = {"e": ("elastic", "Elastic band 25 mm (cm)", "STR-006"), "h": ("hookloop", "Hook-and-loop 25 mm (cm)", "STR-006")}
 
 
+# filament families and the BOM line that buys each
+FILAMENT = {"PLA+": "FAB-001", "PETG": "FAB-002", "TPU": "FAB-007"}
+FILAMENT_ALLOWANCE = 1.4    # supports, brims, failed prints, test pieces (same 40 % as the armor calc)
+
+
+def norm_material(text):
+    """Armor panels are PLA+ unless their name says PETG or TPU; CAD materials are mapped to a family
+    (PETG/ASA -> PETG, coloured PETG -> PETG, TPU 95A -> TPU)."""
+    t = text.upper()
+    if "TPU" in t:
+        return "TPU"
+    if "PETG" in t or "ASA" in t:
+        return "PETG"
+    return "PLA+"
+
+
 def _stl_volume_cm3(path):
     data = open(path, "rb").read()
     v = [tuple(map(float, m.groups())) for m in re.finditer(rb"vertex\s+(\S+)\s+(\S+)\s+(\S+)", data)]
@@ -85,7 +101,7 @@ def expand(C):
         m_unit = c.get("mass_g_est", 0)
         for code, name, w, att in s["panels"]:
             mass = m_unit * w / wsum
-            add(id=f"{cid}.{code}", parent=cid, name=name, kind="printed", qty=c["qty"], material=c.get("materials", "PLA+").split(",")[0],
+            add(id=f"{cid}.{code}", parent=cid, name=name, kind="printed", qty=c["qty"], material=norm_material(name),
                 mass_g=round(mass, 1), print_h=round(mass / PRINT_G_PER_H, 2), group="Armor panels",
                 attach=" ".join(f"{k}{v}" for k, v in att.items()))
             for k, v in att.items():
@@ -116,7 +132,7 @@ def expand(C):
             continue
         vol = _stl_volume_cm3(path)
         mass = vol * PLA_DENSITY * FILL_FRACTION
-        add(id=f"{owner}.CAD-{name}", parent=owner, name=f"{name} (cad/stl/{name}.stl)", kind="printed", qty=n, material=mat,
+        add(id=f"{owner}.CAD-{name}", parent=owner, name=f"{name} (cad/stl/{name}.stl)", kind="printed", qty=n, material=norm_material(mat),
             mass_g=round(mass, 1), print_h=round(mass / PRINT_G_PER_H, 2), group="CAD printed parts", solid_cm3=round(vol, 1))
     for f in sorted(os.listdir(stl_dir)):
         if f.endswith(".stl") and f[:-4] not in CAD_PARTS:
@@ -176,6 +192,17 @@ def expand(C):
     elastic_m = hw["STR-006"]["elastic"] / 100
     hook_m = hw["STR-006"]["hookloop"] / 100
 
+    fil = defaultdict(float)
+    for p in parts:
+        if p["kind"] == "printed":
+            fil[p["material"]] += p["qty"] * p.get("mass_g", 0) / 1000
+    for mat, kg in fil.items():
+        bom = FILAMENT[mat]
+        need = kg * FILAMENT_ALLOWANCE
+        if bom not in C:
+            errors.append(f"{kg:.2f} kg of {mat} printed but no {bom} line buys it")
+        elif need > C[bom]["qty"] * C[bom].get("kg_per_unit", 1):
+            errors.append(f"{mat}: {need:.1f} kg needed (incl. x{FILAMENT_ALLOWANCE}) but {bom} buys {C[bom]['qty'] * C[bom].get('kg_per_unit', 1)} kg")
     pieces = sum(p["qty"] for p in parts if p.get("unit", "pcs") == "pcs")
     summary = dict(
         lines=len(parts), pieces=int(pieces),
@@ -184,7 +211,7 @@ def expand(C):
         inserts=need_ins, screws=hw["HDW-001"]["shcs8"], magnets=need_mag, chicago=hw["HDW-007"]["chicago"],
         keys=hw["FAB-001"]["key"], ladder=hw["STR-005"]["ladder"], elastic_m=round(elastic_m, 1), hookloop_m=round(hook_m, 1),
         wire_m={str(k): round(v, 1) for k, v in sorted(wire_by_awg.items())}, crimps=dict(crimps), heatshrink=shrink,
-        runs=len(har["runs"]),
+        runs=len(har["runs"]), filament_kg={k: round(v, 2) for k, v in fil.items()},
     )
     return parts, summary, errors
 

@@ -20,14 +20,14 @@
 | Cooling & ventilation | $309.85 |
 | Decorative (non-functional) weapon styling | $0.00 |
 | Hardware & wiring consumables | $128.00 |
-| Fabrication materials | $923.82 |
+| Fabrication materials | $953.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,541.24** |
-| Suit only (excluding workshop tools) | $3,847.24 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $363.30 |
-| **Planning budget incl. shipping** | **$4,904.54** |
+| **Total (parts + tools)** | **$4,571.24** |
+| Suit only (excluding workshop tools) | $3,877.24 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $365.70 |
+| **Planning budget incl. shipping** | **$4,936.94** |
 
-Of the total, $2,534.24 is backed by a real listing seen during research and $2,007.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,534.24 is backed by a real listing seen during research and $2,037.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -190,6 +190,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 |---|---|---:|---:|---:|---|---|---|---|---|
 | <a id="fab-001"></a>**FAB-001** | PLA+ filament, 1 kg spools | 12 | $20.00 | $240.00 | estimate | Bambu Lab / Polymaker / eSun etc. - search: *PLA+ 1kg filament* | planned | used in S02, S06, S07, S08, S09, S10 | - |
 | <a id="fab-002"></a>**FAB-002** | PETG (or ASA) filament, 1 kg spools | 2 | $22.00 | $44.00 | estimate | Any major brand - search: *PETG filament 1kg* | planned | used in S02, S10 | - |
+| <a id="fab-007"></a>**FAB-007** | TPU 95A filament, 1 kg spool | 1 | $30.00 | $30.00 | estimate | Generic (any 95A TPU) - search: *TPU 95A filament 1kg 1.75mm* | planned | used in S02, S10 | - |
 | <a id="fab-003"></a>**FAB-003** | Smooth-On XTC-3D print coating | 2 | $30.91 | $61.82 | listing | Smooth-On distributors - [link](https://shop.smooth-on.com/xtc-3d) | planned | used in S11 | - |
 | <a id="fab-004"></a>**FAB-004** | Filler primer, 12 oz spray cans (+ spot putty) | 10 | $10.00 | $100.00 | estimate | Automotive paint suppliers - - | planned | used in S11 | - |
 | <a id="fab-005"></a>**FAB-005** | Paint system, 12 oz spray cans (gloss black, metallic silver, candy red, gold, 1K clear, matte black) | 38 | $11.00 | $418.00 | estimate | Automotive / hobby paint suppliers - - | planned | used in S12 | - |
@@ -1078,6 +1079,14 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **How it works:** FDM printed.
 - **Location:** -
 
+### FAB-007 - TPU 95A filament, 1 kg spool
+
+- **Purpose:** Flexible printed parts: the HUD forehead pad and the inner elbow guards (docs/PARTS.md).
+- **How it works:** Printed slowly from an external spool (flexible filament is not fed through an automatic material changer); dry before use.
+- **Location:** Workshop
+- **Specifications:** Needed: ~0.03 kg printed (tools/parts.py) - one spool is the smallest practical buy; leftover is useful for test pads
+- **Connects to:** [TLS-001](#tls-001)
+
 ### FAB-003 - Smooth-On XTC-3D print coating
 
 - **Purpose:** Self-levelling epoxy coat that hides layer lines.
@@ -1115,6 +1124,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Build volume: 256 x 256 x 256 mm; Enclosed: Yes
 - **Price source:** US holiday sale price reported Dec 2026 (MSRP reported $699) (checked 2026-12-17)
 - **Alternatives:** Larger-format printer (e.g. 350 mm class) (Fewer seams in chest/back plates.)
+- **Connects to:** [FAB-007](#fab-007)
 
 ### TLS-002 - Temperature-controlled soldering iron + heat-set tip
 
