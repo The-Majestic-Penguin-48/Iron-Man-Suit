@@ -95,3 +95,4 @@ Nothing here was bought or measured yet.
 5. Actual Jetson + peripherals power draw in the chosen power mode. (S22, S47)
 6. Whether the Waveshare adapter echoes TX on RX (`STS_ECHO`). (S35)
 7. ~~Exact SCD41 breakout~~ → Adafruit SCD-41 (5190), $49.95 at Mouser ([listing](https://www.mouser.com/ProductDetail/485-5190)); STEMMA QT cable not included.
+8. Mounting holes of the ESP32-S3-DevKitC-1, the Adafruit breakouts (BNO085, BME688, INA260 product pages list none) and the Waveshare SN65HVD230 board (wiki lists none; also whether it carries a 120 Ω terminator). Measure on arrival; until then they mount in printed trays on the 20 mm grid (back_frame.scad), not by guessed screw sizes. Only the Pololu regulators are confirmed: 3 × #2/M2 holes. (S19, S24)

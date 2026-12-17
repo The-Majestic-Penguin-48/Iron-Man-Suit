@@ -64,6 +64,22 @@
    "qty": null,
    "parent": "HDW-003",
    "why": "Counted from the harness: 1 per soldered conductor end and per XT30 pin"
+  },
+  {
+   "id": "SUP-M2-005",
+   "name": "M2 x 8 screw + M2 nut + 3 mm nylon spacer (sets) for the two 5 V regulators",
+   "per": "regulator hole",
+   "qty": 6,
+   "parent": "PWR-005",
+   "why": "Pololu D36V50F: three 0.086 in mounting holes for #2 or M2 screws (product page); 2 boards x 3"
+  },
+  {
+   "id": "SUP-M2-006",
+   "name": "M2 x 8 screw + M2 nut + 3 mm nylon spacer (sets) for the 6 V servo regulator",
+   "per": "regulator hole",
+   "qty": 3,
+   "parent": "PWR-006",
+   "why": "Pololu D36V50F: three mounting holes for #2 or M2 screws (product page)"
   }
  ]
 }

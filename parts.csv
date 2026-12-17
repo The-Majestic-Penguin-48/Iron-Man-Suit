@@ -354,3 +354,5 @@ SUP-R10K-F,SEN-006,Resistor 10 kOhm 1/4 W (FSR divider to GND),passive,2,pcs,,SU
 SUP-C470,ACT-002,Capacitor 470 uF 16 V electrolytic (servo rail bulk at each servo adapter),passive,2,pcs,,SUP,,,
 SUP-FERRULE,PWR-009,Bootlace ferrules 18 AWG (E-stop contact-block screw terminals),consumable,8,pcs,,SUP,,,
 SUP-HS,HDW-003,Heat-shrink sleeves (per solder joint and XT30 pin),consumable,109,pcs,,SUP,,,
+SUP-M2-005,PWR-005,M2 x 8 screw + M2 nut + 3 mm nylon spacer (sets) for the two 5 V regulators,consumable,6,pcs,,SUP,,,
+SUP-M2-006,PWR-006,M2 x 8 screw + M2 nut + 3 mm nylon spacer (sets) for the 6 V servo regulator,consumable,3,pcs,,SUP,,,
