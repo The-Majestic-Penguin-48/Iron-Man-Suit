@@ -57,7 +57,7 @@ SEN-003,9-DoF IMUs - Adafruit BNO085,SENSORS,3,24.95,74.85,listing,2026-12-17,Ad
 SEN-004,Rear proximity sensor - Adafruit VL53L1X ToF,SENSORS,1,14.95,14.95,listing,2026-12-17,Adafruit / Mouser,https://www.adafruit.com/product/3967,planned,S26,"Back plate, lower centre"
 SEN-005,Rear camera - Arducam IMX219 USB (UVC),SENSORS,1,46,46.0,estimate,,Arducam,https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/,planned,S27,"Back plate, upper centre"
 SEN-006,Palm pressure sensors - FSR 402,SENSORS,2,8,16.0,estimate,,Adafruit / Interlink distributors,https://www.adafruit.com/product/166,planned,S26,"Palms, under the repulsor bezel"
-SEN-007,Helmet CO2 sensor - Sensirion SCD41 breakout,SENSORS,1,50,50.0,estimate,,Adafruit / SparkFun / DigiKey (SCD41 breakouts),,planned,S26 S33,"Inside helmet, near the mouth"
+SEN-007,Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout,SENSORS,1,49.95,49.95,listing,2026-12-17,Adafruit 5190 via Mouser / DigiKey / The Pi Hut / Core Electronics,https://www.mouser.com/ProductDetail/485-5190,planned,S26 S33,"Inside helmet, near the mouth"
 AUD-001,Mic array - Seeed ReSpeaker XMOS XVF3800 USB 4-Mic,AUDIO,1,49.99,49.99,listing,2026-12-17,Seeed Studio / The Pi Hut,https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/,planned,S28,"Inside helmet, chin"
 AUD-002,"In-helmet speaker (28-40 mm, 4 Ohm)",AUDIO,1,5,5.0,estimate,,Generic,,planned,S28,"Inside helmet, beside the right ear"
 AUD-003,"External speaker (40-50 mm, 4 Ohm, 3 W)",AUDIO,1,6,6.0,estimate,,Generic,,planned,S28,Chest plate grille

@@ -62,7 +62,7 @@ Details: power and data diagrams `docs/diagrams/D-POWER.svg`, `D-BUS.svg`, helme
 | Computing & data bus | $461.85 |
 | Heads-up display | $560.00 |
 | Helmet electronics | $148.95 |
-| Sensors & cameras | $241.70 |
+| Sensors & cameras | $241.65 |
 | Audio & voice | $66.99 |
 | Lighting & effects | $89.85 |
 | Actuators & mechanisms | $99.98 |
@@ -71,9 +71,9 @@ Details: power and data diagrams `docs/diagrams/D-POWER.svg`, `D-BUS.svg`, helme
 | Hardware & wiring | $93.00 |
 | Fabrication materials | $644.00 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total** | **$4,154.80** |
-| Suit only (no tools) | $3,460.80 |
-| With 8 % shipping allowance | $4,487.18 |
+| **Total** | **$4,154.75** |
+| Suit only (no tools) | $3,460.75 |
+| With 8 % shipping allowance | $4,487.13 |
 
 $2,271.80 of the total is backed by listings seen during research (2026-12-17); $1,883.00 is estimate.
 Prices move: re-check before buying (BOM `price_checked` column).

@@ -13,7 +13,7 @@
 | Computing & data bus | $461.85 |
 | Heads-up display | $560.00 |
 | Helmet electronics | $148.95 |
-| Sensors & cameras | $241.70 |
+| Sensors & cameras | $241.65 |
 | Audio & voice | $66.99 |
 | Lighting & effects | $89.85 |
 | Actuators & mechanisms | $99.98 |
@@ -22,12 +22,12 @@
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $644.00 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,154.80** |
-| Suit only (excluding workshop tools) | $3,460.80 |
+| **Total (parts + tools)** | **$4,154.75** |
+| Suit only (excluding workshop tools) | $3,460.75 |
 | Shipping allowance (8% assumption - no carrier quotes yet) | $332.38 |
-| **Planning budget incl. shipping** | **$4,487.18** |
+| **Planning budget incl. shipping** | **$4,487.13** |
 
-Of the total, $2,222.80 is backed by a real listing seen during research and $1,932.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,272.75 is backed by a real listing seen during research and $1,882.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -123,7 +123,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="sen-004"></a>**SEN-004** | Rear proximity sensor - Adafruit VL53L1X ToF | 1 | $14.95 | $14.95 | listing | Adafruit / Mouser - [link](https://www.adafruit.com/product/3967) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-004) |
 | <a id="sen-005"></a>**SEN-005** | Rear camera - Arducam IMX219 USB (UVC) | 1 | $46.00 | $46.00 | estimate | Arducam - [link](https://www.arducam.com/product/arducam-usb-autofocus-imx219-b0292/) | planned | [S27](ASSEMBLY_MANUAL.md#s27) | [view](../index.html#c-SEN-005) |
 | <a id="sen-006"></a>**SEN-006** | Palm pressure sensors - FSR 402 | 2 | $8.00 | $16.00 | estimate | Adafruit / Interlink distributors - [link](https://www.adafruit.com/product/166) | planned | [S26](ASSEMBLY_MANUAL.md#s26) | [view](../index.html#c-SEN-006) |
-| <a id="sen-007"></a>**SEN-007** | Helmet CO2 sensor - Sensirion SCD41 breakout | 1 | $50.00 | $50.00 | estimate | Adafruit / SparkFun / DigiKey (SCD41 breakouts) - search: *SCD41 CO2 sensor breakout STEMMA QT* | planned | [S26](ASSEMBLY_MANUAL.md#s26), [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-SEN-007) |
+| <a id="sen-007"></a>**SEN-007** | Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout | 1 | $49.95 | $49.95 | listing | Adafruit 5190 via Mouser / DigiKey / The Pi Hut / Core Electronics - [link](https://www.mouser.com/ProductDetail/485-5190) | planned | [S26](ASSEMBLY_MANUAL.md#s26), [S33](ASSEMBLY_MANUAL.md#s33) | [view](../index.html#c-SEN-007) |
 
 ## Audio & voice (AUDIO)
 
@@ -774,15 +774,16 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Connects to:** [CMP-004](#cmp-004), [LGT-003](#lgt-003), [ARM-024](#arm-024)
 - **Verify before buying:** Confirm Adafruit product ID/price.
 
-### SEN-007 - Helmet CO2 sensor - Sensirion SCD41 breakout
+### SEN-007 - Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout
 
 - **Purpose:** Safety-critical: measures exhaled CO2 build-up inside the helmet. Above threshold JARVIS warns, boosts fans and opens the faceplate.
 - **How it works:** Photoacoustic NDIR CO2 sensor on I2C read by the helmet node every 5 s.
 - **Location:** Inside helmet, near the mouth
-- **Specifications:** Range: 400-5000 ppm (SCD41 spec; verify); Interface: I2C
+- **Specifications:** Range: accuracy specified ~400-5000 ppm; output continues above (Sensirion datasheet, from memory - verify). The 1500/2500 ppm thresholds sit inside the specified range; Interface: I2C, STEMMA QT / Qwiic (cable not included); Sample: periodic measurement every 5 s
 - **Electrical:** rail L5, 0.02 W avg / 0.2 W peak per unit (estimate unless stated)
+- **Price source:** Mouser US listing for Adafruit 5190 (search snapshot) (checked 2026-12-17)
 - **Connects to:** [CMP-004](#cmp-004), [CLG-002](#clg-002), [ACT-001](#act-001)
-- **Verify before buying:** Pick exact breakout; check response time is adequate (tens of seconds).
+- **Verify before buying:** Order a STEMMA QT cable with it. Confirm the specified range and response time against the Sensirion SCD41 datasheet; compare with a reference CO2 meter in T-VENT-1.
 
 ### AUD-001 - Mic array - Seeed ReSpeaker XMOS XVF3800 USB 4-Mic
 

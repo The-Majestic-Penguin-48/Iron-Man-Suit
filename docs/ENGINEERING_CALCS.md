@@ -56,7 +56,7 @@ Capacity: 20.0 V x 5.0 A = 100 W -> peak utilisation 57%. Feeds the fused distri
 | SEN-003 9-DoF IMUs - Adafruit BNO085 | 3 | 0.05 | 0.07 | 0.15 | 0.21 |
 | SEN-004 Rear proximity sensor - Adafruit VL53L1X ToF | 1 | 0.06 | 0.10 | 0.06 | 0.10 |
 | SEN-006 Palm pressure sensors - FSR 402 | 2 | 0.00 | 0.00 | 0.00 | 0.00 |
-| SEN-007 Helmet CO2 sensor - Sensirion SCD41 breakout | 1 | 0.02 | 0.20 | 0.02 | 0.20 |
+| SEN-007 Helmet CO2 sensor - Adafruit SCD-41 (Sensirion SCD41) breakout | 1 | 0.02 | 0.20 | 0.02 | 0.20 |
 | AUD-004 I2S class-D amplifier - Adafruit MAX98357A | 1 | 0.60 | 3.00 | 0.60 | 3.00 |
 | CLG-002 Helmet fans - Noctua NF-A4x10 5V PWM | 4 | 0.30 | 0.50 | 1.20 | 2.00 |
 | CLG-003 Back module fans - Noctua NF-A4x10 5V PWM | 2 | 0.30 | 0.50 | 0.60 | 1.00 |
@@ -214,4 +214,4 @@ Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal 
 
 ## 9. Cost
 
-Total $4,154.80 (suit only $3,460.80); +8% shipping allowance $332.38. See [BOM](BOM.md).
+Total $4,154.75 (suit only $3,460.75); +8% shipping allowance $332.38. See [BOM](BOM.md).

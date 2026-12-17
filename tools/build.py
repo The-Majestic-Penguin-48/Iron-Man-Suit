@@ -756,6 +756,11 @@ print(f"components: {len(comps)}  steps: {len(steps)}  total: {money(total)}  su
 print(f"mass: {M['total_g']/1000:.1f} kg  head: {M['head_g']/1000:.2f} kg  armor: {A['total_g']/1000:.2f} kg")
 print(f"A15 avg {P['rails']['A15']['avg']:.1f} W -> {P['run_a']:.1f} h | B20 avg {P['rails']['B20']['avg']:.1f} W -> {P['run_b']:.1f} h")
 print(f"faceplate pinch {SV['pinch']:.1f} N  CAN {CN['load']:.0f}%  helmet CO2 rest {CO['rows'][0][3]:.0f} ppm")
+# hand-written docs quote the budget: they must match the generated BOM
+for doc in ("docs/MASTER_PROJECT.md", "docs/PROGRESS.md"):
+    txt = open(os.path.join(ROOT, doc)).read()
+    if money(total) not in txt:
+        errors.append(f"{doc} does not quote the current BOM total {money(total)}: update it")
 for w_ in warnings:
     print("WARN", w_)
 for e in errors:

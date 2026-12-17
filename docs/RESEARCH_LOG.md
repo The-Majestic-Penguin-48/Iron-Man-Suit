@@ -79,4 +79,4 @@ Nothing here was bought or measured yet.
 4. Speech recognition accuracy inside the helmet with fans at 60 %. (S40)
 5. Actual Jetson + peripherals power draw in the chosen power mode. (S22, S47)
 6. Whether the Waveshare adapter echoes TX on RX (`STS_ECHO`). (S35)
-7. Exact SCD41 breakout choice (Adafruit / SparkFun) and price. (purchase)
+7. ~~Exact SCD41 breakout~~ → Adafruit SCD-41 (5190), $49.95 at Mouser ([listing](https://www.mouser.com/ProductDetail/485-5190)); STEMMA QT cable not included.
