@@ -219,8 +219,15 @@ Rule: fuse >= 1.25 x computed peak current (no nuisance blows) and the B20 sourc
 |---|---:|---:|---:|
 | B20 main (after the PD trigger) | 7.5 | 3.17 | 2.4x |
 | L5 buck input | 5.0 | 0.78 | 6.4x |
-| LED5 buck input | 5.0 | 1.06 | 4.7x |
-| S6 buck input | 5.0 | 1.33 | 3.8x |
+| LED5 buck input | 3.0 | 1.06 | 2.8x |
+| S6 buck input | 3.0 | 1.33 | 2.2x |
+
+E-stop contacts (PWR-009) carry the LED5 and S6 buck input current directly (Pololu pulls EN up to VIN, so switching EN would not fail safe). Contact rating 3.0 A DC-13 at 24 V (Eaton M22-K01):
+
+| Contact | Fuse ahead A | Computed peak A | Rating / peak |
+|---|---:|---:|---:|
+| LED5 buck input | 3.0 | 1.06 | 2.8x |
+| S6 buck input | 3.0 | 1.33 | 2.2x |
 
 ## 8. CAN bus load
 
@@ -241,4 +248,4 @@ Bus = 677 x 135 = 91 kbit/s -> **18% of 500 kbit/s** (keep < ~50%). The thermal 
 
 ## 9. Cost
 
-Total $4,145.24 (suit only $3,451.24); +8% shipping allowance $331.62. See [BOM](BOM.md).
+Total $4,168.24 (suit only $3,474.24); +8% shipping allowance $333.46. See [BOM](BOM.md).

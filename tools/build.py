@@ -424,7 +424,7 @@ def diag_power():
         g.line(x, y + 27, x + 30, y + 27, arrow=True)
     g.box(890, y - 6, 190, 66, "PWR-007 Fuse block", f"B20 avg {rails['B20']['avg']:.1f} W", "PWR-007", AMB)
     g.line(860, y + 27, 890, y + 27, arrow=True)
-    cols = [("L5", "PWR-005 #1  5 V logic", 40, "5 A fuse", None), ("LED5", "PWR-005 #2  5 V LED", 400, "5 A fuse", "EN via E-stop"), ("S6", "PWR-006  6 V servo", 760, "5 A fuse", "EN via E-stop")]
+    cols = [("L5", "PWR-005 #1  5 V logic", 40, "5 A fuse", None), ("LED5", "PWR-005 #2  5 V LED", 400, "3 A fuse", "VIN via E-stop"), ("S6", "PWR-006  6 V servo", 760, "3 A fuse", "VIN via E-stop")]
     g.path(f"M985 {y+60} V{y+110} H{120} M985 {y+110} H{860}", stroke="#222")
     for rid, title, x, fuse, en in cols:
         g.line(x + 80, y + 110, x + 80, y + 140, arrow=True)
@@ -434,7 +434,7 @@ def diag_power():
         for l in rails[rid]["loads"][:12]:
             g.text(x + 6, yy, f"{l[0]}  {C[l[0]]['name'][:38] if l[0] in C else l[1]}  x{l[2]}  {l[5]:.2f} W", 10, anchor="start", fill="#222")
             yy += 14
-    g.box(400, 140, 280, 54, "PWR-009 E-STOP (NC, latching)", "cuts EN of LED5 + S6; 2nd contact -> hub GPIO", "PWR-009", "#ffd0d0", "#b00")
+    g.box(400, 140, 280, 54, "PWR-009 E-STOP (NC, latching)", "NC 1+2 cut VIN of LED5, S6; NC 3 -> hub GPIO", "PWR-009", "#ffd0d0", "#b00")
     g.line(540, 194, 560, 370, stroke="#b00", dash="5 4")
     g.line(540, 194, 900, 370, stroke="#b00", dash="5 4")
     return g.render()
@@ -795,8 +795,9 @@ md.append("\nAll branches stay under 3%. 18 AWG for long 5 V LED runs is the dec
 # fuse coordination (ratings from step S19; blade fuses HDW-006)
 FUSES = [("B20 main (after the PD trigger)", 7.5, rails["B20"]["peak"] / rails["B20"]["v"]),
          ("L5 buck input", 5.0, rails["L5"]["peak"] / rails["L5"]["eff"] / rails["B20"]["v"]),
-         ("LED5 buck input", 5.0, rails["LED5"]["peak"] / rails["LED5"]["eff"] / rails["B20"]["v"]),
-         ("S6 buck input", 5.0, rails["S6"]["peak"] / rails["S6"]["eff"] / rails["B20"]["v"])]
+         ("LED5 buck input", 3.0, rails["LED5"]["peak"] / rails["LED5"]["eff"] / rails["B20"]["v"]),
+         ("S6 buck input", 3.0, rails["S6"]["peak"] / rails["S6"]["eff"] / rails["B20"]["v"])]
+ESTOP_CONTACT_A = 3.0   # Eaton M22-K01 NC block, DC-13 at 24 V (datasheet); the E-stop carries LED5 and S6 input current
 md.append("### Fuse coordination\n")
 b20_pk_a = rails["B20"]["peak"] / rails["B20"]["v"]
 md.append(f"USB-C cable rating: B20 computed peak {b20_pk_a:.2f} A " + ("exceeds the 3 A of a cable without an e-marker, so PWR-013 (5 A e-marked) is required.\n" if b20_pk_a > 3 else "is within 3 A.\n"))
@@ -808,6 +809,16 @@ for name, rating, i_pk in FUSES:
     md.append(f"| {name} | {rating} | {i_pk:.2f} | {rating / i_pk:.1f}x |")
     if rating < 1.25 * i_pk:
         errors.append(f"fuse '{name}' {rating} A is below 1.25 x the computed peak {i_pk:.2f} A")
+md.append("")
+md.append(f"E-stop contacts (PWR-009) carry the LED5 and S6 buck input current directly (Pololu pulls EN up to VIN, so switching EN would not fail safe). Contact rating {ESTOP_CONTACT_A} A DC-13 at 24 V (Eaton M22-K01):\n")
+md.append("| Contact | Fuse ahead A | Computed peak A | Rating / peak |\n|---|---:|---:|---:|")
+for name, rating, i_pk in FUSES:
+    if name.split()[0] in ("LED5", "S6"):
+        md.append(f"| {name} | {rating} | {i_pk:.2f} | {ESTOP_CONTACT_A / i_pk:.1f}x |")
+        if ESTOP_CONTACT_A < 1.5 * i_pk:
+            errors.append(f"E-stop contact {ESTOP_CONTACT_A} A < 1.5 x peak {i_pk:.2f} A on {name}")
+        if rating > ESTOP_CONTACT_A:
+            errors.append(f"fuse ahead of the E-stop contact on {name} ({rating} A) is above the contact rating")
 md.append("")
 md.append("## 8. CAN bus load\n")
 md.append(f"Worst-case classic CAN frame with 8 data bytes and bit stuffing ~{BITS} bits.\n")

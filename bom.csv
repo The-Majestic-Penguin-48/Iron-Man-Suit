@@ -32,7 +32,7 @@ PWR-005,5 V 5.5 A buck regulator - Pololu D36V50F5,POWER,2,39.95,79.9,listing,20
 PWR-006,6 V 5.5 A buck regulator - Pololu D36V50F6,POWER,1,39.95,39.95,listing,2026-12-17,Pololu,https://www.pololu.com/product/4092,planned,S19,"Back module, power board"
 PWR-007,Fused distribution board (6-way blade fuse block),POWER,1,15,15.0,estimate,,Generic automotive/marine fuse block,,planned,S19,"Back module, centre"
 PWR-008,"Master power switch (latching, DC rated)",POWER,1,8,8.0,estimate,,Generic,,planned,S20,"Left hip, behind a guard"
-PWR-009,"Emergency stop (latching mushroom, NC contacts)",POWER,1,12,12.0,estimate,,Generic industrial controls,,planned,S20,Front left of belt - reachable by wearer and helper
+PWR-009,"Emergency stop (22 mm latching mushroom, 3 x NC contact blocks)",POWER,1,35,35.0,estimate,2026-12-17,Generic industrial controls,https://www.digikey.ca/en/products/detail/eaton-electrical/M22-K01/25845193,planned,S20,Front left of belt - reachable by wearer and helper
 PWR-010,Silicone hook-up wire kit (18/20/22 AWG),POWER,1,35,35.0,estimate,,Generic,,planned,S19,Distributed
 PWR-011,XT30 connectors (power disconnects),POWER,10,1.2,12.0,estimate,,Generic RC hobby,,planned,S19,Back module & limb junctions
 PWR-013,"USB-C to USB-C cables, 5 A (e-marked), short",POWER,2,12,24.0,estimate,,Any reputable cable brand stating '5A e-marker',,planned,S42,"Back module, bank to PD trigger"

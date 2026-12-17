@@ -9,7 +9,7 @@
 |---|---:|
 | Armor shells | $12.00 |
 | Structure & load bearing | $269.00 |
-| Power | $487.58 |
+| Power | $510.58 |
 | Computing & data bus | $446.80 |
 | Heads-up display | $560.00 |
 | Helmet electronics | $134.51 |
@@ -22,12 +22,12 @@
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total (parts + tools)** | **$4,145.24** |
-| Suit only (excluding workshop tools) | $3,451.24 |
-| Shipping allowance (8% assumption - no carrier quotes yet) | $331.62 |
-| **Planning budget incl. shipping** | **$4,476.86** |
+| **Total (parts + tools)** | **$4,168.24** |
+| Suit only (excluding workshop tools) | $3,474.24 |
+| Shipping allowance (8% assumption - no carrier quotes yet) | $333.46 |
+| **Planning budget incl. shipping** | **$4,501.70** |
 
-Of the total, $2,534.24 is backed by a real listing seen during research and $1,611.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
+Of the total, $2,534.24 is backed by a real listing seen during research and $1,634.00 is engineering estimate. Fabricated parts carry $0 here because their material is counted in the FAB-* lines. Spent/committed so far: $0.00.
 
 Price basis: **listing** = Price seen on a real retailer/manufacturer listing during research on price_checked. Prices change - confirm before ordering.; **estimate** = Engineering estimate (no specific listing confirmed). Must be priced before ordering.; **fabricated** = Made in-house. Material cost is carried by the FAB-* consumables, so it is NOT added again to the total.; **owned** = Already owned / included elsewhere.
 
@@ -78,7 +78,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 | <a id="pwr-006"></a>**PWR-006** | 6 V 5.5 A buck regulator - Pololu D36V50F6 | 1 | $39.95 | $39.95 | listing | Pololu - [link](https://www.pololu.com/product/4092) | planned | [S19](ASSEMBLY_MANUAL.md#s19) | [view](../index.html#c-PWR-006) |
 | <a id="pwr-007"></a>**PWR-007** | Fused distribution board (6-way blade fuse block) | 1 | $15.00 | $15.00 | estimate | Generic automotive/marine fuse block - search: *6 way ATC blade fuse block with cover* | planned | [S19](ASSEMBLY_MANUAL.md#s19) | [view](../index.html#c-PWR-007) |
 | <a id="pwr-008"></a>**PWR-008** | Master power switch (latching, DC rated) | 1 | $8.00 | $8.00 | estimate | Generic - search: *panel mount toggle switch 10A 32V DC* | planned | [S20](ASSEMBLY_MANUAL.md#s20) | [view](../index.html#c-PWR-008) |
-| <a id="pwr-009"></a>**PWR-009** | Emergency stop (latching mushroom, NC contacts) | 1 | $12.00 | $12.00 | estimate | Generic industrial controls - search: *22mm emergency stop button NC latching* | planned | [S20](ASSEMBLY_MANUAL.md#s20) | [view](../index.html#c-PWR-009) |
+| <a id="pwr-009"></a>**PWR-009** | Emergency stop (22 mm latching mushroom, 3 x NC contact blocks) | 1 | $35.00 | $35.00 | estimate | Generic industrial controls - [link](https://www.digikey.ca/en/products/detail/eaton-electrical/M22-K01/25845193) | planned | [S20](ASSEMBLY_MANUAL.md#s20) | [view](../index.html#c-PWR-009) |
 | <a id="pwr-010"></a>**PWR-010** | Silicone hook-up wire kit (18/20/22 AWG) | 1 | $35.00 | $35.00 | estimate | Generic - search: *silicone wire kit 18 20 22 awg* | planned | [S19](ASSEMBLY_MANUAL.md#s19) | - |
 | <a id="pwr-011"></a>**PWR-011** | XT30 connectors (power disconnects) | 10 | $1.20 | $12.00 | estimate | Generic RC hobby - search: *XT30 connector pairs* | planned | [S19](ASSEMBLY_MANUAL.md#s19) | - |
 | <a id="pwr-013"></a>**PWR-013** | USB-C to USB-C cables, 5 A (e-marked), short | 2 | $12.00 | $24.00 | estimate | Any reputable cable brand stating '5A e-marker' - search: *USB-C to USB-C cable 5A e-marker 100W short 0.3m* | planned | [S42](ASSEMBLY_MANUAL.md#s42) | - |
@@ -498,7 +498,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** Makes the two 5 V rails: L5 (logic) and LED5 (LEDs, switched by the E-stop).
 - **How it works:** Synchronous buck converter, 20 V in to 5 V out; two separate units so LED current spikes cannot reset the micro-controllers.
 - **Location:** Back module, power board
-- **Specifications:** Output: 5 V, 5.5 A typical max; Input: up to 50 V (see Pololu page for exact min/max); Protection: Reverse-voltage, over-current/thermal per Pololu docs
+- **Specifications:** Output: 5 V, 5.5 A typical max; Input: up to 50 V (see Pololu page for exact min/max); Protection: Reverse-voltage, over-current/thermal per Pololu docs; EN pin: 100 kOhm pull-up to VIN, off below 1.2 V, on above 1.35 V (Pololu). Not used for the E-stop - the E-stop cuts VIN.
 - **Price source:** Pololu product page (search snapshot) (checked 2026-12-17)
 - **Alternatives:** Pololu D24V50F5 (Cheaper 5 A version, 38 V max input.)
 - **Connects to:** [PWR-007](#pwr-007), [PWR-009](#pwr-009)
@@ -508,7 +508,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** Servo rail S6 for the four serial-bus servos (switched by the E-stop).
 - **How it works:** Buck converter; 6 V (rather than 7.4 V) deliberately reduces servo torque for pinch safety.
 - **Location:** Back module, power board
-- **Specifications:** Output: 6 V, 5.5 A
+- **Specifications:** Output: 6 V, 5.5 A; EN pin: 100 kOhm pull-up to VIN, off below 1.2 V, on above 1.35 V (Pololu). Not used for the E-stop - the E-stop cuts VIN.
 - **Price source:** Pololu product page (search snapshot; status "rationed") (checked 2026-12-17)
 - **Connects to:** [PWR-009](#pwr-009), [ACT-002](#act-002), [PWR-007](#pwr-007)
 
@@ -529,12 +529,13 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Specifications:** Rating: >= 10 A @ 32 V DC
 - **Connects to:** [PWR-007](#pwr-007), [ARM-013](#arm-013)
 
-### PWR-009 - Emergency stop (latching mushroom, NC contacts)
+### PWR-009 - Emergency stop (22 mm latching mushroom, 3 x NC contact blocks)
 
 - **Purpose:** Instantly removes power from everything that moves or glows (S6 servo rail and LED5 rail). Compute keeps running so JARVIS can log the event.
-- **How it works:** Push-to-latch, twist-to-release 22 mm mushroom button with normally-closed contacts in series with the enable/input of the servo and LED bucks; also wired to the hub as a digital input so software knows.
+- **How it works:** Push-to-latch, twist-to-release 22 mm mushroom with three NC contact blocks: contacts 1 and 2 are in series with the INPUT power of the LED5 and S6 bucks (not their EN pins, which Pololu pulls up to VIN, so an open EN wire leaves them on); contact 3 goes to a hub GPIO so software knows. A press or a broken wire both remove power.
 - **Location:** Front left of belt - reachable by wearer and helper
-- **Specifications:** Contacts: 2 x NC, >= 5 A DC; Style: Red mushroom on yellow, latching
+- **Specifications:** Contacts: 3 x NC; each >= 3 A at 24 V DC-13 (Eaton M22-K01 is rated 3 A DC-13 at 24 V); Per-contact peak: 1.33 A (S6 buck input; see ENGINEERING_CALCS fuse table); Style: Red mushroom on yellow, latching, twist-to-release; Example: Eaton M22 E-stop actuator + front-fixing adapter + 3 x M22-K01, or any 22 mm E-stop that takes 3 NC blocks with that rating
+- **Price source:** Estimate for actuator + adapter + 3 contact blocks; single 1NC units list around $18 (Zoro). Check the contact datasheet, not just the listing title. (checked 2026-12-17)
 - **Connects to:** [PWR-005](#pwr-005), [PWR-006](#pwr-006), [CMP-003](#cmp-003), [ARM-013](#arm-013)
 
 ### PWR-010 - Silicone hook-up wire kit (18/20/22 AWG)

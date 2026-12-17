@@ -9,7 +9,7 @@ Per-component purchase/install status: `data/status.json` (edit from the 3D mode
 |---|---|---|
 | Research & specification | ✅ rev 0.1.0 | 100 components, prices for 2026-12-17; see RESEARCH_LOG |
 | 3D engineering model | ✅ | `index.html`, all components clickable, linked to BOM and manual; private hosted copy on claude.ai (owner's account) |
-| BOM | ✅ | <!-- generated:total -->$4,145.24 total / $3,451.24 suit only (generated from BOM)<!-- /generated:total --> |
+| BOM | ✅ | <!-- generated:total -->$4,168.24 total / $3,474.24 suit only (generated from BOM)<!-- /generated:total --> |
 | Assembly manual | ✅ | 48 steps, 14 phases, 5 diagrams |
 | Engineering calculations | ✅ | power, mass, torque, CO2, thermal, voltage drop, CAN load |
 | Safety requirements | ✅ | SAFETY.md with thresholds and test gates G0–G8 |
@@ -57,6 +57,10 @@ then update `tools/build.py` constants or `data/components.json` and rebuild.
   - Verified against manufacturer/distributor pages: Anker 737 PDOs (15 V 3 A) and dimensions,
     Jetson size, XREAL One specs, SCD-41, MAX98357A, FSR, 74AHCT125, SN65HVD230, D36V50F6,
     Arducam B0196, XTC-3D, NF-A4x10 5V PWM.
+  - **Safety fix:** the E-stop was wired to the bucks' EN pins, which Pololu pulls up to VIN, so a press would
+    not have turned them off. It now opens the LED5 and S6 input power (3 x NC contacts, 3 A fuses ahead of
+    3 A-rated contacts); build check added.
+  - LED strip pinned to one RGB type (Pololu 2527, 2 m); eye zone was RGBW by mistake. STL bed-fit check in CI.
   - CAD for the last decorative parts: forearm light bar (DEC-002, closed nose, light only through a
     top diffuser) and static back flaps (DEC-004, rounded corners, must not cover the fan openings).
   - JARVIS: guided "preflight" checklist with a live E-stop test; fixed a duplicated dashboard

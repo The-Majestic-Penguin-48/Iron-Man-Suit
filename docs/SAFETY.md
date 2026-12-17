@@ -107,7 +107,8 @@ fan thresholds, and `jarvis/tests/test_safety_doc.py` fails if this table disagr
 
 - Only the specified commercial USB-C power banks; no bare Li-ion/LiPo cells in this revision.
 - Check PD voltages with a USB-C meter before connecting (S18). Bank A trigger set to 15 V.
-- Fuse every branch at or below the wire rating; main fuse 7.5 A on B20.
+- Fuse every branch at or below the wire rating; main fuse 7.5 A on B20. Fuses ahead of the E-stop contacts (LED5, S6: 3 A) must not exceed the contact rating (3 A DC-13); build.py checks this.
+- The E-stop opens the buck **input power**, never an enable pin: Pololu EN pins are pulled up to VIN, so an open EN wire leaves the regulator running.
 - Never charge banks inside the suit or while worn. Charge on a non-flammable surface, attended.
 - Before every session (S48): inspect banks for swelling, heat at idle, damage; inspect connectors.
 - E-stop test at the start of every session: press → LED5 and S6 dead (lights out, servos limp).

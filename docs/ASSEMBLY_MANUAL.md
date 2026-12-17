@@ -590,7 +590,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Instructions:**
 
-1. Mount the fuse block (PWR-007): main 7.5 A after the B20 trigger; branch fuses 5 A to each buck, 2 A to HUD adapter feed.
+1. Mount the fuse block (PWR-007): main 7.5 A after the B20 trigger; branch fuses 5 A to the L5 buck, 3 A to the LED5 and S6 bucks (at or below the 3 A rating of the E-stop contacts they feed through, S20), 2 A to HUD adapter feed.
 2. Wire PWR-005 #1 -> L5, PWR-005 #2 -> LED5, PWR-006 -> S6, using 18 AWG on inputs/outputs.
 3. Insert INA260 monitors (PWR-012) on A15 (high side, before the Jetson), B20 (after main fuse) and S6.
 4. Terminate every rail output on XT30 sockets (supply side = female).
@@ -612,7 +612,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 
 **Complete first:** [S19](#s19)
 
-**Installs:** [PWR-008](BOM.md#pwr-008) Master power switch (latching, DC rated), [PWR-009](BOM.md#pwr-009) Emergency stop (latching mushroom, NC contacts)
+**Installs:** [PWR-008](BOM.md#pwr-008) Master power switch (latching, DC rated), [PWR-009](BOM.md#pwr-009) Emergency stop (22 mm latching mushroom, 3 x NC contact blocks)
 
 **Also uses:** [PWR-005](BOM.md#pwr-005), [PWR-006](BOM.md#pwr-006), [CMP-003](BOM.md#cmp-003)
 
@@ -625,9 +625,9 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 **Instructions:**
 
 1. Master switch PWR-008 in series with the B20 main feed (after the main fuse).
-2. E-stop PWR-009 contact 1 (NC) in series with the ENABLE inputs of the LED5 buck and S6 buck (consult Pololu pinout: pulling EN low disables output).
-3. E-stop contact 2 (NC) to a hub GPIO with pull-up so software sees the press.
-4. Test: press E-stop -> LED5 and S6 drop to 0 V within 100 ms; L5 and A15 stay up. Twist-release restores power.
+2. E-stop PWR-009 contact 1 (NC) in series with the INPUT (VIN) wire of the LED5 buck, contact 2 (NC) in series with the VIN wire of the S6 buck, each after its 3 A fuse. Do NOT use the bucks' EN pins: Pololu pulls EN up to VIN through 100 kOhm, so an opened contact on EN leaves the regulator ON. Cutting VIN fails safe: a press or a broken wire both remove power.
+3. E-stop contact 3 (NC) between hub GPIO PIN_ESTOP_SENSE and GND; the GPIO pull-up reads HIGH when pressed or when that wire breaks.
+4. Test with a 10 Ohm / 5 W resistor on the LED5 and S6 outputs (so the output capacitors discharge like under real load): press E-stop -> both outputs fall below 1 V within 100 ms; L5 and A15 stay up; the hub reports estop. Twist-release restores power. Then pull the contact-3 wire: the hub must report estop.
 
 ![D-POWER](diagrams/power.svg)
 
@@ -636,7 +636,7 @@ Printing runs for days: follow SAFETY.md section 10 (ventilated room, enclosed p
 **Expected result:** E-stop kills S6 and LED5 every time (10/10 presses).
 
 **Safety checks:**
-- E-stop must work with the software crashed: it acts on the hardware enable lines, not via the MCU.
+- E-stop must work with the software crashed: it opens the power input of the LED5 and S6 bucks directly, not via the MCU or an enable pin.
 
 **3D model:** [show the components of this step](../index.html#step-S20)
 

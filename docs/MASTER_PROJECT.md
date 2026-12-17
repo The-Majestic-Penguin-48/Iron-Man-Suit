@@ -59,7 +59,7 @@ Details: power and data diagrams `docs/diagrams/D-POWER.svg`, `D-BUS.svg`, helme
 |---|---:|
 | Armor shells | $12.00 |
 | Structure & load bearing | $269.00 |
-| Power | $487.58 |
+| Power | $510.58 |
 | Computing & data bus | $446.80 |
 | Heads-up display | $560.00 |
 | Helmet electronics | $134.51 |
@@ -72,9 +72,9 @@ Details: power and data diagrams `docs/diagrams/D-POWER.svg`, `D-BUS.svg`, helme
 | Hardware & wiring consumables | $93.00 |
 | Fabrication materials | $645.82 |
 | Workshop tools & safety equipment | $694.00 |
-| **Total** | **$4,145.24** |
-| Suit only (no tools) | $3,451.24 |
-| With 8 % shipping allowance | $4,476.86 |
+| **Total** | **$4,168.24** |
+| Suit only (no tools) | $3,474.24 |
+| With 8 % shipping allowance | $4,501.70 |
 <!-- /generated:cost -->
 
 $2,271.80 of the total is backed by listings seen during research (2026-12-17); $1,883.00 is estimate.
