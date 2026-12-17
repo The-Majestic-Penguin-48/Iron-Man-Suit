@@ -630,7 +630,7 @@ Price basis: **listing** = Price seen on a real retailer/manufacturer listing du
 - **Purpose:** The heads-up display: a see-through 1080p image per eye on which JARVIS draws status, alerts, camera views and object labels.
 - **How it works:** Micro-OLED panels with birdbath optics reflect the image into the eye while you still see through the lenses (and through the helmet eye openings). Driven as an external monitor over USB-C DisplayPort Alt Mode.
 - **Location:** Worn on the face inside the helmet
-- **Specifications:** Display: 1920 x 1080 per eye micro-OLED; Brightness: ~600 nits (review spec); FOV: ~50 deg diagonal; Input: USB-C DisplayPort Alt Mode
+- **Specifications:** Display: 1920 x 1080 per eye micro-OLED; Brightness: 600 nits perceived (XREAL spec); FOV: 50 deg (XREAL spec); Input: USB-C DisplayPort Alt Mode
 - **Mass (g):** 84
 - **Electrical:** rail L5, 2.0 W avg / 3.0 W peak per unit (estimate unless stated)
 - **Price source:** Review-reported US price $499 (TechRadar); confirm at XREAL store (checked 2026-12-17)
